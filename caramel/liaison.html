@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Essai de liaison</title><pre id="o">essai…</pre>
+<script>
+const o=document.querySelector('#o'),L=[],dit=t=>{L.push(t);o.textContent=L.join('\n')};
+const src=fetch('bande.js').then(r=>r.text());
+const cadre=async(ls,code,nom,ex='')=>{const f=document.createElement('iframe');f.style.display='none';document.body.append(f);const w=f.contentWindow;const s=f.contentDocument.createElement('script');s.textContent=`window.__relais=${JSON.stringify(ls)};${ex};const m={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}});`+await src;f.contentDocument.body.append(s);w.BANDE.garde(code);const t=performance.now(),r=await w.BANDE.ouvre();const J={t,r,lien:0,vu:0,T:{}};r.onConnection(v=>{if(v&&!J.lien)J.lien=Math.round(performance.now()-t)},()=>{});r.onPeers(c=>{for(const p of[...c.joined,...c.updated])if(!p.sameTab){if(!J.vu)J.vu=Math.round(performance.now()-t);const x=p.presence.x;if(x)J.T[x]??=performance.now()}});r.presence({n:nom,v:1});return J};
+const dodo=s=>new Promise(r=>setTimeout(r,s*1000));
+(async()=>{const R=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io/mqtt','wss://public.mqtthq.com:8084/mqtt'];
+ const code=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',u=crypto.getRandomValues(new Uint8Array(8));const s=[...u].map(x=>A[x%31]).join('');return s.slice(0,4)+'-'+s.slice(4)};
+ await Promise.all(R.map(async u=>{const c=code(),a=await cadre([u],c,'A','window.__sansP2P=1'),b=await cadre([u],c,'B','window.__sansP2P=1');await dodo(9);const X={};for(let k=1;k<=25;k++){X[k]=performance.now();a.r.presence({x:k});await dodo(.15)}await dodo(1.5);const d=Object.keys(b.T).map(k=>b.T[k]-X[k]).sort((p,q)=>p-q);dit(`${u} | lien ${a.lien||'NON'} ms | se voient ${b.vu||'NON'} ms | ${d.length}/25 reçus, retard médian ${d.length?Math.round(d[d.length>>1]):'-'} ms`);a.r.ferme();b.r.ferme()}));
+ const c=code(),a=await cadre(R.slice(0,3),c,'A'),b=await cadre(R.slice(0,3),c,'B');await dodo(12);dit('les trois, avec direct : '+JSON.stringify(a.r.etatL())+' '+JSON.stringify(b.r.etatL()));a.r.ferme();b.r.ferme();dit('FIN')})().catch(e=>dit('ERREUR '+e.message));
+</script></html>
