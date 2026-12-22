@@ -14,7 +14,7 @@ html, body { height: 100%; margin: 0; background: radial-gradient(circle at 50% 
 main { min-height: 100%; box-sizing: border-box; display: grid; align-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; }
 img { width: min(44vw, 200px); height: auto; border-radius: 24%; }
 h1 { margin: 0; font-weight: 300; font-size: 34px; }
-p { margin: 0; max-width: 32ch; color: #cbbfe0; }
+p { margin: 0; max-width: 32ch; text-wrap: balance; color: #cbbfe0; }
 button { padding: 14px 26px; border: 0; border-radius: 2px 20px 2px 20px; background: #f5ebdc; color: #14082a; font: inherit; font-weight: 600; cursor: pointer; }
 a { padding: 12px 20px; color: #f5ebdc; }
 button:focus-visible, a:focus-visible { outline: 2px solid #ffd9a0; outline-offset: 3px; }
@@ -26,7 +26,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #ffd9a0; outline-offs
   <img src="icone-512.png" alt="" width="200" height="200">
   <h1>Pegas</h1>
   <button type="button" hidden>Installer Pegas</button>
-  <p>Ouvre le menu ⋮ de Chrome, choisis « Ajouter à l’écran d’accueil », puis « Installer ».</p>
+  <p>Ouvre le menu ⋮ de Chrome, choisis « Ajouter à l’écran d’accueil », puis « Installer ».</p>
   <a href="https://claude.ai/artifact/Ln7LwCidBWSMZgmo5BSbXn">Ouvrir Pegas</a>
 </main>
 <script>
@@ -37,7 +37,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #ffd9a0; outline-offs
   // Chrome propose l'installation : un seul bouton suffit
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offre = e; bouton.hidden = false; aide.hidden = true; });
   bouton.addEventListener('click', function () { if (offre) offre.prompt(); });
-  addEventListener('appinstalled', function () { bouton.hidden = true; aide.hidden = false; aide.textContent = 'C’est fait : Pegas est sur ton écran d’accueil.'; });
+  addEventListener('appinstalled', function () { bouton.hidden = true; aide.hidden = false; aide.textContent = 'C’est fait : Pegas est sur ton écran d’accueil.'; });
 })();
 </script>
 </body>
