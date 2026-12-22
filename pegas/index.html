@@ -10,34 +10,44 @@
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-180.png">
 <style>
-html, body { height: 100%; margin: 0; background: radial-gradient(circle at 50% 40%, #2a1369, #0e0726 70%) #0e0726; color: #f5ebdc; font: 17px/1.5 system-ui, sans-serif; }
-main { min-height: 100%; box-sizing: border-box; display: grid; align-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; }
-img { width: min(44vw, 200px); height: auto; border-radius: 24%; }
-h1 { margin: 0; font-weight: 300; font-size: 34px; }
-p { margin: 0; max-width: 32ch; text-wrap: balance; color: #cbbfe0; }
-button { padding: 14px 26px; border: 0; border-radius: 2px 20px 2px 20px; background: #f5ebdc; color: #14082a; font: inherit; font-weight: 600; cursor: pointer; }
-a { padding: 12px 20px; color: #f5ebdc; }
-button:focus-visible, a:focus-visible { outline: 2px solid #ffd9a0; outline-offset: 3px; }
-[hidden], .app p, .app button, .app a { display: none; }
+html, body { height: 100%; margin: 0; background: radial-gradient(circle at 50% 40%, #2a1369, #0e0726 70%) #0e0726; color: #f5ebdc; font: 18px/1.5 system-ui, sans-serif; }
+main { min-height: 100%; box-sizing: border-box; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 24px; text-align: center; }
+img { width: min(48vw, 210px); height: auto; border-radius: 24%; }
+h1 { margin: 0; font-weight: 300; font-size: 36px; line-height: 1.1; }
+section { display: none; justify-items: center; gap: 16px; max-width: 33ch; }
+p, ol { margin: 0; color: #d6cbe8; text-wrap: balance; }
+p strong, li strong { color: #fff; font-weight: 600; }
+ol { padding: 0 0 0 1.3em; text-align: left; display: grid; gap: 8px; text-wrap: wrap; }
+button, .agir { display: grid; place-content: center; min-height: 60px; padding: 0 34px; text-decoration: none; border: 0; border-radius: 3px 26px 3px 26px; background: #f5ebdc; color: #14082a; font: inherit; font-size: 20px; font-weight: 650; cursor: pointer; }
+button:focus-visible, .agir:focus-visible { outline: 3px solid #ffd9a0; outline-offset: 4px; }
+[data-etat="bouton"] .bouton, [data-etat="menu"] .menu, [data-etat="ailleurs"] .ailleurs, [data-etat="pose"] .pose, [data-etat="fait"] .fait, [data-etat="deja"] .deja { display: grid; }
 </style>
 </head>
-<body>
+<body data-etat="attente">
 <main>
-  <img src="icone-512.png" alt="" width="200" height="200">
+  <img src="icone-512.png" alt="" width="210" height="210">
   <h1>Pegas</h1>
-  <button type="button" hidden>Installer Pegas</button>
-  <p>Ouvre le menu ⋮ de Chrome, choisis « Ajouter à l’écran d’accueil », puis « Installer ».</p>
-  <a href="https://claude.ai/artifact/Ln7LwCidBWSMZgmo5BSbXn">Ouvrir Pegas</a>
+  <section class="bouton"><button type="button">Installer Pegas</button><p>Un seul appui, et cette icône arrive sur ton téléphone.</p></section>
+  <section class="menu"><ol><li>Touche le menu <strong>⋮</strong> en haut à droite.</li><li>Choisis <strong>Ajouter à l’écran d’accueil</strong>, puis <strong>Installer</strong>.</li></ol></section>
+  <section class="ailleurs"><a class="agir" href="intent://holystick-creator.github.io/pegas/#Intent;scheme=https;package=com.android.chrome;end">Ouvrir dans Chrome</a><p>L’icône s’installe depuis Chrome. Si le bouton ne fait rien, colle l’adresse de cette page dans Chrome.</p></section>
+  <section class="pose" aria-live="polite"><p>J’installe l’icône. Ça peut prendre une minute.</p></section>
+  <section class="fait" aria-live="polite"><p><strong>C’est installé.</strong> Cherche l’icône dorée sur ton écran d’accueil, ou dans la liste de tes applis.</p><p>L’ancien raccourci Pegas ne sert plus&nbsp;: tu peux le supprimer.</p></section>
+  <section class="deja"><p><strong>Pegas est déjà installé.</strong> Cherche l’icône dorée sur ton écran d’accueil, ou dans la liste de tes applis.</p><p>L’ancien raccourci Pegas ne sert plus&nbsp;: tu peux le supprimer.</p></section>
 </main>
 <script>
 (function () {
-  var lien = document.querySelector('a').href, bouton = document.querySelector('button'), aide = document.querySelector('p'), offre = null;
-  // lancé depuis son icône, on va droit au but
-  if (new URLSearchParams(location.search).has('app')) { document.body.className = 'app'; setTimeout(function () { location.replace(lien); }, 250); return; }
-  // Chrome propose l'installation : un seul bouton suffit
-  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offre = e; bouton.hidden = false; aide.hidden = true; });
-  bouton.addEventListener('click', function () { if (offre) offre.prompt(); });
-  addEventListener('appinstalled', function () { bouton.hidden = true; aide.hidden = false; aide.textContent = 'C’est fait : Pegas est sur ton écran d’accueil.'; });
+  var PEGAS = 'https://claude.ai/artifact/Ln7LwCidBWSMZgmo5BSbXn', B = document.body.dataset, U = navigator.userAgent, offre = null;
+  var ailleurs = /Android/.test(U) && (/SamsungBrowser|Firefox|OPR\/|EdgA|; wv\)/.test(U) || !/Chrome\//.test(U)), repli = ailleurs ? 'ailleurs' : 'menu';
+  // lancé depuis son icône, on va droit au but ; cette page reste à l'écran le temps que Pegas arrive
+  if (new URLSearchParams(location.search).has('app')) { B.etat = 'depart'; setTimeout(function () { location.replace(PEGAS); }, 200); return; }
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offre = e; if (B.etat !== 'pose') B.etat = 'bouton'; });
+  addEventListener('appinstalled', function () { offre = null; B.etat = 'fait'; });
+  document.querySelector('button').addEventListener('click', function () {
+    if (!offre) { B.etat = repli; return; } var o = offre; offre = null; o.prompt();
+    o.userChoice.then(function (r) { if (B.etat !== 'fait') B.etat = r.outcome === 'accepted' ? 'pose' : repli; });
+  });
+  if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (L) { if (L.length) B.etat = 'deja'; }, function () {});
+  setTimeout(function () { if (B.etat === 'attente') B.etat = repli; }, 2500);
 })();
 </script>
 </body>
