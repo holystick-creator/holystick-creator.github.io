@@ -1,0 +1,17 @@
+{
+  "name": "Pegas",
+  "short_name": "Pegas",
+  "description": "Le HUD de Claude, en plein écran.",
+  "lang": "fr",
+  "id": "/pegas/",
+  "start_url": "./?app",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#0e0726",
+  "theme_color": "#0e0726",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
