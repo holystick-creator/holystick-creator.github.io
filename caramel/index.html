@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='07633fe18699';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='c037d5193a7e';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -4330,7 +4330,7 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='3.7',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='3.8',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,7 +4372,7 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['a_masque21','La plongée','Madame Écaille t’offre un masque : nage au large et plonge ! En bas, un récif, une épave, un bénitier, des poissons et une tortue.'],['u_nautile','Quatorze trouvailles sous la mer','Ramasse, attrape ce qui bouge, ouvre le bénitier et fouille l’épave une fois par jour. Surveille ta barre d’air !'],['statueM21','Une 4e salle au musée','Les fonds marins : des palmes à la moitié, puis une statue et un titre quand la salle est pleine.']];
+const NEUF9=[['tul_o','Le jardin des hybrides','Rosalie t’offre des tulipes rouges, jaunes et blanches. Plante-les deux par deux, côte à côte : une nouvelle couleur peut pousser entre elles !'],['tul_a','Neuf couleurs à trouver','Orange, rose, violette, bleue, noire… et la tulipe arc-en-ciel, très rare. Arroser aide, et chaque couleur trouvée se plante partout.'],['serre21','Une serre et un titre','Une petite serre à la 5e couleur, et le titre « Main verte » quand elles y sont toutes.']];
 const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
@@ -5884,8 +5884,11 @@ const AV21=()=>[
   x:()=>ct.ng>=2?`Meubles de glace ${['fauteuil20','lampe20','cygne20','table20'].filter(k=>own['m_'+k]).length}/4 · Poissons des glaces ${nP20()}/3`:''},
  {id:'pl',ic:'a_masque21',t:'Les fonds marins',on:ct.pl!==undefined,av:'Après l’ouverture du musée.',fin:ct.pl>=2,
   e:()=>ct.pl>=2?'Plonge au large : le récif, l’épave et le bénitier t’attendent.':'Nage au large, là où l’eau est bien bleue, et touche « Plonger ».',
-  x:()=>ct.pl>=1&&SAL18.m?`Trouvailles au musée ${nbS18('m')}/${SAL18.m.L().length}`:''}];
-const GO21={pl:()=>toast('Nage loin du bord, puis touche « Plonger ».'),ph:()=>mission16(),tr:()=>carteT17(),mu:()=>mission18(),mg:()=>ct.mg===2?toast('Monte dans ta montgolfière, attends la nuit, et regarde dans le télescope.'):mission19(),ng:()=>mission20()};
+  x:()=>ct.pl>=1&&SAL18.m?`Trouvailles au musée ${nbS18('m')}/${SAL18.m.L().length}`:''},
+ {id:'hy',ic:'tul_o',t:'Le jardin des hybrides',on:ct.h21!==undefined,av:'Après ta première visite à Port-Châtaigne.',fin:typeof nTul21==='function'&&nTul21()>=9,
+  e:()=>nTul21()>=9?'Toutes les couleurs ont poussé. Main verte !':'Plante des tulipes deux par deux, côte à côte, et arrose-les : une nouvelle couleur peut pousser entre elles.',
+  x:()=>`Couleurs trouvées ${nTul21()}/9`}];
+const GO21={hy:()=>toast('Plante deux tulipes côte à côte : une nouvelle couleur peut pousser entre elles.'),pl:()=>toast('Nage loin du bord, puis touche « Plonger ».'),ph:()=>mission16(),tr:()=>carteT17(),mu:()=>mission18(),mg:()=>ct.mg===2?toast('Monte dans ta montgolfière, attends la nuit, et regarde dans le télescope.'):mission19(),ng:()=>mission20()};
 DU.avT9=()=>ct.arr||obj.voyage||ct.ph!==undefined?`<button data-t="avt" aria-pressed="${tab==='avt'}">Aventures</button>`:'';
 DU.avP9=()=>{const L=AV21(),n=L.filter(q=>q.fin).length,T=stat.tit18||[];let prec=true;
  return`<p class="pt2">${n} grande${n>1?'s':''} aventure${n>1?'s':''} sur ${L.length}</p><div class="pb" style="margin:0 6px 12px"><i style="width:${Math.round(100*n/L.length)}%"></i></div>`+L.map(q=>{const on=q.on,k=q.fin,vu=on||prec;prec=k;
@@ -6024,6 +6027,41 @@ DU.T&&window.__manual&&Object.assign(DU.T,{MER21,mer21,plonge21,prend21,large21,
  if(ct.pl===undefined&&ct.mu>=2){if((tA+=2)<12||$('#win:not([hidden]),#card:not([hidden])'))return;ct.pl=1;own.a_masque21=1;save();if(!window.__manual)setTimeout(()=>mode==='play'&&carte16('a_masque21','Les fonds marins','Madame Écaille : « J’ouvre une nouvelle salle au musée : les fonds marins ! Voici un masque et un tuba. Nage au large, là où l’eau est bien bleue, et plonge. Rapporte-moi ce que tu trouves en bas ! »','',[['À l’eau !']]),800);quest()}}}
 {const m0=DU.mis9;DU.mis9=()=>{if(m0())return true;if(ct.pl!==1||IN||CT)return false;$('#quest').innerHTML=`<i><img ${im('a_masque21')} alt=""></i><div><b>Les fonds marins · 0/1</b>Nage au large, là où l’eau est bien bleue, et touche « Plonger ».</div>`;DU.misV9=6;return true}}
 {const q=$('#quest'),o=q.onclick;q.onclick=e=>{if(DU.misV9===6&&!DU.vis&&!CT&&mode==='play'){toast('Nage loin du bord, puis touche « Plonger ».');return}o?.(e)}}
+/* =====================================================================
+   24 : LE JARDIN DES HYBRIDES.
+   Rosalie, la fleuriste de Port-Châtaigne, offre des tulipes rouges, jaunes et blanches. Deux tulipes
+   côte à côte font parfois pousser une fleur d'une autre couleur entre elles : orange, rose, violette,
+   bleue, noire, et même arc-en-ciel. Arroser aide. Chaque couleur trouvée se plante ensuite partout.
+   ===================================================================== */
+const TUL21={r:{n:'Tulipe rouge',c:'#ff5f6f'},j:{n:'Tulipe jaune',c:'#ffd84a'},b:{n:'Tulipe blanche',c:'#fffaf1'},o:{n:'Tulipe orange',c:'#ff9a3c'},p:{n:'Tulipe rose',c:'#ff9dc4'},v:{n:'Tulipe violette',c:'#b48cf0'},bl:{n:'Tulipe bleue',c:'#6fb4ff'},n:{n:'Tulipe noire',c:'#3c3550'},a:{n:'Tulipe arc-en-ciel',c:'#ff6f6f',arc:1}};
+const ARC21=['#ff6f6f','#ffd84a','#6fd08a','#6fb4ff','#b48cf0'];
+const TULIPE21=q=>[[-.14,.06,.34],[.13,-.07,.3],[0,.13,.42]].map(([x,z,h],i)=>[P(Cyl,'#5fa860',x,h/2,z,.018,h,.018),P(tear,'#6fbf6a',x+.05,.1,z,.05,.15,.02,0,i*1.3,-.45),P(Sph,q.arc?ARC21[i]:q.c,x,h+.05,z,.065,.08,.065),[0,1,2].map(k=>P(tear,q.arc?ARC21[(i+k+1)%5]:q.c,x+Math.sin(k*2.09)*.034,h+.09,z+Math.cos(k*2.09)*.034,.045,.085,.03,Math.cos(k*2.09)*.28,0,-Math.sin(k*2.09)*.28)),q.c==='#fffaf1'?P(Sml,'#ffe48a',x,h+.13,z,.02):[]]);
+for(const c in TUL21){const k='tul_'+c,q=TUL21[c];G[k]=()=>TULIPE21(q);geo[k]=mg([TULIPE21(q)]);decos.push(k);const m=new T.InstancedMesh(geo[k],deco,N*N);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);inst[k]=m;SWAY.add(k);
+ SH[k]=()=>SHOT(new T.Mesh(geo[k],deco),-.3,.25);SH['h_'+c]=SH[k];NAM[k]=LAB[k]=LAB['h_'+c]=q.n;CAT.j[1].push(k);GIFT[k]=['r','j','b'].includes(c)?'tul21':'tulc_'+c}
+/* la serre, offerte à la 5e couleur */
+const SERRE21=()=>[P(rbox(.92,.08,.92,.03),'#e8e2d8',0,.04,0),P(rbox(.86,.62,.86,.04),'#cfeefa',0,.4,0),[[-.43,-.43],[.43,-.43],[-.43,.43],[.43,.43]].map(([x,z])=>P(rbox(.04,.7,.04,.01),'#fffaf1',x,.4,z)),P(new T.CylinderGeometry(1,1,1,3),'#bfe8f6',0,.86,0,.5,.9,.28,-HP,HP,0),P(rbox(.92,.04,.04,.01),'#fffaf1',0,1.0,0),[[-.2,'#ff5f6f'],[.15,'#ffd84a'],[0,'#b48cf0']].map(([x,c],i)=>[P(Sph,'#6fbf6a',x,.25,i*.15-.15,.14,.12,.14),P(Sml,c,x,.38,i*.15-.12,.05)])];
+G.serre21=SERRE21;geo.serre21=mg([SERRE21()]);decos.push('serre21');{const m=new T.InstancedMesh(geo.serre21,deco,N*N);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);inst.serre21=m}
+SOLID.add('serre21');RB.serre21=.5;SH.serre21=()=>SHOT(new T.Mesh(geo.serre21,deco),-.4,.25);NAM.serre21=LAB.serre21='Petite serre';CAT.j[1].push('serre21');GIFT.serre21='serre21';
+TIT18.jardin='Main verte';
+{const a0=DU.albX9;DU.albX9=()=>[...a0(),['h_',TUL21,'Tulipes']]}
+/* qui donne quoi : deux parents, des enfants possibles avec leur poids */
+const CROIX21={'j|r':{o:6,r:2,j:2},'b|r':{p:6,r:2,b:2},'o|p':{v:4,o:3,p:3},'b|b':{b:9,bl:1},'b|v':{bl:3,v:4,b:3},'r|r':{r:9,n:1},'r|v':{n:2,v:4,r:4},'bl|o':{a:1,bl:5,o:5},'bl|bl':{bl:8,a:1,b:1}};
+const enfant21=(a,b)=>{const T9=CROIX21[[a,b].sort().join('|')];if(!T9)return rnd(1)<.5?a:b;return lotto(Object.fromEntries(Object.entries(T9).map(([k,p])=>[k,{p}])))};
+const decouvre21=c=>{const f=!album['h_'+c];album['h_'+c]=album['h_'+c]||{n:0};album['h_'+c].n++;return f};
+const nTul21=()=>Object.keys(TUL21).filter(c=>album['h_'+c]).length;
+const ARRO21=new Set();{const a0=DU.arro9;DU.arro9=(q,f,j)=>{if(/^tul_/.test(q?.t||''))ARRO21.add(j);return a0(q,f,j)}}
+const libre21=i=>{const s=W.c[i];return s&&s.length>UG&&topT(i)!=='e'&&!W.d[i]&&!solid(i)&&i!==at(fox.x,fox.z)};
+const pousse21=()=>{const L=[];for(let i=0;i<N*N;i++)if(/^tul_/.test(W.d[i]?.t||''))L.push(i);if(L.length<2||L.length>80)return;const S=new Set(L),P9=[];
+ for(const i of L){const x=i%N,z=(i/N)|0;for(const [dx,dz] of [[1,0],[0,1],[1,1],[-1,1]]){const j=x+dx>=0&&x+dx<N&&z+dz<N?(z+dz)*N+x+dx:-1;if(j>=0&&S.has(j))P9.push([i,j])}}
+ for(const [i,j] of P9.sort(()=>rnd(1)-.5)){if(rnd(1)>(ARRO21.has(i)||ARRO21.has(j)?.12:.06))continue;const R=[...new Set([...(ring(i)||[]),...(ring(j)||[])])].filter(libre21);if(!R.length)continue;
+  const k=R[rnd(R.length)|0],c=enfant21(W.d[i].t.slice(4),W.d[j].t.slice(4));W.d[k]={t:'tul_'+c,s:1,r:rnd(6.28),g:1};dirty=true;const x=k%N+.5,z=((k/N)|0)+.5,y=(W.c[k].length-UG)*BH;emit('star',x,y+.5,z,10,.6,1.2,.22,1);emit('petal',x,y+.4,z,8,.6,.8,.2,1);
+  const nv=decouvre21(c);if(nv){obj['tulc_'+c]=1;bar();const n=nTul21();setTimeout(()=>win('tul_'+c,`Une nouvelle couleur : ${TUL21[c].n.toLowerCase()} !`,n>=Object.keys(TUL21).length?'Toutes les couleurs sont là : te voilà « Main verte » ! Et 500 noisettes.':`Elle a poussé entre deux tulipes. Tu peux maintenant la planter partout (${n}/9).`),300);
+   if(n>=5&&!obj.serre21){obj.serre21=1;setTimeout(()=>win('serre21','Une petite serre !','Rosalie te l’offre pour tes 5 couleurs. Elle t’attend dans le Jardin.'),3900)}if(n>=Object.keys(TUL21).length){titre18('jardin');setTimeout(()=>earn(500),1200)}}
+  else toast(`Une ${TUL21[c].n.toLowerCase()} vient de pousser.`);save();return}};
+/* toutes les 30 secondes de jeu sur ton île */
+{const a0=DU.apresA;let tP=0,tA=0,tD=0;DU.apresA=(dt,t)=>{a0?.(dt,t);if(DU.vis||IN||CT||VOY||mode!=='play')return;if((tP+=dt)>30){tP=0;pousse21()}
+ if((tD-=dt)>0)return;tD=2;if(ct.h21===undefined&&ct.arr){if((tA+=2)<12||$('#win:not([hidden]),#card:not([hidden])'))return;ct.h21=1;obj.tul21=1;for(const c of ['r','j','b'])decouvre21(c);save();bar();if(!window.__manual)setTimeout(()=>mode==='play'&&carte16('tul_o','Le jardin des hybrides','Rosalie, la fleuriste : « Je t’offre des tulipes rouges, jaunes et blanches ! Plante-les deux par deux, côte à côte : parfois, une fleur d’une nouvelle couleur pousse entre elles. Arrose-les, ça aide ! »','',[['Merci, Rosalie !']]),800)}}}
+if(window.__manual)Object.assign(DU.T,{TUL21,enfant21,pousse21,nTul21,ARRO21});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
