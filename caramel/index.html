@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='c037d5193a7e';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='301441f6d5f6';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -2160,12 +2160,12 @@ const stepFriend=(a,dt,t)=>{if(DU.vis?.am)DU.pantin(a);
   const best=(hug[a.f.id]||0)>=3,df=Math.hypot(a.x-fox.x,a.z-fox.z),fol=best&&df<12&&!enPause(a.f.id);a.sleep=(DU.vis?.am?!!a.dz:night&&!fol)&&!a.drop;
   if(a.drop){a.vy-=9*dt;a.y+=a.vy*dt;const f=floorY(a.i);if(a.y<=f){a.y=f;if(a.vy<-2.5){a.vy=-a.vy*.35}else a.drop=false;a.sq=.25;emit('puff',a.x,f+.1,a.z,6,1.2,.4,.35,.6)}}
   else if(a.to>=0){a.t+=dt/(fol&&df>3?.27:.4);const q=Math.min(1,a.t),x0=a.i%N+.5,z0=((a.i/N)|0)+.5,x1=a.to%N+.5,z1=((a.to/N)|0)+.5;a.x=mix(x0,x1,q);a.z=mix(z0,z1,q);a.y=mix(floorY(a.i),floorY(a.to),q)+Math.sin(q*Math.PI)*.42;a.ry=turn(a.ry,Math.atan2(x1-x0,z1-z0),1-Math.exp(-14*dt));
-    if(q>=1){a.i=a.to;a.to=-1;a.sq=.2;a.wait=fol?(df>2.2?.04:rnd(.8,2)):rnd(.2,1)<.4?.12:rnd(1.2,3.5);if(topT(a.i)==='e')emit('drop',a.x,a.y+.4,a.z,4,.8,1.8,.13,.5)}}
+    if(q>=1){a.i=a.to;a.to=-1;a.sq=.2;a.wait=a.but25>=0?.06:fol?(df>2.2?.04:rnd(.8,2)):rnd(.2,1)<.4?.12:rnd(1.2,3.5);if(topT(a.i)==='e')emit('drop',a.x,a.y+.4,a.z,4,.8,1.8,.13,.5)}}
   else{a.y=mix(a.y,floorY(a.i),1-Math.exp(-12*dt));if(a.ti){a.ry=turn(a.ry,a.tr,1-Math.exp(-5*dt));a.wait=9}else if(mode==='dress'&&focus===a){a.ry=turn(a.ry,cy,1-Math.exp(-8*dt));a.wait=2}else if(df<2.6&&!a.sleep||a.joyT>0)a.ry=turn(a.ry,a.joyT>0&&mode!=='play'?cy:Math.atan2(fox.x-a.x,fox.z-a.z),1-Math.exp(-7*dt));
     if(!a.sleep&&a.joyT<=0)a.wait-=dt;
     if(a.wait<=0&&W.c[a.i].length<=UG&&W.c[a.i]&&df>2){const j=surf(a.x,a.z);a.i=j;a.x=j%N+.5;a.z=((j/N)|0)+.5;a.y=floorY(j)+2.5;a.drop=true;a.vy=0;a.wait=2;return}
     if(a.wait<=0){const x=a.i%N,z=(a.i/N)|0,hx=a.home%N,hz=(a.home/N)|0,c=[];for(const [dx,dz] of DIR){const X=x+dx,Z=z+dz;if(X<0||Z<0||X>=N||Z>=N)continue;const j=I(X,Z),n=W.c[j].length;if((!n&&!(fol&&swim()&&!W.c[at(fox.x,fox.z)]))||solid(j)||Math.abs(n-W.c[a.i].length)>1||friends.some(o=>o!==a&&(o.i===j||o.to===j))||j===at(fox.x,fox.z))continue;
-        const g=fol?Math.hypot(X+.5-fox.x,Z+.5-fox.z):Math.max(0,Math.hypot(X-hx,Z-hz)-2.5)*3;c.push([g+(W.d[j]?fol?.6:1.8:0)+rnd(fol?.5:1)-(a.f.id==='loutre'&&topT(j)==='e'?.5:0),j])}
+        const g=a.but25>=0?Math.hypot(X-a.but25%N,Z-((a.but25/N)|0))*3:fol?Math.hypot(X+.5-fox.x,Z+.5-fox.z):Math.max(0,Math.hypot(X-hx,Z-hz)-2.5)*3;c.push([g+(W.d[j]?fol?.6:1.8:0)+rnd(fol?.5:1)-(a.f.id==='loutre'&&topT(j)==='e'?.5:0),j])}
       c.sort((p,q)=>p[0]-q[0]);if(c.length&&!(fol&&df<1.9)){a.to=c[0][1];a.t=0}else a.wait=rnd(.5,1.5)}}
   a.sq=Math.max(0,(a.sq||0)-dt);const s=Math.sin((a.sq||0)/.25*Math.PI)*.2,jp=a.joyT>0&&!a.drop?Math.abs(Math.sin(t*7))*.16:0,br=Math.sin(t*(a.sleep?1.3:2.5)+a.ph)*(a.sleep?.035:.018);
   a.root.position.set(a.x,a.y+jp,a.z);a.root.rotation.y=a.ry;a.b.scale.set(1+s*.7-br,(a.sleep?.86:1)-s+br+jp*.3,1+s*.7-br);
@@ -4330,7 +4330,7 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='3.8',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='3.9',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,7 +4372,7 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['tul_o','Le jardin des hybrides','Rosalie t’offre des tulipes rouges, jaunes et blanches. Plante-les deux par deux, côte à côte : une nouvelle couleur peut pousser entre elles !'],['tul_a','Neuf couleurs à trouver','Orange, rose, violette, bleue, noire… et la tulipe arc-en-ciel, très rare. Arroser aide, et chaque couleur trouvée se plante partout.'],['serre21','Une serre et un titre','Une petite serre à la 5e couleur, et le titre « Main verte » quand elles y sont toutes.']];
+const NEUF9=[['etal25','Ta boutique','Moka t’offre un étal de marché. Mets-y ce que tu cuisines, cultives ou trouves : le jour, tes voisins viennent à pied l’acheter.'],['etal25b','Des commandes à remplir','Tes voisins et les gens du port passent commande. Livre-les pour gagner des noisettes, agrandir ton étal et décrocher un titre.'],['panier25','Acheter chez un ami','En visite, approche-toi de son étal et touche « Acheter » : tes noisettes vont directement dans sa poche.']];
 const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
@@ -5887,8 +5887,11 @@ const AV21=()=>[
   x:()=>ct.pl>=1&&SAL18.m?`Trouvailles au musée ${nbS18('m')}/${SAL18.m.L().length}`:''},
  {id:'hy',ic:'tul_o',t:'Le jardin des hybrides',on:ct.h21!==undefined,av:'Après ta première visite à Port-Châtaigne.',fin:typeof nTul21==='function'&&nTul21()>=9,
   e:()=>nTul21()>=9?'Toutes les couleurs ont poussé. Main verte !':'Plante des tulipes deux par deux, côte à côte, et arrose-les : une nouvelle couleur peut pousser entre elles.',
-  x:()=>`Couleurs trouvées ${nTul21()}/9`}];
-const GO21={hy:()=>toast('Plante deux tulipes côte à côte : une nouvelle couleur peut pousser entre elles.'),pl:()=>toast('Nage loin du bord, puis touche « Plonger ».'),ph:()=>mission16(),tr:()=>carteT17(),mu:()=>mission18(),mg:()=>ct.mg===2?toast('Monte dans ta montgolfière, attends la nuit, et regarde dans le télescope.'):mission19(),ng:()=>mission20()};
+  x:()=>`Couleurs trouvées ${nTul21()}/9`},
+ {id:'bo',ic:'etal25',t:'Ta boutique',on:ct.bo25!==undefined,av:'Quand deux voisins habitent sur ton île.',fin:ct.bo25>=4,
+  e:()=>ct.bo25>=4?'Dix commandes livrées : Étoile du marché !':ct.bo25>=3?'Le grand étal est à toi. Livre 10 commandes pour devenir « Étoile du marché ».':ct.bo25>=2?'Livre 3 commandes pour agrandir ton étal.':'Pose ton étal, mets-y quelque chose à vendre, et attends un client.',
+  x:()=>`Objets vendus ${ct.et25?.nv|0} · Commandes livrées ${ct.et25?.cm|0}`,b:['Ton étal',()=>DU.etal25?.()]}];
+const GO21={bo:()=>DU.etal25?.(),hy:()=>toast('Plante deux tulipes côte à côte : une nouvelle couleur peut pousser entre elles.'),pl:()=>toast('Nage loin du bord, puis touche « Plonger ».'),ph:()=>mission16(),tr:()=>carteT17(),mu:()=>mission18(),mg:()=>ct.mg===2?toast('Monte dans ta montgolfière, attends la nuit, et regarde dans le télescope.'):mission19(),ng:()=>mission20()};
 DU.avT9=()=>ct.arr||obj.voyage||ct.ph!==undefined?`<button data-t="avt" aria-pressed="${tab==='avt'}">Aventures</button>`:'';
 DU.avP9=()=>{const L=AV21(),n=L.filter(q=>q.fin).length,T=stat.tit18||[];let prec=true;
  return`<p class="pt2">${n} grande${n>1?'s':''} aventure${n>1?'s':''} sur ${L.length}</p><div class="pb" style="margin:0 6px 12px"><i style="width:${Math.round(100*n/L.length)}%"></i></div>`+L.map(q=>{const on=q.on,k=q.fin,vu=on||prec;prec=k;
@@ -6062,6 +6065,152 @@ const pousse21=()=>{const L=[];for(let i=0;i<N*N;i++)if(/^tul_/.test(W.d[i]?.t||
 {const a0=DU.apresA;let tP=0,tA=0,tD=0;DU.apresA=(dt,t)=>{a0?.(dt,t);if(DU.vis||IN||CT||VOY||mode!=='play')return;if((tP+=dt)>30){tP=0;pousse21()}
  if((tD-=dt)>0)return;tD=2;if(ct.h21===undefined&&ct.arr){if((tA+=2)<12||$('#win:not([hidden]),#card:not([hidden])'))return;ct.h21=1;obj.tul21=1;for(const c of ['r','j','b'])decouvre21(c);save();bar();if(!window.__manual)setTimeout(()=>mode==='play'&&carte16('tul_o','Le jardin des hybrides','Rosalie, la fleuriste : « Je t’offre des tulipes rouges, jaunes et blanches ! Plante-les deux par deux, côte à côte : parfois, une fleur d’une nouvelle couleur pousse entre elles. Arrose-les, ça aide ! »','',[['Merci, Rosalie !']]),800)}}}
 if(window.__manual)Object.assign(DU.T,{TUL21,enfant21,pousse21,nTul21,ARRO21});
+/* =====================================================================
+   TA BOUTIQUE
+   Un étal de marché sur ton île. Tu y poses ce que tu cuisines, cultives
+   ou trouves ; le jour, tes voisins viennent à pied l’acheter. Ils passent
+   aussi des commandes, avec les gens du port. Un ami en visite peut acheter
+   sur ton étal : ses noisettes vont dans ta poche.
+   ===================================================================== */
+const BOIS25='#e7b585',BOIS25b='#d9a06f',BOIS25c='#c98f62',CREME25='#fff3e2',BLC25='#fffaf1',CAP25=300;
+const AUV25=(c1,c2)=>[0,1,2,3,4,5].map(i=>P(rbox(.168,.035,.58,.012),i%2?c2:c1,-.49+.1633*(i+.5),1.36,.1,1,1,1,.36,0,0));
+const COMPT25=(c)=>[P(rbox(.92,.47,.44,.05),BOIS25,0,.235,.06),[-.3,0,.3].map(x=>P(rbox(.28,.36,.02,.012),BOIS25b,x,.2,.285)),P(rbox(.98,.06,.5,.025),CREME25,0,.5,.07),
+ [0,1,2,3,4,5,6].map(i=>P(rbox(.14,.1,.015,.008),i%2?BLC25:c,-.42+i*.14,.42,.31)),face(.2,.3,1.1,.09),
+ [-1,1].map(k=>[P(rbox(.07,1.42,.07,.025),BOIS25c,k*.45,.71,-.12),P(Cyl,BOIS25c,k*.46,.9,.33,.02,.74,.02)])];
+const NOIX25=(c,y)=>[P(Sph,c,0,y,-.105,.055,.065,.03),P(Sph,c==='#c98f62'?'#8a5c48':'#e8b04a',0,y+.045,-.105,.062,.03,.033),P(Cyl,'#8a5c48',0,y+.08,-.105,.008,.03,.008)];
+const ETAL25=()=>[COMPT25('#ff9aa8'),AUV25('#ff8f9f',BLC25),[0,1,2,3,4,5].map(i=>P(Sph,i%2?BLC25:'#ff8f9f',-.49+.1633*(i+.5),1.245,.37,.082,.06,.025)),
+ P(rbox(.62,.28,.04,.03),BOIS25c,0,1.6,-.16),P(rbox(.56,.22,.05,.03),CREME25,0,1.6,-.14),NOIX25(BOIS25c,1.58),
+ P(rbox(.24,.13,.18,.02),BOIS25b,-.33,.065,.41),[[-.39,.42],[-.33,.37],[-.27,.43],[-.34,.46]].map(([x,z],j)=>P(Sph,j%2?'#ff6f7d':'#ff8f6a',x,.16,z,.045)),
+ P(new T.CylinderGeometry(.1,.08,.11,16),'#e0ad7d',.33,.055,.41),P(Sph,'#ffa65a',.31,.13,.4,.045),P(Sph,'#ffb85a',.36,.14,.43,.04),P(Sph,'#ffa65a',.34,.15,.37,.04)];
+const ETAL25b=()=>[COMPT25('#7fd3c0'),AUV25('#7fd3c0',BLC25),[0,1,2,3,4,5,6,7].map(i=>P(new T.ConeGeometry(1,1,3),['#ff8f9f','#ffd84a','#7fd3c0','#b48cf0'][i%4],-.43+i*.123,1.2,.375,.045,.09,.015,Math.PI,0,0)),
+ [-1,1].map(k=>[P(Sph,'#ffe9a0',k*.46,1.1,.36,.05,.065,.05),P(Cyl,'#ff8f9f',k*.46,1.17,.36,.035,.025,.035)]),
+ P(rbox(.68,.32,.04,.03),GD,0,1.62,-.16),P(rbox(.62,.26,.05,.03),CREME25,0,1.62,-.14),NOIX25(GD,1.6),[-1,1].map(k=>P(Sph,'#ff8f9f',k*.2,1.62,-.11,.03,.03,.015)),
+ [-1,1].map(k=>[P(rbox(.22,.11,.15,.02),BOIS25b,k*.34,.055,.42),[-.06,0,.06].map((dx,j)=>[P(Sph,'#86cf73',k*.34+dx,.13,.42,.045,.035,.045),P(Sml,['#ff8f9f','#ffd84a','#b48cf0'][j],k*.34+dx,.17,.43,.028)])])];
+const PAN25=()=>[P(new T.CylinderGeometry(.42,.31,.42,26),BOIS25b,0,.21,0),[.07,.17,.27,.37].map((y,i)=>P(new T.TorusGeometry(.315+.105*y/.42,.022,6,30),i%2?BOIS25c:BOIS25,0,y,0,1,1,1,HP)),
+ P(new T.TorusGeometry(.42,.04,8,30),BOIS25,0,.42,0,1,1,1,HP),P(new T.TorusGeometry(.36,.035,8,24,Math.PI),BOIS25c,0,.44,0),
+ P(Sph,'#ffa04a',.14,.52,.06,.17,.14,.17),P(Cyl,'#7a9a4a',.14,.67,.06,.02,.05,.02),P(Sph,'#8fd47a',-.16,.5,.06,.15,.13,.15),P(Sph,'#b5e59a',-.15,.54,.13,.09,.08,.05),
+ P(Sph,'#ff6f7d',.05,.5,-.2,.09),P(Sph,'#ff7f8a',-.1,.48,-.17,.08),P(Sph,'#e0a052',-.02,.49,.25,.16,.07,.08,0,.4,0),
+ [0,1,2,3,4].map(j=>P(Sml,'#b48cf0',.25+(j%2)*.05,.5+((j/2)|0)*.05,-.12+(j%3)*.04,.04)),[-1,1].map(k=>P(tear,'#ff9a4d',k*.06-.04,.6,-.04,.04,.12,.04,0,0,k*.3)),
+ P(Sph,'#ff9db4',0,.8,0,.045,.04,.04),[-1,1].map(k=>P(Sph,'#ff9db4',k*.065,.8,0,.05,.035,.03,0,0,k*.5)),face(.2,.37,1.25,.1)];
+for(const [k,f,n] of [['etal25',ETAL25,'Étal de marché'],['etal25b',ETAL25b,'Grand étal'],['panier25',PAN25,'Panier gourmand']]){
+ G[k]=f;geo[k]=mg([f()]);decos.push(k);const m=new T.InstancedMesh(geo[k],deco,N*N);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);inst[k]=m;
+ SOLID.add(k);RB[k]=.5;SH[k]=()=>SHOT(new T.Mesh(geo[k],deco),-.4,k==='panier25'?.2:.3);NAM[k]=LAB[k]=n;CAT.d[1].push(k);GIFT[k]=k}
+TIT18.marche='Étoile du marché';
+document.head.insertAdjacentHTML('beforeend','<style>#shop.et25 .grid button.vide25{min-height:118px;background:transparent;box-shadow:inset 0 0 0 2px #ead8c4;color:#b39c85;font-size:13px}#shop.et25 .pt3{margin:14px 4px 8px;font-weight:700;font-size:15px}#shop.et25 .cmd25{display:flex;gap:10px;align-items:flex-start;background:#fbf0e3;border-radius:18px;padding:10px 12px;margin:0 0 10px;text-align:left}#shop.et25 .cmd25>img{width:58px;height:58px;flex:none}#shop.et25 .cmd25 h3{margin:2px 0;font-size:17px}#shop.et25 .cmd25 p{margin:0 0 6px;font-size:14px;line-height:1.25}#shop.et25 .bt25{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}#shop.et25 .bt25 .big{flex:1;min-width:150px;display:inline-flex;align-items:center;justify-content:center;gap:6px}#shop.et25 .bt25 .big img{width:22px;height:22px}#shop.et25 .bt25 .pzb{margin:0}</style>');
+/* ---------- ce qui se vend, et à quel prix ---------- */
+const vend25=k=>!!k&&(/^(p|t|r|c|q)_/.test(k)?!!info2OK(k):['carotte','champi','branche','miel'].includes(k)||!!CULT[k]);
+const val25=k=>Math.max(1,info2(k)?.v||1),prix25=k=>Math.max(2,Math.round(val25(k)*1.5)),nom25=k=>info2(k)?.n||LAB[k]||k;
+const myE25=()=>DU.vis?DU.vis.moi?.ct?.et25:ct.et25,cap25=()=>ct.bo25>=3?6:4;
+const ET=()=>{const E=ct.et25||={L:[],C:[],cm:0,nv:0,g:0,j:jr(),nC:0,tc:0,t:Date.now(),vu:['carotte','champi','branche']};while(E.L.length<cap25())E.L.push(null);if(E.j!==jr()){E.j=jr();E.g=0;E.nC=0}return E};
+let ETL25=[],B25=null,dirtyB25=0,TAB25='v',sig25='';
+const VIT25=new Map(),P25=new Map(),GI25={};
+const centre25=i=>[i%N+.5,((i/N)|0)+.5],proche25=()=>{let b=-1,d=1.55;for(const i of ETL25){const [x,z]=centre25(i),e=Math.hypot(x-fox.x,z-fox.z);if(e<d){d=e;b=i}}return b};
+/* ---------- les objets posés sur le comptoir, en vrai relief ---------- */
+const PAQ25=()=>mg([P(rbox(.3,.24,.3,.04),'#ffb3c9',0,.12,0),P(rbox(.32,.05,.06,.01),BLC25,0,.24,0),P(rbox(.06,.05,.32,.01),BLC25,0,.24,0),P(Sph,BLC25,0,.29,0,.06,.04,.04)]);
+const BRAN25=()=>mg([P(Cyl,'#a97a5c',0,.3,0,.05,.62,.05,0,0,-.7),P(Cyl,'#a97a5c',.12,.42,0,.03,.3,.03,0,0,.5),P(tear,'#8fd47a',.02,.6,0,.07,.12,.02,0,0,.4),P(tear,'#9ad97c',.3,.6,0,.07,.12,.02,0,0,-.8)]);
+const geoI25=k=>GI25[k]||=(()=>{let g=null;try{g=/^(p|c|r|q|t)_/.test(k)&&info2OK(k)?lootG(k):k==='miel'?mg([miel()]):k==='branche'?BRAN25():geo[k]||null}catch(e){g=null}g||=PAQ25();if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,s=.2/Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z,.01);return{g,s,ox:-(b.max.x+b.min.x)/2*s,oy:-b.min.y*s,oz:-(b.max.z+b.min.z)/2*s}})();
+const TAG25=mg([P(rbox(.1,.065,.012,.01),BLC25,0,0,0,1,1,1,-.5,0,0),P(Sml,BOIS25c,-.025,0,.008,.014)]);
+const POS25=c=>c>4?[[-.3,0],[0,0],[.3,0],[-.3,.2],[0,.2],[.3,.2]]:[[-.33,.16],[-.11,.16],[.11,.16],[.33,.16]];
+const GR25=new T.Group();scene.add(GR25);
+const majG25=()=>{const i=ETL25[0],d=W.d[i];if(!d)return;const E=DU.vis?null:ct.et25,O=DU.vis?VIT25.get(DU.vis.id):null;
+ const L=E?E.L.map((S,s)=>S&&[s,S.k]).filter(Boolean):(O?.L||[]).map(e=>[e[0],e[1]]),c=E?E.L.length:(O?.c||4),sg=c+'|'+L.join(';');
+ if(sg!==sig25){sig25=sg;GR25.clear();const PO=POS25(c);for(const [s,k] of L){const q=PO[s];if(!q)continue;const gi=geoI25(k),m=new T.Mesh(gi.g,deco);m.scale.setScalar(gi.s);m.position.set(q[0]+gi.ox,.53+gi.oy,q[1]+gi.oz);m.castShadow=true;GR25.add(m);const t9=new T.Mesh(TAG25,deco);t9.position.set(q[0]+.075,.565,q[1]+.085);GR25.add(t9)}}
+ GR25.position.set(i%N+.5,(W.c[i].length-UG)*BH-(topT(i)==='e'?.2:0)-.01,((i/N)|0)+.5);GR25.rotation.y=d.r||0;GR25.scale.setScalar(scl[d.s]||1)};
+/* ---------- les voisins viennent acheter ---------- */
+const DITA25=['Miam, merci !','Je le voulais tellement !','Ton étal est le meilleur !','À demain !','Ça sent bon !'];
+const vente25=(a,i,hors)=>{const E=ET(),F=E.L.map((S,s)=>S?s:-1).filter(s=>s>=0);if(!F.length)return 0;const s=F[rnd(F.length)|0],S=E.L[s],p=prix25(S.k),q=Math.min(S.n,Math.max(1,Math.ceil(12/p))),g=p*q,k=S.k;
+ S.n-=q;if(S.n<=0)E.L[s]=null;E.g+=g;E.nv+=q;dirtyB25=1;if(hors)return[k,q,g];
+ const [x,z]=centre25(i);earn(g,x,1.1,z);if(a){a.joyT=2.2;emit('heart',a.x,a.y+1,a.z,5,.6,1,.22,1.2);if(Math.hypot(a.x-fox.x,a.z-fox.z)<9)say(a,DITA25[rnd(DITA25.length)|0])}
+ toast(`${a?.f.nom||'Un voisin'} a acheté à ton étal : ${nom25(k)} ×${q}.`);
+ if(ct.bo25===1){ct.bo25=2;setTimeout(()=>win('etal25','Ta première vente !',`${a?.f.nom||'Un voisin'} a acheté ${nom25(k).toLowerCase()} à ton étal. Tes voisins passeront souvent, sauf la nuit. Regarde aussi les commandes !`),900)}
+ save();quest();if(ouv25())ui25();return g};
+const acheteur25=()=>{const E=ET(),i=ETL25[0];if(i===undefined||night||E.g>=CAP25||!E.L.some(Boolean))return;
+ const L=friends.filter(a=>!a.sleep&&!a.run&&!a.path&&!a.sit&&!a.drop&&!a.danse&&!enPause(a.f.id));if(!L.length)return;
+ const nf=L.filter(a=>!(suitMoi(a.f.id)&&Math.hypot(a.x-fox.x,a.z-fox.z)<12)),M=nf.length?nf:L,a=M[rnd(M.length)|0],d=W.d[i],r=d.r||0,x=i%N+Math.round(Math.sin(r)),z=((i/N)|0)+Math.round(Math.cos(r));
+ const j=x>=0&&z>=0&&x<N&&z<N&&W.c[I(x,z)]?.length&&!solid(I(x,z))?I(x,z):i;a.but25=j;a.wait=Math.min(a.wait||0,.2);B25={a,t:0,i}};
+const suitB25=dt=>{const b=B25,a=b.a;if(!friends.includes(a)||a.sleep){a.but25=-1;B25=null;return}b.t+=dt;const [x,z]=centre25(b.i);if(Math.hypot(a.x-x,a.z-z)<1.3||b.t>30){a.but25=-1;B25=null;if(W.d[b.i]&&/^etal25/.test(W.d[b.i].t))vente25(a,b.i)}};
+/* pendant ton absence, l’étal continue (un peu) */
+const absent25=ms=>{const E=ET();let n=Math.min(4,Math.floor(ms/72e4)),tot=0;const V=[];while(n-->0&&E.g<CAP25){const r=vente25(null,ETL25[0],1);if(!r)break;V.push(`${nom25(r[0])} ×${r[1]}`);tot+=r[2]}
+ if(!tot)return;if(ct.bo25===1)ct.bo25=2;earn(tot);save();quest();win('etal25','Pendant ton absence…',`Tes voisins sont passés à ton étal : ${V.join(', ')}. +${tot} noisettes !`)};
+/* ---------- les commandes ---------- */
+const NPC25={maire:['q','c'],brioche:['l','m'],glacon:['p'],ecaille:['t','p'],barnabe:['b','r'],rosalie:['l','m'],nenuphar:['*']};
+const DIT25={maire:'Pour le banquet de la mairie !',brioche:'Pour mes gâteaux de demain.',glacon:'Ma poissonnerie est presque vide !',ecaille:'Pour la vitrine du musée.',barnabe:'J’ai un meuble à finir.',rosalie:'Pour décorer ma boutique.',nenuphar:'Un colis à préparer pour un ami.'};
+const DITF25=['Pour un pique-nique !','J’ai un petit creux…','C’est pour une fête surprise.','Pour faire plaisir à un ami.','Pour le dîner de ce soir.','Pour ma collection !'];
+const cat25=k=>k[1]==='_'?k[0]:k==='miel'?'m':k==='branche'?'b':'l';
+const client25=w=>{const k=w.slice(2);if(w[0]==='f'){const f=FR.find(f=>f.id===k);return{n:f?.nom||'Un voisin',ic:f?k:'etal25'}}return{n:NPC[k]?.n||'Quelqu’un du port',ic:NPC[k]?'n_'+k:'etal25'}};
+const cmd25=()=>{const E=ET(),pris=new Set(E.C.map(o=>o.w)),R=friends.map(a=>'f:'+a.f.id).filter(w=>!pris.has(w)),Nn=Object.keys(NPC25).filter(k=>NPC[k]&&!pris.has('n:'+k)).map(k=>'n:'+k);
+ const w=R.length&&(rnd(1)<.6||!Nn.length)?R[rnd(R.length)|0]:Nn[rnd(Nn.length)|0];if(!w)return false;
+ const V=E.vu.filter(vend25),pref=w[0]==='n'?NPC25[w.slice(2)]:['l','q','p','m','c'];const U=new Set(E.C.flatMap(o=>o.L.map(e=>e[0])));let P9=V.filter(k=>(pref.includes('*')||pref.includes(cat25(k)))&&!U.has(k));if(!P9.length)P9=V.filter(k=>!U.has(k));if(!P9.length)P9=V;if(!P9.length)P9=['carotte','champi'];
+ const nk=Math.min(P9.length,rnd(1)<.5?1:rnd(1)<.8?2:3),K=[...P9].sort(()=>rnd(1)-.5).slice(0,nk),L=K.map(k=>[k,Math.max(1,Math.min(6,Math.round(rnd(14,30)/val25(k))))]),s=L.reduce((n,[k,q])=>n+val25(k)*q,0);
+ E.C.push({w,L,r:Math.max(25,Math.round((s*1.8+20)/5)*5),d:w[0]==='n'?DIT25[w.slice(2)]:DITF25[rnd(DITF25.length)|0]});E.nC++;return true};
+const pret25=o=>o.L.every(([k,n])=>(bag[k]||0)>=n);
+const livre25=j=>{const E=ET(),o=E.C[j];if(!o)return;if(!pret25(o)){SFX.no();toast('Il te manque encore quelque chose.');return}for(const [k,n] of o.L)prend16(k,n);E.C.splice(j,1);E.cm++;
+ const i=ETL25[0],[x,z]=i>=0?centre25(i):[fox.x,fox.z],w=client25(o.w);earn(o.r,x,1.2,z);SFX.yay?.();const a=friends.find(a=>'f:'+a.f.id===o.w);if(a){a.joyT=3;emit('heart',a.x,a.y+1,a.z,6,.6,1,.22,1.2);if(Math.hypot(a.x-fox.x,a.z-fox.z)<9)say(a,'Merci, c’est parfait !')}
+ toast(`${w.n} te remercie ! (${E.cm} commande${E.cm>1?'s':''} livrée${E.cm>1?'s':''})`);
+ if(E.cm>=3&&ct.bo25<3){ct.bo25=3;obj.etal25b=1;for(let q=0;q<N*N;q++)if(W.d[q]?.t==='etal25'){W.d[q]={...W.d[q],t:'etal25b'};dirty=true}ET();bar();setTimeout(()=>{win('etal25b','Le grand étal !','Tes clients sont ravis : Moka agrandit ton étal. Six places pour vendre, et un auvent tout neuf ! Et 150 noisettes.');earn(150)},700)}
+ if(E.cm>=10&&ct.bo25<4){ct.bo25=4;obj.panier25=1;titre18('marche');bar();setTimeout(()=>{win('panier25','Étoile du marché !','Dix commandes livrées : te voilà « Étoile du marché » ! Moka t’offre un panier gourmand pour ton île, et 500 noisettes.');earn(500)},4200)}
+ save();quest();ui25('c')};
+/* ---------- poser, reprendre ---------- */
+const pose25=k=>{const E=ET();if(!(bag[k]>0)||!vend25(k))return;let s=E.L.findIndex(S=>S&&S.k===k&&S.n<9);if(s<0)s=E.L.findIndex(S=>!S);if(s<0){toast('Ton étal est plein.');SFX.no();return}E.L[s]||={k,n:0};E.L[s].n++;if(!--bag[k])delete bag[k];tone(660,0,.06,.07);dirtyB25=1;save();quest()};
+const reprend25=s=>{const E=ET(),S=E.L[s];if(!S)return;S.n--;put(S.k,1);if(S.n<=0)E.L[s]=null;tone(520,0,.06,.07);dirtyB25=1;save();quest()};
+/* ---------- ton étal (ton côté) ---------- */
+const ouv25=v=>!$('#book').hidden&&!!$(v?'#shop.etv25':'#shop.et25:not(.etv25)');
+const FERME25='<button class="rd" id="bx" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+const ui25=(tab=TAB25)=>{if(DU.vis)return;TAB25=tab;const e=$('#book'),D=e.firstElementChild,y0=D.querySelector('#shop.et25')?D.scrollTop:0;mode='book';const E=ET(),C=E.C,nV=E.L.filter(Boolean).length,sac=Object.keys(bag).filter(k=>bag[k]>0&&vend25(k)).sort((a,b)=>prix25(b)-prix25(a));
+ const msg=!ETL25.length?'« Pose ton étal sur ton île (touche Décorer), puis remplis-le ! »':!friends.length?'« Personne n’habite encore sur ton île pour acheter… »':E.g>=CAP25?'« Tes voisins ont fait assez d’achats pour aujourd’hui. Ils reviendront demain ! »':night?'« La nuit, tes voisins dorment. Ils reviendront au matin. »':!nV?'« Ton étal est vide. Touche un objet de ton sac pour le mettre en vente. »':'« Tes voisins passent acheter, une fois et demie mon prix. Touche un objet sur l’étal pour le reprendre. »';
+ const nx=ct.bo25<3?' · à 3 : le grand étal':ct.bo25<4?' · à 10 : un titre et une surprise':'';
+ const V=`<p class="pt3">Sur ton étal</p><div class="grid">${E.L.map((S,s)=>S?`<button data-s="${s}"><img ${im(S.k)} alt="">${nom25(S.k)}<small>×${S.n}</small><span class="pr"><img ${im('noix')} alt="">${prix25(S.k)}</span></button>`:`<button class="vide25" disabled>Place libre</button>`).join('')}</div>
+ <p class="pt3">Ton sac</p>${sac.length?`<div class="grid">${sac.map(k=>`<button data-k="${k}"><img ${im(k)} alt="">${nom25(k)}<small>×${bag[k]}</small><span class="pr"><img ${im('noix')} alt="">${prix25(k)}</span></button>`).join('')}</div>`:'<p class="pt2">Rien à vendre dans ton sac. Cueille, pêche, cuisine… et reviens !</p>'}
+ <p class="pt2">Ventes d’aujourd’hui : ${Math.min(E.g,CAP25)}/${CAP25} noisettes · ${E.nv} objet${E.nv>1?'s':''} vendu${E.nv>1?'s':''} en tout</p>`;
+ const K=(C.length?C.map((o,j)=>{const w=client25(o.w),ok=pret25(o);return`<article class="cmd25"><img ${im(w.ic)} alt=""><div style="flex:1"><h3>${w.n}</h3><p>« ${o.d} »</p><div class="need">${o.L.map(([k,n])=>`<span class="${(bag[k]||0)>=n?'ok':''}"><img ${im(k)} alt="${nom25(k)}">${Math.min(bag[k]||0,n)}/${n}</span>`).join('')}</div><div class="bt25"><button class="big sm ${ok?'':'alt'}" data-l="${j}">${ok?'Livrer':'Il en manque'} · ${o.r} <img ${im('noix')} alt=""></button><button class="pzb" data-x="${j}">Pas cette fois</button></div></div></article>`}).join(''):`<p class="pt2">${E.nC>=5?'Plus de commandes pour aujourd’hui. Reviens demain !':ETL25.length?'Pas de commande pour l’instant. Reviens dans un petit moment !':'Pose ton étal : les commandes arriveront.'}</p>`)+`<p class="pt2">Commandes livrées : ${E.cm}${nx}</p>`;
+ D.innerHTML=`<div id="shop" class="et25"><header><h2>Ton étal</h2><span style="display:flex;gap:8px;align-items:center"><span class="pr" style="font-size:20px"><img ${im('noix')} alt="">${coin}</span>${FERME25}</span></header><div class="mk"><img ${im('hibou')} alt="Moka"><p>${msg}</p></div><div class="tabs"><button data-t="v" aria-pressed="${tab==='v'}">Vitrine ${nV}/${E.L.length}</button><button data-t="c" aria-pressed="${tab==='c'}">Commandes ${C.length}</button></div>${tab==='v'?V:K}</div>`;
+ e.hidden=false;D.scrollTop=y0;D.querySelector('#bx').onclick=shut;
+ D.querySelector('#shop').onclick=x=>{const b=x.target.closest('button');if(!b||b.disabled)return;const q=b.dataset;if(q.t){tone(700,0,.06,.07);D.scrollTop=0;ui25(q.t);return}if(q.k){pose25(q.k);ui25()}else if(q.s){reprend25(+q.s);ui25()}else if(q.l){livre25(+q.l)}else if(q.x){ET().C.splice(+q.x,1);save();toast('Pas de souci, une autre fois !');ui25()}}};
+DU.etal25=()=>{if(DU.vis){toast('Ton étal est sur ton île.');return}ui25()};
+/* ---------- l’étal d’un ami (en visite) ---------- */
+const uiV25=()=>{const V=DU.vis;if(!V)return;const e=$('#book'),D=e.firstElementChild;mode='book';const q=amiI(V.id),O=VIT25.get(V.id),nm=propre(V.n,14)||'ton ami',L=O?.L||[];
+ const msg=!q?`« ${nm} n’est pas là : l’étal est fermé pour l’instant. »`:!O?'« Un instant… »':L.length?`« Touche un objet pour l’acheter. Tes noisettes vont à ${nm}. »`:`« Rien à vendre pour l’instant. Dis à ${nm} de remplir son étal ! »`;
+ D.innerHTML=`<div id="shop" class="et25 etv25"><header><h2>L’étal de ${nm}</h2><span style="display:flex;gap:8px;align-items:center"><span class="pr" style="font-size:20px"><img ${im('noix')} alt="">${coin}</span>${FERME25}</span></header><div class="mk"><img ${im(W.d[ETL25[0]]?.t||'etal25')} alt=""><p>${msg}</p></div>${q&&L.length?`<div class="grid">${L.map(([s,k,n,p])=>`<button data-s="${s}" class="${coin<p?'alt':''}"><img ${im(k)} alt="">${nom25(k)}<small>×${n}</small><span class="pr"><img ${im('noix')} alt="">${p}</span></button>`).join('')}</div>`:''}</div>`;
+ e.hidden=false;D.scrollTop=0;D.querySelector('#bx').onclick=shut;D.querySelector('.grid')?.addEventListener('click',x=>{const b=x.target.closest('button[data-s]');if(b)achete25(+b.dataset.s)});if(q&&!O)dis(q,'b1')};
+const achete25=s=>{const V=DU.vis,q=V&&amiI(V.id),e=q&&VIT25.get(V.id)?.L.find(e=>e[0]===s);if(!e){SFX.no();return}const [,k,,p]=e;if(!pay(p))return;
+ const id=(String(AM().id).replace(/\W/g,'').slice(0,12)||'ami')+'.'+Date.now().toString(36);P25.set(id,{k,p,ref:0});dis(q,'b3',{id,s,k,p});toast('Un instant…');
+ setTimeout(()=>{const g=P25.get(id);if(g&&!g.ref){g.ref=1;coin+=p;toast('L’étal ne répond pas. Réessaie dans un moment.')}},9000)};
+/* ---------- les messages entre amis ---------- */
+const vitP25=()=>{const E=myE25();return E?{c:E.L.length,L:E.L.map((S,s)=>S&&[s,S.k,S.n,prix25(S.k)]).filter(Boolean)}:{c:0,L:[]}};
+const diffuse25=q=>{const o=vitP25();for(const g of q?[q]:DU.P.values())if(!g.muet&&!g.vieux&&(q||String(g.e||'').startsWith('i/'+MOI9())))dis(g,'b2',o)};
+H9.b1=q=>diffuse25(q);
+H9.b2=(q,o)=>{if(!o||!Array.isArray(o.L)||typeof q?.id!=='string')return;const c=nb(o.c,0,6,0)|0,L=[];for(const e of o.L.slice(0,6)){if(!Array.isArray(e))continue;const s=nb(e[0],0,5,-1)|0,k=mot(e[1]),n=nb(e[2],1,99,0)|0,p=nb(e[3],1,99999,0)|0;if(s<0||!n||!p||!vend25(k))continue;L.push([s,k,n,p])}
+ VIT25.set(q.id,{c,L,t:performance.now()});if(DU.vis?.id===q.id&&ouv25(1))uiV25()};
+H9.b3=(q,o)=>{if(!o||typeof o.id!=='string'||!/^[\w.]{4,40}$/.test(o.id))return;const E=myE25(),s=nb(o.s,0,5,-1)|0,k=mot(o.k),p=nb(o.p,0,99999,0)|0,S=E?.L[s];
+ if(!S||S.k!==k||prix25(k)!==p||S.n<1){dis(q,'b4',{id:o.id,ok:0,r:E?'v':'f'});diffuse25(q);return}
+ S.n--;if(S.n<=0)E.L[s]=null;E.nv++;const i=DU.vis?-1:ETL25[0];if(i>=0){const [x,z]=centre25(i);earn(p,x,1.1,z)}else earn(p);
+ toast(`${nomQ(q)} a acheté à ton étal : ${nom25(k)} !`);save();dis(q,'b4',{id:o.id,ok:1});dirtyB25=1;if(ouv25())ui25()};
+H9.b4=(q,o)=>{const id=typeof o?.id==='string'?o.id:'',g=P25.get(id);if(!g)return;P25.delete(id);
+ if(o.ok){if(g.ref)coin=Math.max(0,coin-g.p);put(g.k,1);SFX.grow();toast(`Tu as acheté ${nom25(g.k).toLowerCase()} ! C’est dans ton sac.`);save()}else{if(!g.ref)coin+=g.p;toast(o.r==='f'?'L’étal est fermé pour l’instant.':'Oh, quelqu’un l’a acheté juste avant toi !')}
+ if(ouv25(1))uiV25()};
+/* ---------- l’action près de l’étal ---------- */
+{const p0=DU.pres9;DU.pres9=()=>!IN&&!CT&&!VOY&&!fox.seat&&ETL25.length&&proche25()>=0?{k:DU.vis?'etalV25':'etal25',q:{},pr:1}:p0()}
+USE.etal25=['Ton étal',()=>pic[W.d[ETL25[0]]?.t||'etal25']];DO.etal25=()=>ui25();USE.etalV25=['Acheter',()=>pic[W.d[ETL25[0]]?.t||'etal25']];DO.etalV25=()=>uiV25();
+/* ---------- le bandeau ---------- */
+{const m0=DU.mis9;DU.mis9=()=>{if(m0())return true;const s=ct.bo25;if(!(s>=1&&s<4)||IN||CT||DU.vis)return false;const E=ET();let h,p;
+ if(s===1){h='Ta boutique · 0/1';p=!ETL25.length?'Pose ton étal sur ton île : touche Décorer.':E.L.some(Boolean)?'Attends qu’un voisin vienne acheter… (le jour)':'Mets quelque chose en vente sur ton étal.'}
+ else{const n=s===2?3:10;h=`Ta boutique · ${Math.min(E.cm,n)}/${n}`;p=s===2?'Livre 3 commandes à ton étal pour l’agrandir.':'Livre 10 commandes : un titre t’attend.'}
+ $('#quest').innerHTML=`<i><img ${im('etal25')} alt=""></i><div><b>${h}</b>${p}</div>`;DU.misV9=7;return true}}
+{const q=$('#quest'),o=q.onclick;q.onclick=e=>{if(DU.misV9===7&&!DU.vis&&!CT&&mode==='play'){if(!ETL25.length){toast('Touche Décorer, puis choisis ton étal dans les décorations.');return}ui25();return}o?.(e)}}
+/* ---------- chaque image, et toutes les 2 secondes sur ton île ---------- */
+{const p0=DU.pas;let tL=0,tB=0,tQ=0,nL=-1;DU.pas=(dt,t)=>{p0(dt,t);
+ if((tL-=dt)<=0){tL=.5;const L=[];for(let i=0;i<N*N;i++)if(/^etal25/.test(W.d[i]?.t||''))L.push(i);ETL25=L;if(L.length!==nL){nL=L.length;quest()}}
+ const vu=!IN&&!CT&&!VOY&&ETL25.length>0&&mode!=='home';GR25.visible=vu;if(vu)majG25();
+ if(dirtyB25&&!DU.vis&&(tB-=dt)<=0){tB=.8;dirtyB25=0;diffuse25()}
+ if(DU.vis&&ETL25.length&&(tQ-=dt)<=0){tQ=12;const q=amiI(DU.vis.id),O=VIT25.get(DU.vis.id);if(q&&(!O||performance.now()-O.t>25e3))dis(q,'b1')}}}
+{const a0=DU.apresA;let tD=0,tA=0,tV=25;DU.apresA=(dt,t)=>{a0?.(dt,t);if(DU.vis||IN||CT||VOY||mode!=='play')return;if(B25)suitB25(dt);if((tD-=dt)>0)return;tD=2;
+ if(ct.bo25===undefined){if(ct.h21===undefined||friends.length<2)return;if((tA+=2)<12||$('#win:not([hidden]),#card:not([hidden])'))return;ct.bo25=1;obj.etal25=1;ET();save();bar();quest();
+  if(!window.__manual)setTimeout(()=>mode==='play'&&carte16('hibou','Ta boutique','Moka : « Tes voisins adorent ce que tu cuisines et cultives ! Voici un étal de marché. Pose-le sur ton île (touche Décorer), puis mets-y ce que tu veux vendre : tes voisins viendront l’acheter, et te passeront des commandes. »','',[['Merci, Moka !']]),800);return}
+ const E=ET(),now=Date.now(),abs=now-(E.t||now);E.t=now;for(const k in bag)if(bag[k]>0&&vend25(k)&&!E.vu.includes(k)&&E.vu.length<80)E.vu.push(k);
+ if(!ETL25.length)return;if(abs>72e4&&friends.length&&E.L.some(Boolean)){absent25(abs);return}
+ if(!E.C.length&&!E.nC){cmd25();cmd25();E.tc=0;save()}else if((E.tc+=2)>=240&&E.C.length<3&&E.nC<5){E.tc=0;if(cmd25()){save();toast('Une nouvelle commande t’attend à ton étal !')}}
+ if(!B25&&(tV-=2)<=0){tV=rnd(35,70);acheteur25()}}}
+if(window.__manual)Object.assign(DU.T,{ET25:()=>ct.et25,ET,vente25,acheteur25,cmd25,livre25,pose25,ui25,uiV25,VIT25,prix25,absent25,b25:()=>B25,amis25:()=>friends.map(a=>[a.f.id,!!a.sleep,!!a.run,!!a.path,!!a.sit,!!a.drop,!!a.danse,enPause(a.f.id),a.but25,a.i]),nuit:()=>night,etl25:()=>ETL25,GR25});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
