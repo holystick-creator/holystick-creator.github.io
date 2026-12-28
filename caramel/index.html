@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='23d14bb00fe8';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='ecc7e069aafe';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -2283,7 +2283,7 @@ const rest={};
 const shook={},TREES={arbre:[3,6],noisetier:[10,18]};
 const waterAt=(x,z)=>{const i=at(x,z);return i<0||W.c[i]===''||topT(i)==='e'};
 const shore=()=>{if(CT)return shoreC();const c=at(fox.x,fox.z);if(W.c[c]===''||topT(c)==='e')return null;for(const r of [1.2,1.7])for(const k of [0,.5,-.5,1,-1,1.57,-1.57,2.3,-2.3,3.14]){const a=fox.ry+k,x=fox.x+Math.sin(a)*r,z=fox.z+Math.cos(a)*r;if(waterAt(x,z)){const i=at(x,z);return{x:fox.x+Math.sin(a)*(r+.35),z:fox.z+Math.cos(a)*(r+.35),a,mare:i>=0&&W.c[i]!==''}}}return null};
-const near=()=>{{const b9=DU.balA9?.();if(b9)return b9}if(DU.ban&&!DU.duo&&!DU.mv&&!DU.vol)return DU.assisA?.()||[];if(DU.dos&&!DU.duo&&!DU.mv&&!DU.vol)return[{k:'desc9',q:{}}];if(DU.duo||DU.mv||DU.dos||DU.deg||DU.vol||DU.ban||DU.jeu&&DU.jeu.k!=='peche')return[];const L=near0();if(!IN&&!CT&&!VOY&&tuto>=99){const o=DU.pres9?.();if(o&&(L.length<2||o.k==='phare16'))L.unshift(o)}if(L.length<2){const o=DU.porte9?.();if(o)L.push(o)}return DU.vis&&!DU.vis.cons&&!CT&&!IN?L.filter(q=>!['eat','take','mine'].includes(q.k)):L};
+const near=()=>{{const b9=DU.balA9?.();if(b9)return b9}if(DU.ban&&!DU.duo&&!DU.mv&&!DU.vol)return DU.assisA?.()||[];if(DU.dos&&!DU.duo&&!DU.mv&&!DU.vol)return[{k:'desc9',q:{}}];if(DU.duo||DU.mv||DU.dos||DU.deg||DU.vol||DU.ban||DU.jeu&&DU.jeu.k!=='peche')return[];const L=near0();if(!IN&&!CT&&!VOY&&tuto>=99){const o=DU.pres9?.();if(o&&(L.length<2||o.pr||o.k==='phare16'))L.unshift(o)}if(L.length<2){const o=DU.porte9?.();if(o)L.push(o)}return DU.vis&&!DU.vis.cons&&!CT&&!IN?L.filter(q=>!['eat','take','mine'].includes(q.k)):L};
 const near0=()=>{const L=[];if(CT&&!IN)return nearCity();
   if(IN){if(edit)return L;if(fox.seat)return fox.seat.n>0?L:[{k:'up',q:{}}];const c=[];if(keeper){const e=Math.hypot(keeper.x-fox.x,keeper.z-fox.z);if(e<2.5)c.push([e-2,{k:'npc',q:{a:keeper}}])}for(const q of IN.m){const f=FURN[q.t];if(!f.u||rest[f.u]>clockNow||f.u==='nap'&&need.e>95&&tuto>=99)continue;const R=rect(q),dx=Math.max(R[0]-fox.x,fox.x-R[2],0),dz=Math.max(R[1]-fox.z,fox.z-R[3],0),e=Math.hypot(dx,dz);if(e<.8)c.push([e,{k:f.u,q}])}
     return c.sort((a,b)=>a[0]-b[0]).slice(0,2).map(q=>q[1])}
@@ -2341,7 +2341,7 @@ const coinUI=()=>{$('#coin').innerHTML=`<img ${im('noix')} alt=""><b>${shown}</b
 const donne=n=>earn(n,undefined,undefined,undefined,1);const earn=(n,x,y,z,q0)=>{if(!n)return;coin+=n;if(!q0)fait('gagne',n);const c=$('#coin');c.classList.remove('up');void c.offsetWidth;c.classList.add('up','vu');clearTimeout(earn.v);earn.v=setTimeout(()=>c.classList.remove('vu'),2800);SFX.piece();emit('nut',x??fox.x,y??fox.y+1.1,z??fox.z,Math.min(9,1+(n/7|0)),.9,2.2,.26,1.1);save()};
 const stepCoin=()=>{if(shown!==coin){const d=coin-shown;shown+=Math.sign(d)*Math.max(1,Math.round(Math.abs(d)*.14));if(Math.abs(coin-shown)<1)shown=coin;const b=$('#coin b');b?b.textContent=shown:coinUI()}};
 const has=k=>k==='gateau'?Object.keys(bag).reduce((n,q)=>n+(q.startsWith('c_')?bag[q]:0),0):k==='poisson'?Object.keys(bag).reduce((n,q)=>n+(q[0]==='p'&&q[1]==='_'?bag[q]:0),0):k==='tresor'?Object.keys(bag).reduce((n,q)=>n+(q.startsWith('t_')?bag[q]:0),0):bag[k]||0;
-const info2=k=>k.startsWith('c_')?{...GAT[k.slice(2)],v:Math.round(GAT[k.slice(2)].pr*.4)}:k.startsWith('p_')?FISH[k.slice(2)]:k.startsWith('t_')?LOOT[k.slice(2)]:k.startsWith('r_')?MINR[k.slice(2)]:k.startsWith('q_')?{...PLATS[k.slice(2)],v:PLATS[k.slice(2)].pr}:CULT[k]?{n:CULT[k].n,v:CULT[k].v}:{n:LAB[k],v:{carotte:3,champi:4,branche:2,miel:14}[k]};
+const info2=k=>DU.info9?.(k)||(k.startsWith('c_')?{...GAT[k.slice(2)],v:Math.round(GAT[k.slice(2)].pr*.4)}:k.startsWith('p_')?FISH[k.slice(2)]:k.startsWith('t_')?LOOT[k.slice(2)]:k.startsWith('r_')?MINR[k.slice(2)]:k.startsWith('q_')?{...PLATS[k.slice(2)],v:PLATS[k.slice(2)].pr}:CULT[k]?{n:CULT[k].n,v:CULT[k].v}:{n:LAB[k],v:{carotte:3,champi:4,branche:2,miel:14}[k]});
 const drain=(k,n)=>{while(n-->0){const q=k==='poisson'||k==='tresor'||k==='gateau'?Object.keys(bag).filter(q=>bag[q]>0&&q.startsWith({poisson:'p_',tresor:'t_',gateau:'c_'}[k])).sort((a,b)=>info2(a).v-info2(b).v)[0]:k;if(!bag[q])return;if(!--bag[q])delete bag[q]}};
 const put=(k,n=1)=>{bag[k]=(bag[k]||0)+n};
 const genReq=id=>{const v9=voeu(id);if(v9){req[id]=v9;return}const k=['carotte','carotte','champi','poisson','tresor'][rnd(5)|0],n=k==='carotte'?1+(rnd(3)|0):k==='champi'?1+(rnd(2)|0):1;req[id]={k,n,r:{carotte:9,champi:11,poisson:26,tresor:34}[k]*n+8}};
@@ -4171,7 +4171,7 @@ const act=i=>{if(DU.vis&&!DU.vis.cons){toast('Ici, on regarde sans toucher.');re
   mark.position.set(x,(n?(n-UG)*BH:SEA)+.06,z);mt=.5;if(DU.A.length&&!pelleOn()&&tool!=='arrosoir'&&DU.A.some(a=>at(a.x,a.z)===i))return no('Il y a quelqu’un juste là !');if(DU.refusM?.(d))return no(`C’est la maison de ${DU.nomM(d)} !`);
   if(!n&&!swim()&&!(BLK[tool]&&tool!=='eau'&&DIR.some(([a,b])=>{const X=i%N+a,Z=((i/N)|0)+b;return X>=0&&Z>=0&&X<N&&Z<N&&W.c[I(X,Z)]})))return no(BLK[tool]?'Pose-le contre la rive, de proche en proche.':'C’est trop profond ici !');
   if(pelleOn()&&d&&d.t==='maison'){if(razed!==i||performance.now()-razT>4000){razed=i;razT=performance.now();return no('Touche encore pour démolir la maison et toute sa déco.')}const b=d.b?ring(i):[i];hist.push({m:b.map(j=>[j,W.c[j],W.d[j]])});b.forEach(j=>W.d[j]=null);emit('puff',x,y()+.8,z,16,3,1,.5,.9);SFX.dig()}
-  else if(pelleOn()){if(d){keep();W.d[i]=null;emit('puff',x,y()+.2,z,5,.8,.6,.28,.5);SFX.dig()}else if(topT(i)==='e'){keep();W.c[i]=c.slice(0,-1)+(n>UG?'h':'t');SFX.dig()}else{const G9=tool==='grossep'?(ring(i)||[i]).filter(j=>j!==i&&W.c[j].length>=n&&!W.d[j]&&topT(j)!=='e'):[],m=creuse(i);if(typeof m==='string')return no(m);for(const j of G9)creuse(j)}}
+  else if(pelleOn()){if(d&&DU.garde9?.(d))return no(DU.garde9(d));if(d){keep();W.d[i]=null;emit('puff',x,y()+.2,z,5,.8,.6,.28,.5);SFX.dig()}else if(topT(i)==='e'){keep();W.c[i]=c.slice(0,-1)+(n>UG?'h':'t');SFX.dig()}else{const G9=tool==='grossep'?(ring(i)||[i]).filter(j=>j!==i&&W.c[j].length>=n&&!W.d[j]&&topT(j)!=='e'):[],m=creuse(i);if(typeof m==='string')return no(m);for(const j of G9)creuse(j)}}
   else if(tool==='arrosoir'&&own.g_arro){const R=(ring(i)||[i]).filter(j=>{const q=W.d[j];return q&&SWAY.has(q.t)&&(q.s<3||q.g<1)});if(!R.length)return no('Rien à arroser ici.');hist.push({m:R.map(j=>[j,W.c[j],W.d[j]])});for(const j of R){const q=W.d[j];W.d[j]=DU.arro9?DU.arro9(q,j===R[0],j):q.g<1?{...q,g:1}:{...q,s:q.s+1};pop(j,'d');emit('drop',j%N+.5,(W.c[j].length-UG)*BH+1.2,((j/N)|0)+.5,4,.8,.6,.16,.7)}emit('star',x,y()+.6,z,8,1.8,1.4,.24,1);SFX.grow()}
   else if(tool==='arrosoir'){if(!d||!SWAY.has(d.t))return no('Touche une plante pour l’arroser.');if(d.s>=3&&!(d.g<1))return no('Elle est déjà géante !');keep();W.d[i]=DU.arro9?DU.arro9(d,1,i):d.g<1?{...d,g:1}:{...d,s:d.s+1};pop(i,'d');emit('drop',x,y()+1.3,z,8,.8,.6,.16,.7);emit('star',x,y()+.6,z,5,1,1.4,.22,1);SFX.grow()}
   else if(BLK[tool]){const b=BLK[tool];
@@ -4330,7 +4330,7 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='3.1',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='3.2',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,7 +4372,7 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['carte9','Le trésor du capitaine','Une grande mission : une vieille carte déchirée en 4 morceaux. Bouteille à la mer, crique, mine, Port-Châtaigne… puis creuse à la croix !'],['a_capitaine','Un trésor légendaire','Le chapeau du capitaine, introuvable ailleurs, un coffre à poser sur ton île, et 500 noisettes.']];
+const NEUF9=[['musee9','Le musée de l’île','Une grande mission avec Madame Écaille : bâtis le musée au village, puis remplis ses trois salles.'],['b_morpho','Les papillons','Dix papillons à attraper près des fleurs, de jour comme de nuit.'],['o_crane','Les fossiles','Sept fossiles cachés au fond de la mine : plus tu creuses, plus ils sont rares.'],['statueF18','Statues, meubles rares et titres','Une salle à moitié pleine offre un meuble rare ; complète, une statue et un titre.']]];
 const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
@@ -5404,13 +5404,13 @@ const stepP16=(dt,t)=>{if(IN||CT||VOY||mode==='home')return;tP16-=dt;
 /* ---------- la crique : six poissons qu'on ne voit qu'au pied du phare, la nuit ---------- */
 const DOTS16=(c,L)=>L.map(q=>P(Sml,c,q[0],q[1],q[2],q[3]||.02));
 Object.assign(FISH,{
- lune:{n:'Poisson-lune',o:'crique',t:'nuit',p:12,v:34,cm:[30,60],g:()=>fishy('#dfe6f5','#f6f8ff',DOTS16('#ffe48a',[[-.05,.42,.13,.025],[.12,.36,.15],[.05,.48,.1]]))},
+ lune:{n:'Môle argentée',o:'crique',t:'nuit',p:12,v:34,cm:[30,60],g:()=>fishy('#dfe6f5','#f6f8ff',DOTS16('#ffe48a',[[-.05,.42,.13,.025],[.12,.36,.15],[.05,.48,.1]]))},
  lanterne:{n:'Poisson-lanterne',o:'crique',t:'nuit',p:10,v:42,cm:[12,24],g:()=>fishy('#4a4f8f','#6f74b8',[P(Cyl,'#3b3f78',-.28,.62,0,.012,.24,.012,0,0,.7),P(Sph,'#fff08a',-.4,.72,0,.05),P(Sph,'#fffbe0',-.4,.72,0,.025)])},
- meduse:{n:'Méduse étoilée',o:'crique',t:'nuit',p:9,v:38,cm:[15,30],g:()=>[P(Sph,'#d8c8ff',0,.42,0,.3,.24,.3),P(Sph,'#f1eaff',0,.38,0,.24,.17,.24),[0,1,2,3,4,5].map(i=>{const a=i*1.047;return P(tear,'#cbb8f2',Math.cos(a)*.16,.13,Math.sin(a)*.16,.04,.17,.04,0,0,Math.PI)}),DOTS16('#fff6b0',[[.1,.6,.12],[-.12,.58,.1],[.02,.64,-.1,.018]]),at3(face(.42,.27,1.4,.08),0,0,0)]},
+ meduse9:{n:'Méduse étoilée',o:'crique',t:'nuit',p:9,v:38,cm:[15,30],g:()=>[P(Sph,'#d8c8ff',0,.42,0,.3,.24,.3),P(Sph,'#f1eaff',0,.38,0,.24,.17,.24),[0,1,2,3,4,5].map(i=>{const a=i*1.047;return P(tear,'#cbb8f2',Math.cos(a)*.16,.13,Math.sin(a)*.16,.04,.17,.04,0,0,Math.PI)}),DOTS16('#fff6b0',[[.1,.6,.12],[-.12,.58,.1],[.02,.64,-.1,.018]]),at3(face(.42,.27,1.4,.08),0,0,0)]},
  hippocampe:{n:'Hippocampe d’or',o:'crique',t:'nuit',p:6,v:70,cm:[8,16],g:()=>[P(Sph,'#ffd04f',0,.55,.02,.14,.16,.13),P(Sph,'#ffd04f',0,.35,-.02,.13,.15,.12),P(Sph,'#ffe39a',0,.38,.06,.08,.11,.07),P(tear,'#ffd04f',0,.15,-.05,.08,.16,.07,.4,0,Math.PI),P(Sph,'#ffd04f',.13,.62,0,.1,.06,.06,0,0,-.3),P(tear,'#ffb84a',-.12,.48,-.05,.05,.1,.02,0,0,.9),at3(face(.58,.13,1.2,.06),0,0,0)]},
  anguille:{n:'Anguille de nuit',o:'crique',t:'nuit',p:9,v:36,cm:[40,80],g:()=>[Array.from({length:6},(_,i)=>P(Sph,i%2?'#6c5aa8':'#7d6ab9',-.5+i*.18,.3+Math.sin(i*1.1)*.06,0,.12-i*.008,.1-i*.006,.09)),DOTS16('#a8f0ff',[[-.3,.42,.07],[0,.4,.07],[.3,.38,.07]]),at3(face(.34,.08,1.1,.06),.47,0,0)]},
  calmar:{n:'Calmar de minuit',o:'crique',t:'nuit',p:7,v:48,cm:[20,40],g:()=>[P(tear,'#ff8fae',0,.5,0,.18,.3,.16),P(Sph,'#ffb3c6',0,.3,0,.17,.12,.15),[-.12,-.04,.04,.12].map(x=>P(tear,'#ff8fae',x,.12,0,.035,.14,.035,0,0,Math.PI)),at3(face(.33,.15,1.3,.07),0,0,0)]}});
-for(const k of ['lune','lanterne','meduse','hippocampe','anguille','calmar'])SH['p_'+k]=()=>SHOT(new T.Mesh(lootG('p_'+k),deco),-.2,.08);
+for(const k of ['lune','lanterne','meduse9','hippocampe','anguille','calmar'])SH['p_'+k]=()=>SHOT(new T.Mesh(lootG('p_'+k),deco),-.2,.08);
 /* ---------- la balade au clair de lune ---------- */
 let BAL16=null;const MOTS16=['Quelqu’un a écrit : « Merci d’avoir rallumé la lumière. Signé : un vieux marin. »','Un dessin d’étoile, et trois mots : « Regarde là-haut. »','« Si tu trouves ce mot, fais un vœu. Il compte double. »','« Ici, autrefois, les phoques chantaient. »','Une carte minuscule… mais l’encre a coulé. Dommage.'];
 DU.bal9=()=>ct.ph>=4&&night&&!DU.vis?[['Balade au clair de lune',()=>balade16()]]:[];
@@ -5469,7 +5469,7 @@ const carteT17=()=>{const n=Math.min(ct.tr|0,4);if(ct.tr>=5){carte16('coffre9','
 const morceau17=(n,txt)=>{if(ct.tr!==n-1||DU.vis)return false;ct.tr=n;if(n>=4&&!(ct.trX>=0))ct.trX=ouX17();save();setTimeout(()=>{win('carte9',n>=4?'La carte est entière !':`Un morceau de carte ! (${n}/4)`,txt);quest();setTimeout(()=>mode==='play'&&carteT17(),3400)},400);return true};
 /* les quatre cachettes */
 DU.bout9=()=>morceau17(1,'Roulé dans la bouteille, un bout de vieille carte. Au dos, une énigme…');
-DU.peche9=k=>{if(FISH[k]?.o==='crique')setTimeout(()=>morceau17(2,`Le ${FISH[k].n.toLowerCase()} avait avalé un morceau de carte ! Encore tout mouillé.`),1500)};
+DU.peche9=k=>{if(FISH[k]?.o==='crique')setTimeout(()=>morceau17(2,`Surprise : ${FISH[k].n} avait avalé un morceau de carte ! Encore tout mouillé.`),1500)};
 {const c0=DU.creuse9;DU.creuse9=(d,i)=>{c0?.(d,i);if(ct.tr===2&&d>=10)morceau17(3,'Un coffret rouillé, et dedans, le troisième morceau.');
  if(ct.tr===4&&!DU.vis&&ct.trX>=0&&i>=0&&Math.max(Math.abs(i%N-ct.trX%N),Math.abs(((i/N)|0)-((ct.trX/N)|0)))<=1)tresor17(i)}}
 let tC17=0;{const p0=DU.pas;DU.pas=(dt,t)=>{p0(dt,t);if(CT&&ct.tr===3&&mode==='play'&&!DU.vis){if((tC17+=dt)>2.5){tC17=-1e9;ct.tr=4;if(!(ct.trX>=0))ct.trX=ouX17();save();carte16('carte9','Le cartographe','« Ah, la carte du vieux capitaine ! J’en ai gardé un coin, tiens. Elle est entière maintenant : regarde bien la croix. »',dessin17(4),[['Merci !',()=>{win('carte9','La carte est entière !','Rentre sur ton île et va à la croix.');quest()}]])}}else if(!CT)tC17=0}}
@@ -5485,6 +5485,156 @@ const tresor17=i=>{ct.tr=5;obj.tresor9=1;own.a_capitaine=1;save();const x=i%N+.5
 {const m0=DU.mis9;DU.mis9=()=>{if(m0())return true;const s=ct.tr;if(s===undefined||s>=5||IN||CT)return false;const q=TR17[s|0];$('#quest').innerHTML=`<i><img ${im('carte9')} alt=""></i><div><b>Le trésor du capitaine · ${Math.min(s|0,4)}/4</b>${q.h}</div>`;DU.misV9=2;return true}}
 {const q=$('#quest'),o=q.onclick;q.onclick=e=>{if(DU.misV9===2&&!DU.vis&&!CT&&mode==='play'){carteT17();return}o?.(e)}}
 if(window.__manual)Object.assign(DU.T,{TR17,ouX17,carteT17,morceau17,tresor17});
+/* =====================================================================
+   18 : GRANDE MISSION 3. Le musée de l'île.
+   Madame Écaille, la conservatrice de Port-Châtaigne, veut une annexe sur ton île. On bâtit le musée
+   près du village, puis on remplit ses trois salles : les poissons, les fossiles de la mine, les papillons.
+   Chaque salle à moitié pleine offre un meuble rare ; complète, une statue et un titre.
+   ===================================================================== */
+const PIE18='#f4e9d6',COL18='#fffaf1',CUI18='#86c2ae',OR18='#ffcf5a',ORC18='#ffe9a0',BOIS18='#8a5a48',OS18='#efe3cc',DAL18='#cdbb9c',ENC18='#3a2f2a';
+/* ---------- les fossiles, au fond de la mine ---------- */
+const dal18=(w=.56,d=.44)=>P(rbox(w,.08,d,.04),DAL18,0,.04,0);
+const FOSS18={
+ feuille:{n:'Feuille fossile',v:30,d:1,p:6,g:()=>[dal18(),P(Sph,'#9b9468',0,.085,0,.12,.016,.19),P(rbox(.012,.008,.34,.004),'#6f6a45',0,.098,0),[-.09,-.02,.05,.12].map(z=>[-1,1].map(k=>P(rbox(.1,.007,.01,.003),'#6f6a45',k*.045,.097,z,1,1,1,0,-k*.55,0)))]},
+ trilobite:{n:'Trilobite',v:45,d:2,p:5,g:()=>[dal18(),P(Sph,'#7d6b55',0,.09,-.02,.13,.03,.17),P(Sph,'#8a7760',0,.095,.13,.12,.035,.07),P(Sph,'#665645',0,.11,-.02,.035,.03,.16),[-.12,-.07,-.02,.03,.08].map(z=>P(rbox(.25,.016,.016,.008),'#5e5040',0,.112,z)),[-1,1].map(k=>P(Sml,'#4f4336',k*.06,.125,.14,.018))]},
+ dent:{n:'Dent de mégalodon',v:70,d:3,p:4,g:()=>[P(Cyl,'#5a4a5f',0,.04,0,.16,.08,.16),P(rbox(.28,.06,.09,.03),'#b89f78',0,.11,0),P(new T.ConeGeometry(1,1,4),'#f3ead8',0,.29,0,.13,.34,.045),[-1,1].map(k=>P(rbox(.012,.2,.05,.004),'#e2d6bd',k*.07,.25,0,1,1,1,0,0,k*.36))]},
+ patte:{n:'Empreinte de patte',v:60,d:3,p:4,g:()=>[dal18(.6,.5),P(Sph,'#a2916f',0,.085,-.07,.09,.014,.1),[-1,0,1].map(k=>P(Sph,'#a2916f',k*.08,.085,.09+(k?0:.04),.035,.014,.07,0,k*.45,0))]},
+ plume:{n:'Plume fossile',v:90,d:5,p:3,g:()=>[dal18(.6,.44),P(Sph,'#a99f8f',.02,.085,0,.07,.014,.2,0,.15,0),P(rbox(.012,.01,.42,.004),'#6f6658',0,.097,0,1,1,1,0,.15,0),[-.12,-.06,0,.06,.12].map(z=>P(rbox(.09,.006,.008,.003),'#8a8070',.045,.096,z,1,1,1,0,-.4,0))]},
+ oeuf:{n:'Œuf de dinosaure',v:140,d:7,p:2,g:()=>[P(Cyl,'#d9c08f',0,.05,0,.22,.1,.22),P(tore(.17,.05),'#cbb07c',0,.1,0,1,1,1,HP),P(Sph,'#ebdfc6',0,.25,0,.13,.17,.13),[[.06,.3,.1],[-.08,.2,.09],[.1,.18,-.05],[-.04,.34,-.07]].map(q=>P(Sml,'#cdb894',...q,.025)),P(rbox(.07,.012,.012,.005),'#7f6f58',.05,.3,.115,1,1,1,0,-.3,.6),P(rbox(.05,.012,.012,.005),'#7f6f58',.085,.27,.105,1,1,1,0,-.4,-.5)]},
+ crane:{n:'Crâne de tricératops',v:200,d:9,p:1.4,g:()=>[P(rbox(.52,.08,.4,.03),'#5a4a5f',0,.04,0),P(Sph,'#e6d6b8',0,.3,-.1,.24,.2,.04,-.35,0,0),[...Array(7)].map((_,i)=>{const a=-1.2+i*.4;return P(Sml,'#d8c6a5',Math.sin(a)*.22,.3+Math.cos(a)*.18,-.1-Math.cos(a)*.065,.03)}),P(Sph,OS18,0,.2,.03,.12,.1,.15),P(Sph,'#d9c8a8',0,.16,.17,.05,.045,.06),[-1,1].map(k=>[P(new T.ConeGeometry(.032,.2,10),COL18,k*.065,.32,.1,1,1,1,.95,0,-k*.15),P(Sml,ENC18,k*.07,.24,.1,.022)]),P(new T.ConeGeometry(.025,.09,10),COL18,0,.24,.19,1,1,1,.6,0,0)]}};
+/* ---------- les papillons ---------- */
+const PAPI18={
+ citron:{n:'Citron',v:15,t:'j',p:6,c:['#fff08a','#f7d84a'],s:'#ff9f4a'},
+ aurore:{n:'Aurore',v:20,t:'j',p:5,c:['#fffaf1','#f2eee6'],s:'#ff9a3c'},
+ azure:{n:'Azuré',v:25,t:'j',p:5,c:['#a9d4ff','#d7ebff'],s:'#ffffff'},
+ paon:{n:'Paon du jour',v:40,t:'j',p:4,c:['#d84a3e','#c43f38'],s:'#3f5fbf',o:1},
+ vulcain:{n:'Vulcain',v:45,t:'j',p:3,c:['#2e2a33','#3a3540'],s:'#ff6a3d'},
+ machaon:{n:'Machaon',v:60,t:'j',p:3,c:['#ffe27a','#ffe27a'],s:'#2e2a33',q:1},
+ monarque:{n:'Monarque',v:80,t:'j',p:2,c:['#ff962e','#ff8a1f'],s:'#2e2a33'},
+ morpho:{n:'Morpho bleu',v:120,t:'j',p:1.2,c:['#2f86ff','#55b4ff'],s:'#1d2e5c'},
+ sphinx:{n:'Sphinx du soir',v:50,t:'n',p:4,c:['#b28d7e','#ff9db4'],s:'#6a5148'},
+ lune:{n:'Papillon lune',v:150,t:'n',p:1.5,c:['#c8f0bd','#dff7d6'],s:'#f6a5c0',q:1}};
+const corps18=()=>[P(Sph,ENC18,0,0,0,.022,.022,.09),P(Sml,ENC18,0,.005,.1,.026),[-1,1].map(k=>[P(Cyl,ENC18,k*.025,.035,.15,.004,.09,.004,1.1,0,-k*.3),P(Sml,ENC18,k*.04,.065,.19,.01)])];
+const aile18=(sp,k)=>[P(Sph,sp.c[0],k*.12,0,.05,.13,.012,.085,0,-k*.4,0),P(Sph,sp.c[1],k*.09,-.004,-.06,.095,.011,.08,0,k*.35,0),P(Sph,sp.s,k*.18,.008,.085,.035,.006,.025,0,-k*.4,0),
+ sp.o?[P(Sph,ENC18,k*.1,.009,-.07,.034,.005,.034),P(Sph,sp.s,k*.1,.012,-.07,.021,.005,.021)]:P(Sph,sp.s,k*.1,.006,-.08,.025,.005,.02),sp.q?P(Sph,sp.c[1],k*.1,-.004,-.155,.018,.008,.055,0,-k*.3,0):[]];
+for(const k in PAPI18){const g=()=>{const o=new T.Group(),m=new T.Mesh(mg([corps18(),aile18(PAPI18[k],-1),aile18(PAPI18[k],1)]),deco);m.rotation.x=1.05;o.add(m);return o};SH['b_'+k]=()=>SHOT(g(),0,.2);LAB['b_'+k]=PAPI18[k].n}
+for(const k in FOSS18){SH['o_'+k]=()=>SHOT(new T.Mesh(mg([FOSS18[k].g()]),deco),-.35,/dent|oeuf|crane/.test(k)?.3:1.05);LAB['o_'+k]=FOSS18[k].n}
+DU.info9=k=>{if(k[1]!=='_')return null;const q=k[0]==='b'?PAPI18[k.slice(2)]:k[0]==='o'?FOSS18[k.slice(2)]:null;return q?{n:q.n,v:q.v}:null};
+/* ---------- le musée ---------- */
+const MUSEE18=l=>l?[
+ P(rbox(2.72,.24,2.44,.07),'#e3d3b8',0,.12,0),[0,1].map(i=>P(rbox(1.5-i*.12,.09,.22,.03),'#efe2c9',0,.045+i*.09,1.33-i*.11)),
+ P(rbox(2.34,1.02,1.74,.07),PIE18,0,.74,-.24),P(rbox(2.44,.12,1.84,.04),'#e6d7bd',0,1.3,-.24),
+ [-.98,-.52,.52,.98].map(x=>[P(Cyl,COL18,x,.75,.8,.095,1.02,.095),P(rbox(.25,.07,.25,.02),'#efe2c9',x,1.27,.8),P(rbox(.25,.06,.25,.02),'#efe2c9',x,.27,.8),[0,1,2,3,4,5].map(a=>P(rbox(.012,.96,.02,.004),'#efe7da',x+Math.sin(a*1.047)*.093,.75,.8+Math.cos(a*1.047)*.093,1,1,1,0,a*1.047,0))]),
+ P(rbox(2.46,.15,.56,.03),'#efe2c9',0,1.38,.72),P(new T.CylinderGeometry(1,1,1,3),'#f1e5cd',0,1.6,.72,1.4,.5,.3,-HP,0,0),P(new T.CylinderGeometry(1,1,1,3),'#e3d3b8',0,1.6,.98,1.2,.03,.24,-HP,0,0),
+ P(rbox(.78,.13,.03,.02),OR18,0,1.38,1.0),P(Sml,ORC18,0,1.62,1.0,.055),P(tore(.075,.014),OR18,0,1.62,1.0),
+ P(Cyl,PIE18,0,1.47,-.34,.64,.16,.64),P(new T.SphereGeometry(1,24,12,0,Math.PI*2,0,Math.PI/2),CUI18,0,1.54,-.34,.62,.5,.62),[0,1,2,3,4,5,6,7].map(a=>P(rbox(.02,.02,.5,.01),'#6fae99',Math.sin(a*.785)*.3,1.86,-.34+Math.cos(a*.785)*.3,1,1,1,-.75*Math.cos(a*.785),a*.785,0)),P(Cyl,OR18,0,2.08,-.34,.03,.12,.03),P(Sml,OR18,0,2.18,-.34,.055),
+ P(rbox(.52,.66,.06,.05),BOIS18,0,.58,.64),P(rbox(.02,.6,.07,.01),'#6d4436',0,.58,.645),[-1,1].map(k=>P(Sml,OR18,k*.07,.58,.69,.022)),P(new T.CylinderGeometry(.26,.26,.06,16,1,false,-HP,Math.PI),BOIS18,0,.91,.64,1,1,1,HP,0,0),
+ [-1,1].map(k=>[P(rbox(.28,.4,.04,.06),'#9fd3f0',k*.75,.78,.64),P(rbox(.32,.05,.06,.02),'#efe2c9',k*.75,.56,.65),P(rbox(.02,.4,.05,.01),COL18,k*.75,.78,.665),[-1,1].map(s=>P(rbox(.012,.3,.04,.005),'#efe2c9',k*1.17,.76,-.24+s*.5))]),
+ [['#7fb7e8',-.24],['#e8a65a',.24]].map(([c,x])=>[P(rbox(.16,.34,.02,.02),c,x,1.02,.67),P(new T.ConeGeometry(.08,.08,3),c,x,.82,.67,1,1,.25,Math.PI,0,0),P(Sml,COL18,x,1.04,.685,.035)]),
+ [-1,1].map(k=>[P(Sph,'#7fc47a',k*1.18,.42,.98,.2,.18,.2),[[.08,.08,'#ff9db4'],[-.06,.12,'#fff6a8'],[.02,-.1,'#ffffff']].map(q=>P(Sml,q[2],k*1.18+q[0],.55,.98+q[1],.035)),P(Cyl,'#5a4a5f',k*.86,.52,1.36,.025,.6,.025),P(Sph,'#fff1b8',k*.86,.86,1.36,.075),P(Cyl,'#5a4a5f',k*.86,.94,1.36,.06,.02,.06)])
+]:[
+ P(rbox(2.6,.04,2.3,.02),'#e8d2a8',0,.02,0),
+ [[-1.25,-1.1],[0,-1.12],[1.25,-1.1],[-1.25,0],[1.25,0],[-1.25,1.1],[-.6,1.12],[.6,1.12],[1.25,1.1]].map(([x,z])=>P(Cyl,'#b08560',x,.2,z,.03,.4,.03)),
+ [[-1.25,-.55,0,1.1],[1.25,-.55,0,1.1],[-1.25,.55,0,1.1],[1.25,.55,0,1.1],[-.62,-1.11,HP,1.25],[.62,-1.11,HP,1.25],[-.93,1.11,HP,.65],[.93,1.11,HP,.65]].map(([x,z,r,l])=>P(rbox(.02,.02,l,.01),'#e0434f',x,.3,z,1,1,1,0,r,0)),
+ [0,1,2,3].map(i=>P(rbox(.95,.06,.18,.02),'#d9a877',-.55,.07+i*.065,.45+(i%2)*.03,1,1,1,0,i*.05,0)),
+ P(Low,'#bdb3a8',.55,.13,.4,.22,.15,.19),P(Low,'#d0c7bd',.82,.1,.62,.15,.1,.13),P(Low,'#c7bdb2',.4,.09,.7,.12,.08,.11),
+ [[-.85,-.55],[.85,-.55],[-.85,-.05],[.85,-.05]].map(([x,z])=>P(Cyl,'#c8a06e',x,.62,z,.028,1.24,.028)),[[.6,-.55],[1.05,-.05]].map(([y,z])=>P(rbox(1.84,.05,.18,.02),'#d9a877',0,y,z)),P(rbox(1.84,.05,.6,.02),'#d9a877',0,1.24,-.3),
+ P(rbox(.9,.5,.6,.04),PIE18,0,.27,-.3),P(Cyl,COL18,-.25,.75,-.3,.07,.5,.07),
+ P(Cyl,BOIS18,0,.36,1.0,.03,.72,.03),P(rbox(.66,.42,.05,.03),'#f6ecdb',0,.74,1.02),P(new T.CylinderGeometry(1,1,1,3),'#bfb3a3',0,.86,1.05,.2,.02,.06,-HP,0,0),[-.12,-.04,.04,.12].map(x=>P(rbox(.025,.14,.01,.005),'#bfb3a3',x,.72,1.05)),P(rbox(.34,.02,.01,.005),'#bfb3a3',0,.64,1.05)];
+for(const [k,l] of [['musee0',0],['musee9',1]]){G[k]=()=>MUSEE18(l);geo[k]=mg([MUSEE18(l)]);decos.push(k);const m=new T.InstancedMesh(geo[k],deco,2);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);inst[k]=m;SOLID.add(k);RB[k]=.6;NAM[k]=LAB[k]=l?'Le musée':'Le chantier du musée';SH[k]=()=>SHOT(new T.Mesh(geo[k],deco),-.55,.3)}
+/* ---------- les statues (une par salle complète) ---------- */
+const PIED18=()=>[P(rbox(.52,.14,.52,.04),'#d9cfc4',0,.07,0),P(rbox(.4,.36,.4,.03),'#ece4da',0,.32,0),P(rbox(.5,.06,.5,.02),'#d9cfc4',0,.53,0)];
+const STAT18={
+ statueP18:{n:'Statue du poisson d’or',s:'p',g:()=>[PIED18(),[0,1,2,3,4,5,6].map(i=>P(Sph,'#a8def5',Math.sin(i*.9)*.16,.6+(i%2)*.04,Math.cos(i*.9)*.16,.06)),P(Sph,OR18,0,.88,0,.1,.21,.09,0,0,.35),P(Sph,ORC18,.03,.93,0,.05,.12,.092,0,0,.35),[-1,1].map(k=>P(Sph,OR18,-.08+k*.05,.64,0,.045,.1,.02,0,0,.35+k*.55)),P(Sph,ORC18,-.08,.94,0,.07,.08,.015,0,0,.9),[-1,1].map(k=>P(Sml,ENC18,.07,1.03,k*.07,.018))]},
+ statueF18:{n:'Statue de l’ammonite',s:'o',g:()=>[PIED18(),P(Cyl,OR18,0,.86,0,.27,.1,.27,HP,0,0),[.22,.16,.105,.055].map((r,i)=>P(tore(r,.022),ORC18,(i%2?.012:-.012)*i,.86+(i%2?.01:-.01)*i,.05)),[0,1,2,3,4,5,6,7,8].map(a=>P(rbox(.015,.07,.02,.005),'#e8b84a',Math.sin(a*.7)*.24,.86+Math.cos(a*.7)*.24,.045,1,1,1,0,0,-a*.7)),P(Sml,ORC18,0,.86,.06,.04)]},
+ statueB18:{n:'Statue du papillon',s:'b',g:()=>[PIED18(),P(Cyl,'#8bc28a',0,.66,0,.025,.2,.025),[0,1,2,3,4].map(a=>P(Sph,'#ffb3c7',Math.sin(a*1.256)*.08,.78,Math.cos(a*1.256)*.08,.07,.025,.06,0,a*1.256,0)),P(Sml,'#fff1b8',0,.8,0,.04),P(Sph,'#d89a2e',0,.9,0,.03,.03,.12),[-1,1].map(k=>[P(Sph,OR18,k*.16,1.0,.05,.17,.014,.12,0,-k*.3,k*.7),P(Sph,ORC18,k*.12,.95,-.08,.12,.014,.1,0,k*.3,k*.6),P(Sph,'#fff6cf',k*.21,1.06,.08,.04,.01,.03,0,-k*.3,k*.7)])]}};
+for(const k in STAT18){const q=STAT18[k];G[k]=q.g;geo[k]=mg([q.g()]);decos.push(k);const m=new T.InstancedMesh(geo[k],deco,N*N);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);inst[k]=m;SOLID.add(k);RB[k]=.45;SH[k]=()=>SHOT(new T.Mesh(geo[k],deco),-.35,.2);NAM[k]=LAB[k]=q.n;CAT.d[1].push(k);GIFT[k]='mus_'+q.s}
+/* ---------- les meubles rares (salle à moitié pleine) ---------- */
+FURN.aqua18={n:'Aquarium rond',v:1,or:1,c:0,s:[1,1],h:1.25,pt:24,fx:'lum',p:()=>[P(rbox(.62,.5,.62,.06),'#8d6240',0,.25,0),P(rbox(.66,.05,.66,.02),'#a5744f',0,.52,0),P(Cyl,'#7fc8ea',0,.6,0,.3,.06,.3),P(Sph,'#a8e0f6',0,.86,0,.34,.32,.34),P(Sph,'#d9f3fd',0,1.08,0,.24,.06,.24),P(tore(.21,.025),'#e8f8ff',0,1.13,0,1,1,1,HP),[[.12,.86,.33,'#ff8a3d'],[-.1,.78,.32,'#ffd166'],[.02,.96,.33,'#ff6f92']].map(([x,y,z,c])=>[P(Sph,c,x,y,z,.065,.04,.02),P(Sph,c,x-.075,y,z-.01,.025,.035,.012)]),[-.15,.12].map(x=>P(Cyl,'#5fb47a',x,.76,.25,.02,.2,.02)),[[.07,1.0,.31],[.12,1.06,.28]].map(q=>P(Sml,'#ffffff',...q,.02))]};
+FURN.dino18={n:'Petit squelette',v:1,or:1,c:0,s:[2,1],h:1.3,pt:26,p:()=>[P(rbox(1.6,.12,.6,.04),'#5a4a5f',0,.06,0),P(rbox(.5,.04,.12,.02),OR18,0,.13,.29),[-.25,.25].map(x=>[-1,1].map(k=>P(Cyl,OS18,x,.38,k*.1,.035,.52,.035))),[...Array(9)].map((_,i)=>{const t=i/8;return P(Sph,OS18,-.5+t*1.05,.66+Math.sin(t*Math.PI)*.16,0,.065,.055,.055)}),[-.22,-.1,.02,.14,.26].map(x=>P(tore(.12,.017,Math.PI),'#e6d6b8',x,.72+Math.sin((x+.5)/1.05*Math.PI)*.12,0,1,1,1,0,HP,Math.PI)),P(Sph,OS18,.6,.84,0,.06),P(Sph,OS18,.72,.96,0,.14,.1,.1),P(Sph,'#e6d6b8',.78,.86,0,.11,.04,.08),[-1,1].map(k=>P(Sml,ENC18,.78,1.0,k*.075,.022)),[...Array(6)].map((_,i)=>P(Sph,OS18,-.6-i*.1,.62-i*.06,0,.055-i*.007)),[-1,1].map(k=>P(Cyl,OS18,.45,.62,k*.08,.02,.2,.02,0,0,.6))]};
+FURN.vitp18={n:'Vitrine à papillons',v:1,or:1,c:0,s:[1,1],h:1.5,pt:22,p:()=>[[-1,1].map(a=>[-1,1].map(b=>P(Cyl,'#8d6240',a*.24,.32,b*.1,.025,.64,.025))),P(rbox(.66,.66,.18,.04),'#8d6240',0,.98,0),P(rbox(.56,.56,.04,.02),'#fff6e6',0,.98,.06),[['morpho',-.12,1.1],['monarque',.13,1.02],['citron',-.06,.84],['paon',.14,.8]].map(([k,x,y])=>{const c=PAPI18[k];return[P(Sph,ENC18,x,y,.09,.012,.05,.012),[-1,1].map(s=>[P(Sph,c.c[0],x+s*.05,y+.02,.09,.055,.04,.008,0,0,-s*.35),P(Sph,c.c[1],x+s*.04,y-.03,.09,.04,.03,.008,0,0,s*.3),P(Sml,c.s,x+s*.07,y+.03,.1,.012)])]}),P(rbox(.2,.05,.02,.01),OR18,0,.73,.09)]};
+for(const k of ['aqua18','dino18','vitp18']){LAB['m_'+k]=FURN[k].n;SH['m_'+k]=()=>SHOT(new T.Mesh(furn(k,FURN[k].c),deco),-.45,.3)}
+/* ---------- où bâtir : 3 × 3 cases au sec, libres, près du village ---------- */
+const ouM18=()=>{const c=(N-1)/2,H=[],fi=at(fox.x,fox.z);for(let j=0;j<N*N;j++)if(W.d[j]?.t==='maison')H.push([j%N,(j/N)|0]);const ph=ct.phi>=0?[ct.phi%N,(ct.phi/N)|0]:null;let b=-1,bs=-1e9;
+ for(let i=0;i<N*N;i++){const R=ring(i),f=i+2*N;if(!R||f>=N*N||!W.c[f]||topT(f)==='e'||solid(f)||R.some(j=>j===fi||!W.c[j]||W.c[j].length<=UG||topT(j)==='e'||W.d[j]||bordeau(j)))continue;const L=R.map(j=>W.c[j].length),M=Math.max(...L),m=Math.min(...L);if(M-m>1)continue;
+  const x=i%N,z=(i/N)|0;let dm=99;for(const h of H)dm=Math.min(dm,Math.hypot(h[0]-x,h[1]-z));if(ph&&Math.hypot(ph[0]-x,ph[1]-z)<5)continue;
+  const sc=(dm<99?-Math.abs(dm-5.5)*1.2:0)-Math.hypot(x-c,z-c)*.25-(M-m)*2+((i*7919)%17)*.02;if(sc>bs){bs=sc;b=i}}return b};
+const typM18=()=>ct.mu>=1?'musee9':'musee0';
+const pose18=()=>{let i=ct.mui;if(i>=0){const R=ring(i);if(!R)return -1;let ch=0;if(W.d[i]?.t!==typM18()){W.d[i]={t:typM18(),s:1,r:ct.mur||0};ch=1}for(const j of R)if(j!==i&&!W.d[j]){W.d[j]={t:'_',p:i};ch=1}if(ch){dirty=true;save()}return i}
+ i=ouM18();if(i<0)return -1;const r=0,e=settle(i,{t:typM18(),s:1,r},j=>j===at(fox.x,fox.z));if(typeof e==='string')return -1;ct.mui=i;ct.mur=r;dirty=true;save();return i};
+DU.garde9=d=>{const t=(d.t==='_'?W.d[d.p]?.t:d.t)||'';return /^musee/.test(t)?'Le musée reste là : Madame Écaille y tient beaucoup.':/^phare/.test(t)?'Le phare reste là : il guide les bateaux.':null};
+/* ---------- la mission ---------- */
+const NEED18=[['branche',15],['minerai',8],['noix',300]];
+const ECA18=()=>SH.ecaille?'ecaille':'musee9';
+const nbS18=s=>SAL18[s].L().filter(k=>ct['mz_'+k]).length;
+const manque18=()=>{const M=[['p','un poisson'],['o','un fossile'],['b','un papillon']].filter(([q])=>!nbS18(q)).map(q=>q[1]);return M.length>1?M.slice(0,-1).join(', ')+' et '+M[M.length-1]:M[0]||'tes trouvailles'};
+const mission18=()=>{if(DU.vis)return;if(ct.mu>=1){musee18();return}
+ if(!(ct.mui>=0)){carte16('musee0','Le musée de l’île','Madame Écaille : « Il me faut une place de 3 cases sur 3, au sec et sans rien dessus. Fais-moi un peu de place, et reviens me voir ! »','',[['D’accord',()=>pose18()>=0&&toast('Le chantier est installé près du village.')]]);return}
+ const ok=NEED18.every(([k,v])=>nb16(k)>=v);carte16('musee0','Le chantier du musée','Madame Écaille : « Avec 15 branches, 8 minerais et 300 noisettes, on bâtit le plus joli musée de la mer ! »',besoin16(NEED18),ok?[['Construire !',bat18],['Plus tard']]:[['Je reviens !']])};
+const bat18=()=>{if(ct.mu!==0||!NEED18.every(([k,v])=>nb16(k)>=v))return;NEED18.forEach(([k,v])=>prend16(k,v));ct.mu=1;save();
+ veil('Les travaux commencent…',()=>pose18(),()=>{const i=ct.mui,x=i%N+.5,z=((i/N)|0)+.5,y=(W.c[i].length-UG)*BH;emit('puff',x,y+.3,z,24,3,1,.5,1);emit('star',x,y+2.2,z,20,2.6,1.6,.32,1.4);jeu([[60,0,.2],[64,.15,.2],[67,.3,.2],[72,.45,.5]],'kal',.07);fox.joyT=2.5;
+  setTimeout(()=>{win('musee9','Le musée est construit !','Madame Écaille t’offre un filet : attrape les papillons près des fleurs. Et à la mine, ouvre l’œil : il y a des fossiles !');quest()},900)},900)};
+const inaug18=()=>{ct.mu=2;titre18('mecene');save();const i=ct.mui,x=i%N+.5,z=((i/N)|0)+.5,y=(W.c[i].length-UG)*BH;jeu([[67,0,.2],[72,.15,.2],[76,.3,.2],[79,.45,.3],[84,.7,.7]],'kal',.07);fox.joyT=3;
+ for(let q=0;q<6;q++)setTimeout(()=>{emit('star',x+rnd(-1.2,1.2),y+1.7+rnd(0,.8),z+rnd(-1.2,1.2),8,1.2,1.6,.3,1.4);emit('petal',x,y+2.3,z,10,1.8,1.2,.26,2)},q*350);
+ setTimeout(()=>{win('musee9','Le musée est ouvert !','Madame Écaille coupe le ruban. Merci pour tes dons : tu es « Mécène », et voici 300 noisettes.');setTimeout(()=>earn(300),900);quest()},1400)};
+/* ---------- les salles ---------- */
+const SAL18={
+ p:{n:'Poissons',t:'les poissons',L:()=>Object.keys(FISH).map(k=>'p_'+k),h:k=>{const f=FISH[k.slice(2)]||{};return({mer:'En mer',mare:'Mare',crique:'Près du phare',nuage:'Dans les nuages'}[f.o]||'Partout')+(f.t==='nuit'?' · nuit':f.t==='jour'?' · jour':'')}},
+ o:{n:'Fossiles',t:'les fossiles',L:()=>['t_fossile',...Object.keys(FOSS18).map(k=>'o_'+k)],h:k=>k==='t_fossile'?'En creusant':`Mine · ${FOSS18[k.slice(2)].d}+ blocs`},
+ b:{n:'Papillons',t:'les papillons',L:()=>Object.keys(PAPI18).map(k=>'b_'+k),h:k=>PAPI18[k.slice(2)].t==='n'?'Fleurs · nuit':'Fleurs · jour'}};
+const REC18={p:{m:'aqua18',s:'statueP18',ti:'pecheur'},o:{m:'dino18',s:'statueF18',ti:'paleo'},b:{m:'vitp18',s:'statueB18',ti:'papi'}};
+const TIT18={mecene:'Mécène',pecheur:'Maître pêcheur',paleo:'Paléontologue',papi:'Ami des papillons',conserv:'Conservateur de l’île'};
+const titre18=t=>{stat.tit18=[...new Set([...(stat.tit18||[]),t])];if(!stat.ti18||t==='conserv')stat.ti18=t};
+document.head.insertAdjacentHTML('beforeend','<style>.mus18 .grid figure small{opacity:.68;font-size:12px}.mus18 .grid figure.manq{background:#f5ebdf}.mus18 .grid figure.manq img{filter:brightness(0) opacity(.15)}.mus18 .grid figure.sac{box-shadow:inset 0 0 0 3px #ffb27a}.mus18 .grid figure.sac img{filter:brightness(0) opacity(.32)}.mus18 .pb{margin:2px 2px 0}.mus18 .rec18{display:flex;justify-content:center;gap:12px;margin:8px 0 10px;flex-wrap:wrap}.mus18 .rec18 span{display:inline-flex;align-items:center;gap:5px;font-size:14px;line-height:1.15;background:#fbf0e3;border-radius:16px;padding:4px 10px 4px 4px}.mus18 .rec18 img{width:40px;height:40px}.mus18 .rec18 .ok{background:#e3f3e5}.tit18{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}.tit18 button{min-height:40px;border-radius:99px;background:#fbf0e3;padding:0 14px;font-weight:600}.tit18 button[aria-pressed=true]{background:#ffdcc2;box-shadow:inset 0 0 0 2px #ff9f6b}</style>');
+let tab18='p';
+const musee18=(s=tab18)=>{tab18=s;const e=$('#book'),D=e.firstElementChild;mode='book';const S=SAL18[s],L=S.L(),n=L.filter(k=>ct['mz_'+k]).length,R=REC18[s],dis=L.filter(k=>!ct['mz_'+k]&&bag[k]>0);
+ const msg=ct.mu<2?`« Donne-moi ${manque18()}, et j’inaugure le musée ! »`:n>=L.length?`« Cette salle est complète. Quelle merveille${stat.ti18?', '+TIT18[stat.ti18].toLowerCase():''} ! »`:dis.length?`« Oh ! Tu as ${dis.length>1?dis.length+' pièces qui manquent':'une pièce qui manque'} ici. »`:`« Il manque encore ${L.length-n} ${S.n.toLowerCase()} dans cette salle. »`;
+ D.innerHTML=`<div id="shop" class="mus18"><header><h2>Le musée de l’île</h2><span style="display:flex;gap:8px;align-items:center"><button class="rd" id="bx" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></header><div class="mk"><img ${im(ECA18())} alt="Madame Écaille"><p>${msg}</p></div><div class="tabs">${['p','o','b'].map(q=>`<button data-t="${q}" aria-pressed="${q===s}">${SAL18[q].n} ${nbS18(q)}/${SAL18[q].L().length}</button>`).join('')}</div><div class="pb"><i style="width:${Math.round(100*n/L.length)}%"></i></div><div class="rec18"><span class="${ct['mh_'+s]?'ok':''}"><img ${im('m_'+R.m)} alt="">${ct['mh_'+s]?'Gagné':'À la moitié'}<br>${FURN[R.m].n}</span><span class="${ct['mf_'+s]?'ok':''}"><img ${im(R.s)} alt="">${ct['mf_'+s]?'Gagné':'Salle complète'}<br>Statue et titre</span></div>${dis.length?`<button class="big sm" id="mDon" style="width:100%;margin:0 0 10px">Donner ${dis.length>1?dis.length+' pièces':'1 pièce'}</button>`:''}<div class="grid">${L.map(k=>{const d=ct['mz_'+k],c=!!album[k];return`<figure class="${d?'':'manq '}${!d&&bag[k]>0?'sac':''}"><img ${im(k)} alt="">${d||c?info2(k).n:'?'}<small>${d?'Exposé':bag[k]>0?'Dans ton sac':S.h(k)}</small></figure>`}).join('')}</div>${(stat.tit18||[]).length?`<p class="pt2" style="margin-top:14px">Ton titre</p><div class="tit18">${stat.tit18.map(t=>`<button data-ti="${t}" aria-pressed="${stat.ti18===t}">${TIT18[t]}</button>`).join('')}</div>`:''}</div>`;
+ e.hidden=false;D.scrollTop=0;D.querySelector('#bx').onclick=shut;D.querySelector('.tabs').onclick=x=>{const b=x.target.closest('button');if(b){tone(700,0,.06,.07);musee18(b.dataset.t)}};
+ const bd=D.querySelector('#mDon');if(bd)bd.onclick=()=>donne18(s);const tt=D.querySelector('.tit18');if(tt)tt.onclick=x=>{const b=x.target.closest('button');if(!b)return;stat.ti18=stat.ti18===b.dataset.ti?'':b.dataset.ti;save();musee18(s)}};
+const donne18=s=>{const L=SAL18[s].L().filter(k=>!ct['mz_'+k]&&bag[k]>0);if(!L.length)return;for(const k of L){drain(k,1);ct['mz_'+k]=1}[0,.12,.24,.36].forEach((t,i)=>tone(520+i*130,t,.09,.12,'triangle'));
+ const n=nbS18(s),N0=SAL18[s].L().length,R=REC18[s],W9=[];
+ if(!ct['mh_'+s]&&n>=Math.ceil(N0/2)){ct['mh_'+s]=1;own['m_'+R.m]=1;W9.push(['m_'+R.m,`Un meuble rare : ${FURN[R.m].n} !`,`La salle ${SAL18[s].t} est à moitié pleine. Ton cadeau t’attend dans la déco de ta maison.`])}
+ if(!ct['mf_'+s]&&n>=N0){ct['mf_'+s]=1;obj['mus_'+s]=1;titre18(R.ti);W9.push([R.s,`Salle complète : ${SAL18[s].t} !`,`Tu gagnes la ${STAT18[R.s].n.toLowerCase()}, à poser sur ton île, et le titre « ${TIT18[R.ti]} ».`])}
+ if(['p','o','b'].every(q=>ct['mf_'+q])&&!ct.mu9){ct.mu9=1;titre18('conserv');W9.push(['musee9','Le musée est complet !','Toutes les salles sont pleines : te voilà « Conservateur de l’île ». Et 1000 noisettes !']);setTimeout(()=>earn(1000),(W9.length*3600)+1500)}
+ const ouvre=ct.mu===1&&['p','o','b'].every(q=>nbS18(q)>0);save();bar();dlist();toast(L.length>1?`${L.length} pièces données au musée !`:`${info2(L[0]).n} rejoint le musée !`);
+ if(ouvre){shut();inaug18()}else musee18(s);W9.forEach((g,i)=>setTimeout(()=>win(...g),(ouvre?5400:700)+i*3600))};
+/* ---------- les fossiles sortent de la mine ---------- */
+{const c0=DU.creuse9;DU.creuse9=(d,i)=>{c0?.(d,i);if(!(ct.mu>=1)||d<1||DU.vis||rnd(1)>Math.min(.32,.1+.024*d))return;const k=lotto(FOSS18,q=>q.d<=d),nv=found('o_'+k);save();setTimeout(()=>nv?win('o_'+k,FOSS18[k].n+', nouveau !','Un fossile, intact ! Il ira très bien au musée.'):toast(`Un fossile : ${FOSS18[k].n}. Dans ton sac.`),700)}}
+/* ---------- les papillons volent autour des fleurs ---------- */
+const MATP18=deco.clone();MATP18.side=T.DoubleSide;
+const papG18={},papM18=k=>papG18[k]||=(()=>{const sp=PAPI18[k];return{c:mg([corps18()]),l:mg([aile18(sp,-1)]),r:mg([aile18(sp,1)])}})();
+const BF18=[];let tN18=3,cib18=null;
+const fleurs18=()=>{const fi=at(fox.x,fox.z);if(fi<0)return[];const fx=fi%N,fz=(fi/N)|0,L=[],H=[];for(let dz=-10;dz<=10;dz++)for(let dx=-10;dx<=10;dx++){const d2=dx*dx+dz*dz;if(d2<9||d2>100)continue;const x=fx+dx,z=fz+dz;if(x<0||z<0||x>=N||z>=N)continue;const j=x+z*N;if(!W.c[j]||topT(j)==='e')continue;const t=W.d[j]?.t;if(t&&SWAY.has(t)&&t!=='arbre'&&t!=='noisetier')L.push(j);else if(!W.d[j]&&topT(j)==='h')H.push(j)}return L.length>=2?L:L.concat(H)};
+const nait18=()=>{const T9=night?'n':'j',L=fleurs18();if(!L.length)return;const j=L[rnd(L.length)|0],k=lotto(PAPI18,q=>q.t===T9),M=papM18(k),g=new T.Group(),l=new T.Mesh(M.l,MATP18),r=new T.Mesh(M.r,MATP18);g.add(new T.Mesh(M.c,MATP18),l,r);g.scale.setScalar(1.3);
+ const x=j%N+.5,z=((j/N)|0)+.5,y=(W.c[j].length-UG)*BH;g.position.set(x,y+.8,z);scene.add(g);BF18.push({k,g,l,r,ax:x,az:z,ay:y,x,y:y+.8,z,tx:x,tz:z,ty:y+.8,t:rnd(9),ch:0,po:0,fl:!!W.d[j],fuit:0,vie:45+rnd(30)})};
+const ote18=b=>{scene.remove(b.g);const q=BF18.indexOf(b);if(q>=0)BF18.splice(q,1);if(cib18===b)cib18=null};
+const vole18=(dt,t)=>{const ok=ct.mu>=1&&mode!=='home'&&!IN&&!CT&&!VOY&&!DU.vis;if(!ok){while(BF18.length)ote18(BF18[0]);return}
+ if(mode==='play'&&(tN18-=dt)<0){tN18=4+rnd(5);if(BF18.length<3&&!pleut())nait18()}
+ for(const b of [...BF18]){b.t+=dt;b.vie-=dt;const dx=fox.x-b.x,dz=fox.z-b.z,df=Math.hypot(dx,dz);
+  if(df>16||b.vie<0&&df>6||(PAPI18[b.k].t==='n')!==night&&df>5){ote18(b);continue}
+  if(b.fuit){b.x-=dx/(df||1)*dt*3;b.z-=dz/(df||1)*dt*3;b.y+=dt*1.7;if(b.y>b.ay+6)ote18(b)}
+  else if(b.po>0)b.po-=dt;
+  else{if((b.ch-=dt)<0){b.ch=1.2+rnd(1.8);const a=rnd(6.28),R=rnd(.9);b.tx=b.ax+Math.cos(a)*R;b.tz=b.az+Math.sin(a)*R;b.ty=b.ay+.5+rnd(.7);if(b.fl&&rnd(1)<.35){b.tx=b.ax;b.tz=b.az;b.ty=b.ay+.45;b.po=-1}}
+   const ex=b.tx-b.x,ez=b.tz-b.z,e=Math.hypot(ex,ez);if(e>.02){b.x+=ex/e*Math.min(e,.9*dt);b.z+=ez/e*Math.min(e,.9*dt);let da=Math.atan2(ex,ez)-b.g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));b.g.rotation.y+=da*Math.min(1,dt*6)}b.y+=(b.ty-b.y)*Math.min(1,dt*2.4);
+   if(b.po<0&&e<.03&&Math.abs(b.ty-b.y)<.04)b.po=2+rnd(2.5)}
+  const pos=b.po>0&&!b.fuit,f=pos?Math.sin(t*2.4+b.t)*.45+.55:Math.sin(t*21+b.t*3)*.85;b.r.rotation.z=f;b.l.rotation.z=-f;b.g.position.set(b.x,b.y+(pos?0:Math.sin(t*5+b.t)*.05),b.z)}};
+const proche18=()=>{let m=null,md=1.5;for(const b of BF18){if(b.fuit||b.pris)continue;const d=Math.hypot(b.x-fox.x,b.z-fox.z);if(d<md&&b.y-fox.y<1.9){md=d;m=b}}return m};
+const attrape18=b=>{if(!b||!BF18.includes(b)||b.pris)return;b.pris=1;fox.ry=Math.atan2(b.x-fox.x,b.z-fox.z);fox.vy=3;fox.gr=false;SFX.hop();emit('puff',fox.x,fox.y+.2,fox.z,6,.8,.8,.25,.5);const ok=rnd(1)<(PAPI18[b.k].p<2?.62:.82);
+ setTimeout(()=>{if(!BF18.includes(b))return;if(ok){ote18(b);emit('star',b.x,b.y,b.z,10,.6,1,.22,.9);const nv=found('b_'+b.k);save();nv?win('b_'+b.k,PAPI18[b.k].n+', nouveau !','Attrapé ! Il ira très bien au musée.'):toast(`Attrapé : ${PAPI18[b.k].n} ! Dans ton sac.`)}else{b.pris=0;b.fuit=1;toast('Raté ! Il s’est envolé.')}},380)};
+{const p0=DU.pres9;DU.pres9=()=>{if(!IN&&!CT&&!VOY&&!fox.seat&&!DU.vis&&ct.mui>=0&&/^musee/.test(W.d[ct.mui]?.t||'')&&Math.hypot(ct.mui%N+.5-fox.x,((ct.mui/N)|0)+.5-fox.z)<2.4)return{k:'musee18',q:{},pr:1};return p0()}}
+{const p0=DU.pres9;DU.pres9=()=>{if(!IN&&!CT&&!VOY&&!fox.seat&&ct.mu>=1){const b=proche18();if(b){cib18=b;return{k:'pap18',q:{b},pr:1}}}return p0()}}
+{const p0=DU.pas;DU.pas=(dt,t)=>{p0(dt,t);if((CT||IN||VOY)&&BF18.length)while(BF18.length)ote18(BF18[0])}}
+USE.musee18=['Le musée',()=>pic[typM18()]];DO.musee18=()=>mission18();
+USE.pap18=['Attraper',()=>pic['b_'+(cib18?.k||'citron')]];DO.pap18=({q})=>attrape18(q.b);
+/* ---------- départ, réparations, bandeau ---------- */
+{const a0=DU.apresA;let tD=0,tA=0;DU.apresA=(dt,t)=>{a0?.(dt,t);vole18(dt,t);if((tD-=dt)>0)return;tD=2;if(DU.vis||IN||CT||mode!=='play')return;
+ if(ct.mu===undefined&&ct.tr>=5){if((tA+=2)<12||$('#win:not([hidden]),#card:not([hidden])'))return;ct.mu=0;pose18();save();if(!window.__manual)setTimeout(()=>mode==='play'&&carte16('musee0','Une grande mission : le musée de l’île',`Une lettre de Madame Écaille, la conservatrice de Port-Châtaigne : « Ton trésor a fait parler de lui ! J’aimerais ouvrir un musée sur ton île. ${ct.mui>=0?'J’ai installé le chantier près du village.':'Il me faut une place de 3 cases sur 3, au sec et sans rien dessus.'} »`,besoin16(NEED18),[['On s’y met !']]),800);quest();return}
+ if(ct.mu>=0)pose18()}}
+{const m0=DU.mis9;DU.mis9=()=>{if(m0())return true;const s=ct.mu;if(s===undefined||s>=2||IN||CT)return false;const h=s===0?(ct.mui>=0?'Apporte 15 branches, 8 minerais et 300 noisettes au chantier.':'Libère une place de 3 × 3 cases au sec pour le musée.'):`Donne ${manque18()} au musée.`;
+ $('#quest').innerHTML=`<i><img ${im(s?'musee9':'musee0')} alt=""></i><div><b>Le musée de l’île · ${s}/2</b>${h}</div>`;DU.misV9=3;return true}}
+{const q=$('#quest'),o=q.onclick;q.onclick=e=>{if(DU.misV9===3&&!DU.vis&&!CT&&mode==='play'){mission18();return}o?.(e)}}
+if(window.__manual)Object.assign(DU.T,{pic,FOSS18,PAPI18,BF18,SAL18,STAT18,mission18,bat18,musee18,donne18,pose18,ouM18,attrape18,proche18,nait18});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
