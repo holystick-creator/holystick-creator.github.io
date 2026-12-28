@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='cca964fb3cd0';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='36b3b18961c6';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -3009,7 +3009,7 @@ FSTY.forEach((S,i)=>SH['v_'+i]=()=>{const e=extG(S[3],S[1],S[2]),g=new T.Group()
 const busyCell=(x,z,ig)=>IN.m.some(q=>{if(q===ig||FURN[q.t].rug)return false;const [w,d]=foot(q);return x>=q.x&&z>=q.z&&x<q.x+w&&z<q.z+d});
 const fits=(q,ig)=>{const [w,d]=foot(q);if(q.x<0||q.z<0||q.x+w>RW||q.z+d>RD)return false;if(FURN[q.t].rug)return true;for(let z=q.z;z<q.z+d;z++)for(let x=q.x;x<q.x+w;x++)if(busyCell(x,z,ig)||x===doorK()&&z===RD-1)return false;return true};
 const slot=(q,ig)=>!(q.s==='s'&&q.k===doorK())&&q.k<(q.s==='n'||q.s==='s'?RW:RD)&&!IN.o.some(o=>o!==ig&&o.s===q.s&&o.k===q.k&&(o.t==='guirlande')===(q.t==='guirlande'));
-const blockIn=(x,z)=>IN.m.some(q=>{const f=FURN[q.t];if(f.rug||f.walk)return false;const r=rect(q);return x>=r[0]&&z>=r[1]&&x<r[2]&&z<r[3]});
+const blockIn=(x,z)=>!!DU.blocI9?.(x,z)||IN.m.some(q=>{const f=FURN[q.t];if(f.rug||f.walk)return false;const r=rect(q);return x>=r[0]&&z>=r[1]&&x<r[2]&&z<r[3]});
 const freeIn=(x,z)=>{if(x<.16||z<.16||x>RW-.16||z>RD-.16)return false;if(Math.floor(x)===Math.floor(fox.x)&&Math.floor(z)===Math.floor(fox.z))return true;return !blockIn(x,z)};
 const stars=d=>{const c={};let n=0;for(const q of [...d.m,...d.o]){const k=c[q.t]=(c[q.t]||0)+1;n+=FURN[q.t].pt/(k>2?4:k)}{let b=0;for(const q of d.p||[]){const k=c[q.t]=(c[q.t]||0)+1;b+=(FURN[q.t].ceil?2:.8)/k}n+=Math.min(16,b)}if(d.pl||d.po||d.tp)n+=1;if(d.am||d.pu)n+=1;if(d.W!=='s0'||Object.keys(d.w).length>3)n+=3;if(d.F!=='parquet'||Object.keys(d.f).length>5)n+=2;return [8,16,26,38,52].filter(v=>n>=v).length};
 const ST=n=>`<span class="st" role="img" aria-label="Confort ${n} sur 5">${'★'.repeat(n)}<u>${'★'.repeat(5-n)}</u></span>`;
@@ -3020,7 +3020,7 @@ const snap=()=>{const c=camIn();look.set(c.x,c.y,c.z);yaw=cy;pit=cp;dist=c.d};
 const enter=h=>{HH=h;IN=h.d.in||=newIn(null);IN.p||=[];DU.seuil(h);outS={x:fox.x,z:fox.z,cy,cp,cd};[RW,RD]=dims(IN);document.body.classList.add('in');room.add(fox.root);for(const p of parts){p.visible=false;room.add(p)}fox.root.visible=true;
   fox.seat=null;Object.assign(fox,{x:doorK()+.5,z:RD-.55,y:0,vy:0,gr:true,ry:Math.PI,oy:undefined});cy=.55;cp=.72;cd=10.5;hist2=[];sel=null;pen=null;callGuest();redo();document.body.classList.toggle('shop',!!IN.shop);keepIn();pill();snap()};
 const leave=()=>{if(!IN)return;if(CT){leaveCT();return}fox.seat=null;if(edit)setEdit(false);sendGuest();const h=HH;IN=null;document.body.classList.remove('in','autrui');scene.add(fox.root);for(const p of parts){p.visible=false;scene.add(p)}const i=safe(h.dx,h.dz);Object.assign(fox,{x:i%N+.5,z:((i/N)|0)+.5,y:floorY(i),vy:0,oy:undefined,ry:h.d.r||0});({cy,cp,cd}=outS);look.set(fox.x,fox.y+.6,fox.z);dirty=true;save();quest()};
-const goOut=()=>{if(mode!=='play')return;tone(440,0,.1,.12,'triangle');veil(IN?.ciel?'La montgolfière redescend…':'',leave)};
+const goOut=()=>{if(mode!=='play')return;tone(440,0,.1,.12,'triangle');veil(IN?.ciel?'La montgolfière redescend…':IN?.neige?'Cap au sud, vers ton île…':'',leave)};
 const callGuest=()=>{sendGuest();const a=friends.find(f=>f.f.id===IN.res);if(!a)return;guest=a;a.out={x:a.x,y:a.y,z:a.z};room.add(a.root);a.root.visible=true;let c=[Math.min(RW-2,doorK()+1),RD-2];for(let z=RD-2;z>=0;z--)for(let x=0;x<RW;x++)if(!blockIn(x+.5,z+.5)&&!(x===doorK())){c=[x,z];z=-1;break}Object.assign(a,{x:c[0]+.5,z:c[1]+.5,y:0,g:null,w:1,oy:undefined,ry:cy})};
 const sendGuest=()=>{if(!guest)return;const a=guest;Object.assign(a,a.out,{oy:undefined,sleep:false});scene.add(a.root);guest=null};
 const stepGuest=(a,dt,t)=>{a.sleep=night&&a.joyT<=0;if(a.g){a.g.t+=dt/.42;const q=Math.min(1,a.g.t),e=a.g;a.x=mix(e.x0,e.x1,q);a.z=mix(e.z0,e.z1,q);a.y=Math.sin(q*Math.PI)*.3;a.ry=turn(a.ry,Math.atan2(e.x1-e.x0,e.z1-e.z0),1-Math.exp(-14*dt));if(q>=1){a.g=null;a.sq=.2;a.w=Math.random()<.4?.1:rnd(1.5,4)}}
@@ -4330,7 +4330,7 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='3.3',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='3.4',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,7 +4372,7 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['ballon9','La montgolfière','Une grande mission avec le capitaine Bigorneau : construis ta propre montgolfière.'],['m_arbre19','Ton île dans les nuages','Une petite île rien qu’à toi, à décorer comme tu veux, avec de nouveaux meubles du ciel.'],['m_tele19','Huit constellations','La nuit, le grand télescope fait découvrir une constellation par soir. Elles brillent ensuite au-dessus de ton île.']];
+const NEUF9=[['n20_pingo','L’île des neiges','La dernière grande mission : renforce ton bateau et pars vers le nord, chez Pingo, Boréal et Flocon.'],['a_bonnet20','Habits d’hiver','Bonnet à pompon, doudoune, col polaire et bottes fourrées, à gagner en aidant les habitants.'],['m_cygne20','Meubles de glace','Boréal sculpte des meubles en glace bleue : fauteuil, lampe, cygne et table.'],['p_glacier20','Poissons des glaces','Trois poissons qu’on ne pêche que sous la banquise. Ils ont leur place au musée !']];
 const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
@@ -4512,7 +4512,7 @@ H9.c=(q,L)=>{if(!Array.isArray(L))return;const V=DU.vis,H=!V&&DU.inv.has(q.peer)
   const c0=W.c[i],k0=omb.d[i];if(f&1){const c=colOK(e[2]);if(c===null)continue;W.c[i]=c}if(f&2){const av=W.d[i],nv=decoOK(e[4]?.D?av?.t==='maison'?appliqueM(av,pur(e[4])):av:e[4]);if(H&&BDI&&nv?.t==='maison'){if(av?.t==='maison'&&av.pr!==q.id){delete nv.pr;delete nv.pn}else if(nv.pr||nv.in?.res==='renard'){nv.pr=q.id;nv.pn=q.n}}/* même contenu : on garde l'objet, la pièce ouverte s'en sert */if(cle9(nv)!==cle9(av))W.d[i]=nv}const k=cle9(W.d[i]);if(W.c[i]!==c0||k!==k0){n++;vuPose(i,c0,k0,k)}if(f&1)omb.c[i]=W.c[i];if(f&2)omb.d[i]=k;if(H){const c=chg.get(i)||{f:0,c0:W.c[i],t0:''};c.f|=3;/* toujours la case entière : l'invité a pu ignorer un envoi précédent */chg.set(i,c)}}
  if(!n)return;dirty=true;dansV();if(H){savT9=1.6;vecu(q,'b',n)}};
 /* la pièce où l'on se trouve a pu être remplacée par sa version à jour */
-const dansV=()=>{if(HH&&IN&&!CT&&!IN.ciel){const d=W.d[HH.i];if(!d||d.t!=='maison'){if(mode==='play')goOut()}else if(d!==HH.d){const l=sel?.l,s=sel&&J9(obj2(sel)||0);HH.d=d;IN=d.in;IN.p||=[];hist2=[];[RW,RD]=dims(IN);/* le meuble choisi reste choisi, même si la liste a bougé */if(sel){const j=LST(l).findIndex(q=>J9(q)===s);sel=j<0?null:{...sel,i:j}}redo();pill();if(edit){frameSel();selUI();dlist()}}}};
+const dansV=()=>{if(HH&&IN&&!CT&&!IN.ciel&&!IN.neige){const d=W.d[HH.i];if(!d||d.t!=='maison'){if(mode==='play')goOut()}else if(d!==HH.d){const l=sel?.l,s=sel&&J9(obj2(sel)||0);HH.d=d;IN=d.in;IN.p||=[];hist2=[];[RW,RD]=dims(IN);/* le meuble choisi reste choisi, même si la liste a bougé */if(sel){const j=LST(l).findIndex(q=>J9(q)===s);sel=j<0?null:{...sel,i:j}}redo();pill();if(edit){frameSel();selUI();dlist()}}}};
 const vuPose=(i,c0,k0,k)=>{if(IN||CT||VOY)return;const x=i%N+.5,z=((i/N)|0)+.5,c=W.c[i],y=(c.length-UG)*BH,d=Math.hypot(x-fox.x,z-fox.z),v=clamp(1-d/18,0,1);if(c.length>c0.length)pop(i,c.length-1);if(k!==k0&&k&&k[0]!=='_'){pop(i,'d');emit('star',x,y+.4,z,3,.8,1.1,.18,.8)}else if(c.length<c0.length||k!==k0&&!k)emit('puff',x,y+.2,z,5,.9,.7,.28,.6);if(v>.05)tone(c.length<c0.length?200:330,0,.1,.09*v,'sine',c.length<c0.length?80:720)};
 /* ---------- l'heure, la pluie, les habitants : l'hôte donne le tempo ---------- */
 const B36=n=>n.toString(36),B2=n=>n<0?'---':n.toString(36).padStart(3,'0'),GK=Object.keys(GES),de36=s=>s==='---'?-1:parseInt(s,36);
@@ -5746,6 +5746,122 @@ USE.bal19=['La montgolfière',()=>pic.ballon0];DO.bal19=()=>mission19();USE.mon1
  $('#quest').innerHTML=`<i><img ${im(s?'ballon9':'ballon0')} alt=""></i><div><b>La montgolfière · ${s}/3</b>${h}</div>`;DU.misV9=4;return true}}
 {const q=$('#quest'),o=q.onclick;q.onclick=e=>{if(DU.misV9===4&&!DU.vis&&!CT&&mode==='play'){if(ct.mg===2)toast('Monte dans ta montgolfière, attends la nuit, et regarde dans le télescope.');else mission19();return}o?.(e)}}
 if(window.__manual)Object.assign(DU.T,{CONS19,K19,mission19,gonfle19,monte19,obs19,trouve19,carnet19,poseB19,ouB19,ciel19,cst19,CSTG19});
+/* =====================================================================
+   20 : GRANDE MISSION 5. L'île des neiges.
+   Tout au nord, une île sous la neige : Pingo le pingouin, Boréal l'ours sculpteur et Flocon le phoque.
+   On renforce le bateau, on y navigue, et chacun a sa quête : trois bébés pingouins cachés, de la glace
+   bleue à casser, trois poissons des glaces à pêcher. Ça rapporte des habits d'hiver, des meubles de
+   glace, un igloo pour ton île et le titre d'explorateur polaire.
+   ===================================================================== */
+const NG20='#f7fbff',GL20='#bfe6f7',GLC20='#e3f6ff',PB20='#2e2f3d';
+/* ---------- les poissons des glaces (ils comptent aussi pour le musée) ---------- */
+Object.assign(FISH,{
+ morue20:{n:'Morue polaire',o:'glace',p:12,v:40,cm:[30,60],g:()=>fishy('#8fa6b8','#e6eef5',[[0,1,2].map(i=>P(Sml,'#6d8296',-.1+i*.1,.38,.17,.02))])},
+ omble20:{n:'Omble arctique',o:'glace',p:8,v:60,cm:[25,50],g:()=>fishy('#e0705a','#ffd9c8',[[0,1,2,3].map(i=>P(Sml,'#fff3e0',-.15+i*.1,.36,.175,.018))])},
+ glacier20:{n:'Poisson des glaces',o:'glace',p:4,v:110,cm:[15,30],g:()=>fishy('#bfe6f7','#ffffff',[P(Sph,'#ffffff',.05,.5,0,.05,.08,.02),[0,1,2].map(i=>P(Sml,'#9fd3f0',-.12+i*.12,.3,.18,.022))])}});
+for(const k of ['morue20','omble20','glacier20']){SH['p_'+k]=()=>SHOT(new T.Mesh(lootG('p_'+k),deco),-.3,.12);LAB['p_'+k]=FISH[k].n}
+/* ---------- la glace bleue ---------- */
+const GLACE20=()=>[P(Low,'#9fd3f0',0,.18,0,.22,.2,.2),P(Low,'#d4f0fc',.08,.26,.06,.1,.09,.08),P(Low,'#7fbfe3',-.1,.12,.05,.1,.08,.09)];
+SH.glace20=()=>SHOT(new T.Mesh(mg([GLACE20()]),deco),-.3,.3);LAB.glace20='Glace bleue';{const i0=DU.info9;DU.info9=k=>k==='glace20'?{n:'Glace bleue',v:25}:i0(k)}
+/* ---------- les habits d'hiver ---------- */
+Object.assign(ACC,{
+ bonnet20:{n:'Bonnet à pompon',s:'h',p:()=>HAT([P(Sph,'#5fa8e8',0,.06,0,.29,.27,.29),P(tore(.275,.065),NG20,0,.02,0,1,1,1,HP),[.12,.2].map(y=>P(tore(.285-y*.35,.014),'#8fc7ea',0,y,0,1,1,1,HP)),P(Sph,NG20,0,.35,0,.1),[0,1,2,3,4,5].map(a=>P(Sml,'#ffffff',Math.sin(a*1.05)*.24,.09,Math.cos(a*1.05)*.24,.022))])},
+ col20:{n:'Col polaire',s:'c',p:()=>[col15('#7fb2e5',.085,.23),COTE15.map(t=>P(Sml,NG20,...nk15(t,.315),.026))]},
+ doudoune20:{n:'Doudoune des neiges',s:'b',nf9:1,p:()=>[P(Sph,'#5ec4c9',...BC15,BD15[0]*1.05,BD15[1]*1.05,BD15[2]*1.04),P(Sph,'#5ec4c9',0,.29,.15,.2,.19,.185),[-.24,-.12,0,.12].map(z=>raie15('#49aeb3',z,1.06,.7)),col15(NG20,.075,.21)]},
+ bottes20:{n:'Bottes fourrées',s:'p',p:()=>[pied15('#b9835a','#7a5238'),P(tore(.125,.038),NG20,0,.0,.012,1,1,1,HP)]}});
+for(const k of ['bonnet20','col20','doudoune20','bottes20'])SH['a_'+k]=()=>SHOT(new T.Mesh(accG(k),deco),-.3,.18);
+/* ---------- les meubles de glace (Boréal les sculpte) ---------- */
+Object.assign(FURN,{
+ fauteuil20:{sh:.42,n:'Fauteuil de glace',v:1,or:1,c:0,s:[1,1],h:.95,pt:4,u:'sit',p:()=>[P(rbox(.7,.4,.62,.06),GL20,0,.2,0),P(rbox(.7,.55,.16,.06),GL20,0,.66,-.25),[-1,1].map(k=>P(rbox(.14,.26,.6,.05),GLC20,k*.3,.5,0)),P(rbox(.56,.06,.48,.03),'#9fd3f0',0,.42,.02),P(rbox(.5,.04,.04,.02),'#ffffff',0,.88,-.17)]},
+ lampe20:{n:'Lampe givrée',v:1,or:1,c:0,s:[1,1],h:1,pt:4,fx:'lum',p:()=>[P(rbox(.32,.86,.32,.07),GLC20,0,.43,0),P(Sph,'#fff6c8',0,.55,0,.11),[0,1,2].map(i=>P(rbox(.34,.012,.02,.006),'#ffffff',0,.94,0,1,1,1,0,i*1.047,0)),P(Cyl,GL20,0,.03,0,.24,.06,.24)]},
+ cygne20:{n:'Cygne de glace',v:1,or:1,c:0,s:[1,1],h:1.1,pt:6,fx:'lum',p:()=>[P(Cyl,'#9fd3f0',0,.08,0,.3,.16,.3),P(Sph,GLC20,0,.36,0,.2,.15,.28),P(tore(.13,.04,Math.PI*1.2),GLC20,0,.55,.12,1,1,1,0,HP,0),P(Sph,GLC20,0,.79,.26,.065,.06,.08),P(new T.ConeGeometry(.025,.08,8),'#ffd166',0,.78,.35,1,1,1,HP,0,0),[-1,1].map(k=>P(Sph,'#ffffff',k*.16,.44,-.05,.06,.12,.22,.3,0,k*.4))]},
+ table20:{n:'Table de glace',v:1,or:1,c:0,s:[2,1],h:.7,pt:4,p:()=>[P(rbox(1.7,.1,.85,.05),GLC20,0,.62,0),[-1,1].map(k=>P(rbox(.2,.58,.6,.05),GL20,k*.6,.29,0)),P(rbox(1.5,.012,.6,.006),'#ffffff',0,.675,0)]}});
+for(const k of ['fauteuil20','lampe20','cygne20','table20']){LAB['m_'+k]=FURN[k].n;SH['m_'+k]=()=>SHOT(new T.Mesh(furn(k,0),deco),-.45,.3)}
+/* ---------- l'igloo, pour ton île ---------- */
+const IGLOO20=()=>[P(new T.SphereGeometry(1,24,12,0,Math.PI*2,0,HP),NG20,0,0,0,.5,.46,.5),[.12,.24,.34].map(y=>P(tore(Math.sqrt(Math.max(.01,.25-(y/.46*.5)**2))*1.0,.008),'#d8ecf7',0,y,0,1,1,1,HP)),P(new T.CylinderGeometry(.17,.17,.3,16,1,false,-HP,Math.PI),NG20,0,.02,.48,1,1,1,HP,0,0),P(rbox(.2,.2,.05,.06),'#4a6b8a',0,.1,.62),P(Sph,'#fff6c8',0,.11,.6,.05)];
+G.igloo20=IGLOO20;geo.igloo20=mg([IGLOO20()]);decos.push('igloo20');{const m=new T.InstancedMesh(geo.igloo20,deco,N*N);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);inst.igloo20=m}
+SOLID.add('igloo20');RB.igloo20=.5;SH.igloo20=()=>SHOT(new T.Mesh(geo.igloo20,deco),-.4,.25);NAM.igloo20=LAB.igloo20='Igloo';CAT.d[1].push('igloo20');GIFT.igloo20='neige20';
+/* ---------- les habitants ---------- */
+const PINGO20=(s=1,c=PB20)=>mv([P(Sph,c,0,.42,0,.26,.36,.24),P(Sph,NG20,0,.38,.1,.19,.27,.16),P(Sph,c,0,.82,0,.2,.19,.19),P(Sph,NG20,0,.8,.09,.15,.13,.11),P(new T.ConeGeometry(.045,.12,12),'#ff9a3c',0,.77,.24,1,1,1,HP,0,0),face(.84,.19,.9,.07),[-1,1].map(k=>[P(Sph,c,k*.25,.45,0,.05,.2,.1,0,0,k*.35),P(Sph,'#ff9a3c',k*.1,.04,.08,.08,.03,.12)]),s===1?P(tore(.17,.045),'#e0536a',0,.65,0,1,1,1,HP):[]],0,0,0,s);
+const OURS20=()=>[P(Sph,'#f6f4ee',0,.55,0,.42,.45,.4),P(Sph,'#f6f4ee',0,1.1,.12,.27,.25,.25),P(Sph,'#ece7dc',0,1.04,.33,.12,.09,.1),P(Sml,PB20,0,1.08,.43,.035),face(1.17,.34,1.1,.09),[-1,1].map(k=>[P(Sph,'#f6f4ee',k*.2,1.31,.06,.08,.08,.05),P(Sph,'#ffc9d6',k*.2,1.31,.09,.045,.045,.02),P(Sph,'#f6f4ee',k*.22,.16,.3,.13,.12,.15),P(Sph,'#f6f4ee',k*.36,.6,.12,.11,.22,.12,0,0,k*.3)]),P(Sph,'#5fa8e8',0,1.3,.08,.21,.12,.21),P(Sph,NG20,0,1.43,.08,.06)];
+const PHOQUE20=()=>[P(Sph,'#c9ced6',0,.2,0,.24,.2,.42),P(Sph,'#d5dae2',0,.38,.36,.2,.18,.18),face(.42,.52,1,.075),P(Sml,'#5a4a5f',0,.36,.54,.025),[-1,1].map(k=>[P(rbox(.12,.006,.006,.003),'#7a7f88',k*.1,.35,.5,1,1,1,0,-k*.3,k*.1),P(Sph,'#b9bec6',k*.2,.1,.1,.06,.03,.13,0,k*.5,0),P(Sph,'#b9bec6',k*.08,.07,-.42,.1,.03,.12,0,k*.4,0)])];
+const PNJ20={pingo:{n:'Pingo',r:'le pingouin',g:()=>PINGO20(),x:3.4,z:3.2,ry:.2},ours:{n:'Boréal',r:'l’ours sculpteur',g:OURS20,x:8.3,z:2.4,ry:-.5},phoque:{n:'Flocon',r:'le phoque',g:PHOQUE20,x:8.7,z:6.3,ry:-1.2}};
+for(const k in PNJ20)SH['n20_'+k]=()=>SHOT(new T.Mesh(mg([PNJ20[k].g()]),deco),-.3,.15);
+const BEBE20=[[.7,.9],[10.4,1.3],[4.8,6.9]];
+/* ---------- l'île : une pièce sans murs, sur la banquise ---------- */
+const neige20=()=>ct.n20||=({z:0,g:[11,8],W:'s0',F:'neige20',w:{},f:{},res:null,rc:0,wc:0,neige:1,p:[],o:[],m:[]});
+SOL.neige20=['Neige',(x,w,h)=>{x.fillStyle='#f4f9ff';x.fillRect(0,0,w,h);for(let i=0;i<40;i++){x.fillStyle=i%3?'#e6f1fb':'#ffffff';x.beginPath();x.arc(hs(i,81)*w,hs(i,82)*h,4+hs(i,83)*9,0,7);x.fill()}for(let i=0;i<12;i++){x.fillStyle='#d6e8f6';x.beginPath();x.arc(hs(i,84)*w,hs(i,85)*h,1.6,0,7);x.fill()}},140];
+SH.f_neige20=()=>swatch0('f_neige20');LAB.f_neige20='Neige';
+const SAPIN20=(x,z,s)=>mv([P(Cyl,'#8a6a5a',0,.15,0,.07,.3,.07),[0,1,2].map(i=>[P(new T.ConeGeometry(.5-i*.12,.55,10),'#4f9a7a',0,.45+i*.32,0),P(new T.ConeGeometry(.42-i*.11,.18,10),NG20,0,.66+i*.32,0)])],x,0,z,s);
+const BLOCS20=[[7.0,3.8],[9.4,5.0],[4.0,5.4],[1.4,3.6],[9.9,7.0]];
+const OBST20=()=>[[2.3,1.6,1.05],[8.3,2.4,.55],[8.7,6.3,.5],[3.4,3.2,.35],[9.6,1.2,.45],[10.3,2.7,.4],[.8,5.6,.45],[TROU20[0],TROU20[1],.45],[8.9,1.7,.45],...BLOCS20.map(([x,z])=>[x,z,.32])];
+const ILE20=(w,d)=>mg([P(rbox(w+.3,.3,d+.3,.14),NG20,w/2,-.16,d/2),P(rbox(w+.7,.5,d+.7,.16),GL20,w/2,-.46,d/2),P(rbox(w+1.1,.3,d+1.1,.12),'#9fd3f0',w/2,-.62,d/2),
+ P(new T.CircleGeometry(34,48),'#3d7fb8',w/2,-.68,d/2,1,1,1,-HP,0,0),[...Array(12)].map((_,i)=>{const a=i*.53+hs(i,91),R=Math.max(w,d)*.8+hs(i,92)*6,x=w/2+Math.cos(a)*R,z=d/2+Math.sin(a)*R*.9;return[P(Low,i%2?'#e3f6ff':'#ffffff',x,-.5,z,.6+hs(i,93)*.9,.5+hs(i,94)*.8,.6+hs(i,93)*.7),P(Low,'#bfe6f7',x+.3,-.55,z+.2,.4,.3,.35)]}),[...Array(10)].map((_,i)=>P(Sph,'#ffffff',.3+i*(w-.6)/9,-.02,d+.15,.16,.08,.08))]);
+const TROU20=[7.0,6.9];
+const DECOR20=()=>mg([mv(IGLOO20(),2.3,0,1.6,2.1),SAPIN20(9.6,1.2,1),SAPIN20(10.3,2.7,.8),SAPIN20(.8,5.6,.9),P(Cyl,'#1f4f7a',TROU20[0],.012,TROU20[1],.42,.02,.42),P(tore(.44,.08),NG20,TROU20[0],.04,TROU20[1],1,1,1,HP),P(Cyl,'#8a6a5a',TROU20[0]+.5,.25,TROU20[1]-.35,.02,.5,.02,0,0,-.4),P(rbox(.9,.5,.5,.06),GLC20,8.9,.25,1.7),P(rbox(.3,.6,.3,.05),GL20,9.0,.8,1.7),
+ P(rbox(1.1,.12,.7,.04),'#a5744f',5.5,-.08,8.55),P(rbox(.8,.3,.5,.12),'#e0536a',5.5,.12,9.1),P(Cyl,'#8a6a5a',5.5,.7,9.1,.03,1,.03),P(rbox(.02,.55,.42,.01),'#fffaf1',5.45,.85,9.1)]);
+const ICEB20=(x,z,cassé)=>cassé?mv([P(Low,GL20,-.12,.06,.05,.12,.07,.1),P(Low,GLC20,.12,.05,-.06,.1,.06,.09),P(Low,'#9fd3f0',0,.04,.14,.08,.05,.07)],x,0,z):mv([P(rbox(.5,.46,.46,.08),GL20,0,.23,0,1,1,1,0,.3,0),P(rbox(.3,.3,.3,.06),GLC20,.1,.55,.05,1,1,1,0,.7,0),P(rbox(.06,.3,.02,.01),'#ffffff',-.12,.3,.22,1,1,1,0,.3,.2)],x,0,z);
+let ile20=null;const NEI20=new T.Points(new T.BufferGeometry(),new T.PointsMaterial({color:'#ffffff',size:4,sizeAttenuation:false,transparent:true,opacity:.85,depthWrite:false}));NEI20.frustumCulled=false;
+{const a=new Float32Array(260*3);for(let i=0;i<260;i++){a[i*3]=hs(i,101)*15-2;a[i*3+1]=hs(i,102)*7;a[i*3+2]=hs(i,103)*12-2}NEI20.geometry.setAttribute('position',new T.BufferAttribute(a,3))}
+const FOND20=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({depthWrite:false,fog:false}));FOND20.renderOrder=-10;FOND20.frustumCulled=false;const fondN20={},FW20=new T.Vector3();
+const fondT20=()=>{const k=night?'n':'j';if(fondN20[k])return fondN20[k];const cv=document.createElement('canvas');cv.width=256;cv.height=512;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,0,512);
+ if(night){g.addColorStop(0,'#0b1d33');g.addColorStop(.7,'#173e5c');g.addColorStop(1,'#2c5f80')}else{g.addColorStop(0,'#9fcbe8');g.addColorStop(.65,'#e4f2fb');g.addColorStop(1,'#ffeef0')}x.fillStyle=g;x.fillRect(0,0,256,512);
+ if(night){for(let i=0;i<120;i++){x.globalAlpha=.3+hs(i,111)*.7;x.fillStyle='#fff';x.beginPath();x.arc(hs(i,112)*256,hs(i,113)*300,.4+hs(i,114),0,7);x.fill()}
+  for(const [c,y0,ph] of [['87,240,196',90,0],['143,139,255',130,1.7],['255,154,224',170,3.1]]){for(let X=0;X<256;X+=2){const y=y0+Math.sin(X*.035+ph)*22+Math.sin(X*.011+ph*2)*14,gr=x.createLinearGradient(0,y-60,0,y+10);gr.addColorStop(0,`rgba(${c},0)`);gr.addColorStop(.85,`rgba(${c},.45)`);gr.addColorStop(1,`rgba(${c},0)`);x.fillStyle=gr;x.fillRect(X,y-60,2,70)}}x.globalAlpha=1}
+ else{x.fillStyle='rgba(255,250,230,.9)';x.beginPath();x.arc(196,110,26,0,7);x.fill()}
+ const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;return fondN20[k]=t};
+{const r0=DU.redo9;DU.redo9=()=>{r0?.();ile20=null;if(!IN?.neige)return;for(const s in walls)rg.remove(walls[s].hi,walls[s].lo);const b=rg.children[0];if(b)b.visible=false;const own9=m=>{m.userData.own=1;return m};
+ const i=own9(new T.Mesh(ILE20(RW,RD),deco));i.receiveShadow=true;const dc=own9(new T.Mesh(DECOR20(),deco));dc.castShadow=dc.receiveShadow=true;const bl=own9(new T.Mesh(mg(BLOCS20.map(([x,z],j)=>ICEB20(x,z,ct['gb20_'+j]===jr()))),deco));bl.castShadow=true;rg.add(i,dc,bl);
+ const P9={};for(const k in PNJ20){const q=PNJ20[k],m=own9(new T.Mesh(mg([q.g()]),deco));m.position.set(q.x,0,q.z);m.rotation.y=q.ry;m.castShadow=true;rg.add(m);P9[k]=m}
+ const B9=BEBE20.map(([x,z],j)=>{if(ct.q20p!==1||ct['b20_'+j])return null;const m=own9(new T.Mesh(mg([PINGO20(.45,'#9ea3ae')]),deco));m.position.set(x,0,z);m.rotation.y=rnd(6);m.castShadow=true;rg.add(m);return m});
+ rg.add(NEI20,FOND20);ile20={P9,B9}}}
+{const p0=DU.blocI9;DU.blocI9=(x,z)=>{if(p0?.(x,z))return true;if(!IN?.neige)return false;return OBST20().some(([a,b,r])=>Math.hypot(x-a,z-b)<r)}}
+{const p0=DU.pas;let neA=false;DU.pas=(dt,t)=>{p0(dt,t);const c=!!IN?.neige&&!CT;if(c!==neA){neA=c;document.body.classList.toggle('neige20',c)}
+ if(c&&ile20){const m=FOND20.material,tx=fondT20();if(m.map!==tx){m.map=tx;m.needsUpdate=true}FW20.set(0,0,-1).applyQuaternion(cam.quaternion);FOND20.position.copy(cam.position).addScaledVector(FW20,34);FOND20.quaternion.copy(cam.quaternion);const h=2*34*Math.tan(cam.fov*Math.PI/360)*1.2;FOND20.scale.set(h*Math.max(cam.aspect,.4),h,1);
+  const a=NEI20.geometry.attributes.position.array;for(let i=0;i<260;i++){a[i*3+1]-=dt*(.5+hs(i,104)*.5);a[i*3]+=Math.sin(t*.8+i)*dt*.12;if(a[i*3+1]<0)a[i*3+1]+=7}NEI20.geometry.attributes.position.needsUpdate=true;
+  for(const k in ile20.P9){const m=ile20.P9[k];m.position.y=Math.abs(Math.sin(t*2+k.length))*.02;m.rotation.z=Math.sin(t*1.3+k.length)*.03}for(const m of ile20.B9)if(m)m.position.y=Math.abs(Math.sin(t*5+m.position.x))*.06}}}
+{const p0=DU.pilM;DU.pilM=()=>{if(IN?.neige){const bo=$('#bOut');if(bo)bo.textContent='Repartir';$('#rpill').innerHTML=`<img ${im('n20_pingo')} alt=""><div><b>L’île des neiges</b>Quêtes ${nQ20()}/3</div>`;return true}return p0()}}
+document.head.insertAdjacentHTML('beforeend','<style>body.neige20 #bDeco,body.neige20 #bBig{display:none!important}</style>');
+/* ---------- parler, casser la glace, pêcher, trouver les petits ---------- */
+const nQ20=()=>['q20p','q20o','q20s'].filter(k=>ct[k]===2).length;
+{const b0=DU.balA9;DU.balA9=()=>{const r=b0?.();if(r)return r;if(!IN?.neige||mode!=='play'||edit)return null;const d=(x,z)=>Math.hypot(fox.x-x,fox.z-z);
+ for(const k in PNJ20)if(d(PNJ20[k].x,PNJ20[k].z)<1.25)return[{k:'pnj20',q:{id:k}}];
+ if(ct.q20p===1)for(let j=0;j<3;j++)if(!ct['b20_'+j]&&d(...BEBE20[j])<1.1)return[{k:'bebe20',q:{j}}];
+ for(let j=0;j<BLOCS20.length;j++)if(ct['gb20_'+j]!==jr()&&d(...BLOCS20[j])<.95)return[{k:'glace20',q:{j}}];
+ if(d(...TROU20)<1.2)return[{k:'peche20',q:{}}];return null}}
+USE.pnj20=['Parler',q=>pic['n20_'+q.id]];DO.pnj20=({q})=>parle20(q.id);
+USE.bebe20=['C’est toi !',()=>pic.n20_pingo];DO.bebe20=({q})=>{ct['b20_'+q.j]=1;save();emit('heart',fox.x,fox.y+1,fox.z,6,.6,1,.25,1);tone(880,0,.08,.12,'triangle');tone(1175,.1,.1,.12,'triangle');const n=[0,1,2].filter(j=>ct['b20_'+j]).length;toast(n<3?`Un petit pingouin retrouvé ! (${n}/3)`:'Les trois petits sont retrouvés ! Retourne voir Pingo.');redo();quest()};
+USE.glace20=['Casser la glace',()=>pic.glace20];DO.glace20=({q})=>{ct['gb20_'+q.j]=jr();put('glace20');fox.joyT=1;emit('spark',...BLOCS20[q.j].flatMap((v,i)=>i?[.4,v]:[v]),12,.6,1.2,.2,.7);[0,.07,.14].forEach(t=>tone(1400-t*2000,t,.05,.1,'square'));save();redo();toast(`Glace bleue : ${bag.glace20} dans ton sac.`);quest()};
+let pT20=0;USE.peche20=['Pêcher sous la glace',()=>pic.p_glacier20];DO.peche20=()=>{if(performance.now()<pT20)return;pT20=performance.now()+1900;fox.ry=Math.atan2(TROU20[0]-fox.x,TROU20[1]-fox.z);emit('bub',TROU20[0],.1,TROU20[1],6,.3,.6,.15,.8);toast('Ça mord ?…');
+ setTimeout(()=>{const k=lotto(FISH,q=>q.o==='glace'),nv=found('p_'+k);emit('drop',TROU20[0],.2,TROU20[1],10,.5,1.6,.18,.8);save();quest();nv?win('p_'+k,FISH[k].n+', nouveau !',ct.q20s===1?'Flocon va être ravi !':'Un poisson qu’on ne trouve qu’ici.'):toast(`${FISH[k].n} ! Dans ton sac.`)},1400)};
+const nB20=()=>[0,1,2].filter(j=>ct['b20_'+j]).length,nP20=()=>['morue20','omble20','glacier20'].filter(k=>album['p_'+k]).length;
+const cadeau20=(k,txt)=>{own[k]=1;save();setTimeout(()=>win(k,txt,k.startsWith('a_')?'Il t’attend dans ta garde-robe.':'Il t’attend dans la déco de ta maison.'),400)};
+const fin20=()=>{pill();if(nQ20()<3||ct.ng>=3)return;ct.ng=3;obj.neige20=1;titre18('polaire');save();setTimeout(()=>{win('igloo20','L’île des neiges t’adore !','Tu es « Explorateur polaire ». Un igloo t’attend dans la déco de ton île, et 500 noisettes !');setTimeout(()=>earn(500),900);quest()},3800)};
+TIT18.polaire='Explorateur polaire';{const h0=SAL18.p.h;SAL18.p.h=k=>FISH[k.slice(2)]?.o==='glace'?'Île des neiges':h0(k)}
+const parle20=id=>{const q=PNJ20[id],ic='n20_'+id,h=`${q.n}, ${q.r}`;
+ if(id==='pingo'){if(ct.q20p===undefined){ct.q20p=1;save();redo();carte16(ic,h,'« Bienvenue sur l’île des Neiges ! Dis… mes trois petits jouent à cache-cache, et je ne les trouve plus. Tu m’aides ? Ils adorent les coins derrière l’igloo, les sapins et la glace. »','',[['Je les cherche !']]);return}
+  if(ct.q20p===1){if(nB20()<3){carte16(ic,h,`« Tu en as trouvé ${nB20()} sur 3. Ils ne sont jamais bien loin ! »`,'',[['Je continue']]);return}ct.q20p=2;earn(100);cadeau20('a_bonnet20','Un bonnet à pompon !');carte16(ic,h,'« Mes petits ! Merci, merci ! Tiens, je t’ai tricoté un bonnet. Ici, on ne rigole pas avec les oreilles froides. »','',[['Merci, Pingo !']]);fin20();quest();return}
+  carte16(ic,h,['« Le matin, la mer fume. C’est le froid qui respire. »','« Mes petits t’ont adopté. Ils parlent de toi tout le temps. »','« Tu reviendras nous voir, hein ? »'][rnd(3)|0],'',[['À bientôt !']]);return}
+ if(id==='ours'){if(ct.q20o===undefined){ct.q20o=1;save();carte16(ic,h,'« Je sculpte la glace. Mais la belle glace bleue, celle qui brille, il m’en faut cinq morceaux. Casse les blocs qui scintillent, ils repoussent chaque jour ! »','',[['J’y vais !']]);return}
+  if(ct.q20o===1){if((bag.glace20|0)<5){carte16(ic,h,`« Encore un peu de glace bleue : ${bag.glace20|0} sur 5. »`,'',[['Je continue']]);return}drain('glace20',5);ct.q20o=2;earn(100);cadeau20('a_bottes20','Des bottes fourrées !');carte16(ic,h,'« Parfait ! Avec ça, je peux sculpter pour toi. Reviens quand tu veux : un meuble de glace, c’est 3 glaces bleues et 150 noisettes. Et prends ces bottes, tu as les pattes gelées ! »','',[['Merci, Boréal !']]);fin20();quest();return}
+  const L=['fauteuil20','lampe20','cygne20','table20'].filter(k=>!own['m_'+k]);if(!L.length){carte16(ic,h,'« Je t’ai sculpté tout ce que je sais faire. Il faudra que j’invente de nouveaux meubles ! »','',[['À bientôt !']]);return}
+  const ok=(bag.glace20|0)>=3&&coin>=150;carte16(ic,h,`« Un meuble de glace ? 3 glaces bleues et 150 noisettes. » Tu as ${bag.glace20|0} glace${(bag.glace20|0)>1?'s':''} bleue${(bag.glace20|0)>1?'s':''}.`,'',[...(ok?L.slice(0,3).map(k=>[FURN[k].n,()=>{if((bag.glace20|0)<3||coin<150)return;drain('glace20',3);pay(150);cadeau20('m_'+k,`${FURN[k].n} !`);dlist()}]):[]),['Plus tard']]);return}
+ if(id==='phoque'){if(ct.q20s===undefined){ct.q20s=1;save();carte16(ic,h,'« Sous la glace nagent trois poissons que personne n’a jamais vus. Tu pourrais les pêcher dans le trou, là ? Montre-moi les trois ! »','',[['Je pêche !']]);return}
+  if(ct.q20s===1){if(nP20()<3){carte16(ic,h,`« Tu en as pêché ${nP20()} sur 3. Patience, ils sont timides ! »`,'',[['Je continue']]);return}ct.q20s=2;earn(150);cadeau20('a_doudoune20','Une doudoune des neiges !');setTimeout(()=>cadeau20('a_col20','Un col polaire !'),3600);carte16(ic,h,'« Les trois ! Personne ne pêche aussi bien que toi. Tiens, une doudoune et un col bien chauds : tu en auras besoin ici. »','',[['Merci, Flocon !']]);fin20();quest();return}
+  carte16(ic,h,['« Le poisson des glaces brille la nuit, tu savais ? »','« J’aime bien quand il neige à gros flocons. Comme mon nom ! »'][rnd(2)|0],'',[['À bientôt !']])}};
+/* ---------- la mission ---------- */
+const NEED20=[['minerai',10],['branche',15],['noix',400]];
+const mission20=()=>{if(DU.vis)return;if(ct.ng>=1){toast(ct.ng>=2?'Parle aux habitants de l’île des neiges : chacun a une quête.':'Monte dans ton bateau et choisis « L’île des neiges ».');return}
+ const ok=NEED20.every(([k,v])=>nb16(k)>=v);carte16('boat','Un bateau pour le nord','Capitaine Bigorneau : « Pour traverser la mer gelée, il faut une coque renforcée. 10 minerais, 15 branches et 400 noisettes, et on y va ! »',besoin16(NEED20),ok?[['Renforcer !',renf20],['Plus tard']]:[['Je reviens !']])};
+const renf20=()=>{if(ct.ng!==0||!NEED20.every(([k,v])=>nb16(k)>=v))return;NEED20.forEach(([k,v])=>prend16(k,v));ct.ng=1;save();[0,.12,.24].forEach((t,i)=>tone(392*[1,1.25,1.5][i],t,.14,.12,'triangle'));win('boat','Ton bateau brise la glace !','Monte à bord et choisis « L’île des neiges » : cap au nord !');quest()};
+const part20=()=>{if(DU.vis||IN||CT)return;veil('Cap au nord…',()=>{enter({d:{in:neige20(),r:0},dx:ct.bx,dz:ct.bz,i:'neige'});cd=15;cp=.64},()=>{if(ct.ng===1){ct.ng=2;save();quest();setTimeout(()=>mode==='play'&&carte16('n20_pingo','L’île des neiges !','Une île toute blanche, où vivent Pingo, Boréal et Flocon. Va leur parler : chacun a besoin de toi.','',[['Allons-y !']]),600)}},1200)};
+{const b0=DU.bal9;DU.bal9=()=>[...(b0?.()||[]),...(ct.ng>=1&&!DU.vis?[['L’île des neiges',()=>part20()]]:[])]}
+{const a0=DU.apresA;let tD=0,tA=0;DU.apresA=(dt,t)=>{a0?.(dt,t);if((tD-=dt)>0)return;tD=2;if(DU.vis||IN||CT||mode!=='play')return;
+ if(ct.ng===undefined&&ct.mg>=3){if((tA+=2)<12||$('#win:not([hidden]),#card:not([hidden])'))return;ct.ng=0;save();if(!window.__manual)setTimeout(()=>mode==='play'&&carte16(BIG19(),'Une grande mission : l’île des neiges','Capitaine Bigorneau : « Tout au nord, il y a une île couverte de neige, où vivent des pingouins ! Mais la mer est gelée : il faut renforcer ton bateau. »',besoin16(NEED20),[['On s’y met !']]),800);quest()}}}
+{const m0=DU.mis9;DU.mis9=()=>{if(m0())return true;const s=ct.ng;if(s===undefined||s>=3||IN||CT)return false;const h=s===0?'Renforce ton bateau : 10 minerais, 15 branches et 400 noisettes.':s===1?'Prends le bateau et choisis « L’île des neiges ».':ct.q20p!==2?(ct.q20p?`Retrouve les petits de Pingo (${nB20()}/3).`:'Parle à Pingo, Boréal et Flocon.'):ct.q20o!==2?(ct.q20o?`Rapporte de la glace bleue à Boréal (${Math.min(5,bag.glace20|0)}/5).`:'Parle à Boréal, l’ours.'):(ct.q20s?`Pêche les poissons des glaces (${nP20()}/3).`:'Parle à Flocon, le phoque.');
+ $('#quest').innerHTML=`<i><img ${im(s<2?'boat':'n20_pingo')} alt=""></i><div><b>L’île des neiges · ${s<2?s:1+nQ20()}/4</b>${h}</div>`;DU.misV9=5;return true}}
+{const q=$('#quest'),o=q.onclick;q.onclick=e=>{if(DU.misV9===5&&!DU.vis&&!CT&&mode==='play'){mission20();return}o?.(e)}}
+if(window.__manual)Object.assign(DU.T,{DO,PNJ20,BLOCS20,BEBE20,mission20,renf20,part20,parle20,neige20,nQ20});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
