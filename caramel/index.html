@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='c80a17588989';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='ad6add370193';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -4330,7 +4330,7 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='4.2',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='4.3',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,8 +4372,8 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['lueur29','L’histoire commence','Une brume grise se lève sur l’horizon, et une bouteille lumineuse s’échoue sur ta plage… Retrouve les trois pages du carnet de la dernière Lueur.'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience. À chaque niveau, un point de compétence : quatorze compétences qui changent vraiment le jeu. Le petit badge à côté de ton renard t’y emmène.'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Joystick pour marcher, glisse le doigt pour regarder, touche l’écran pour agir.']];
-const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
+const NEUF9=[['lueur29','L’histoire commence','Une brume grise monte à l’horizon et une Lueur s’échoue sur ta plage… Vis le prologue, puis le chapitre 1 : « La forge des Lueurs ».','4.2'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience : des niveaux, des points et quatorze compétences qui changent vraiment le jeu. Touche le badge à côté de ton renard.','4.2'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Glisse le doigt pour regarder, touche l’écran pour agir.','4.2'],['forge30','La forge','Rallume-la avec Barnabé, puis forge des épées, des lances, des marteaux et des armures avec tes minerais.','4.3'],['w_epeec','Le combat','Près d’une cible, le bouton épée apparaît : trois coups d’affilée, le dernier frappe plus fort. Tes armures se voient sur ton renard et te donnent des stats.','4.3']];
+const nv9=s=>String(s||0).split('.').reduce((t,x,i)=>t+(+x||0)*([1e4,100,1][i]||0),0);const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.filter(q=>!q[3]||!v||nv9(q[3])>nv9(v)).map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
 const logo=()=>{$('#logo').innerHTML=`<span class="li li1">${lettres('L’île de',{r:[-5,0,3,-3,2,0,4,-3],y:[.03,0,0,.02,-.02,0,-.02,.02]})}</span><span class="li li2">${lettres('Caramel',{r:[-7,4,-3,5,-3,4,-5],y:[.03,-.02,.03,-.03,.02,-.02,.03],o:5})}</span><img class="nx" ${im('noix')} alt="">`};logo();
@@ -6424,7 +6424,7 @@ DU.fpsC=dt=>{const a=okFps27();fb27=clamp(fb27+(a?dt:-dt)/.38,0,1);const e=fb27*
  cam.near=mix(C27.near,.05,e);cam.fov=mix(C27.fov,innerWidth<innerHeight?76:66,e);if(e>.02)cam.clearViewOffset();cam.updateProjectionMatrix();
  fox.root.visible=e<.55;if(e>.3)silM.visible=false;
  PG27.visible=e>.85&&mode!=='nap';if(PG27.visible){PG27.position.copy(cam.position);PG27.quaternion.copy(cam.quaternion);sw27=Math.max(0,sw27-dt);const w=sw27>0?Math.sin((1-sw27/.32)*Math.PI):0;
-  for(const m of PG27.children){const s=m.userData.s,b=Math.sin(ph27+(s>0?Math.PI:0))*.022*mv27;m.position.set(s*(.1-(s>0?w*.04:0)),-.152+b+Math.sin(ph27*.5)*.003+(s>0?w*.05:0),-.33-(s>0?w*.09:0)+Math.abs(b)*.3);m.rotation.set(.1+(s>0?w*1.1:0),s*.32,-s*.08)}}};
+  for(const m of PG27.children){const s=m.userData.s,b=Math.sin(ph27+(s>0?Math.PI:0))*.022*mv27;m.position.set(s*(.1-(s>0?w*.04:0)),-.152+b+Math.sin(ph27*.5)*.003+(s>0?w*.05:0),-.33-(s>0?w*.09:0)+Math.abs(b)*.3);m.rotation.set(.1+(s>0?w*1.1:0),s*.32,-s*.08);if(s>0)DU.swing27?.(m)}}};
 DU.fpsF=()=>fb27>.5?[8,.14]:null;
 /* en FPS, l’action choisit ce que tu regardes */
 const ou27=q=>{const o=q.q||{};if(o.a&&o.a.x!==undefined)return[o.a.x,o.a.z];if(o.i>=0)return[o.i%N+.5,((o.i/N)|0)+.5];if(o.dx!==undefined)return[o.dx,o.dz];if(o.x!==undefined&&o.z!==undefined)return[o.x,o.z];return null};
@@ -6460,9 +6460,9 @@ const H28=()=>{if(stat.h28)return stat.h28;let x=0;const T=stat.t||{};for(const 
 const lv28=()=>lvT28(H28().tot),rg28=id=>H28().sk[id]|0,pts28=()=>{const H=H28();return lv28()-1+(H.bo|0)-Object.values(H.sk).reduce((a,b)=>a+b,0)};
 DU.lv9=()=>tuto>=99?lv28():0;
 /* ---------- les statistiques ---------- */
-const ST28=()=>{const l=lv28();return{vie:20+l*2,force:3+(l>>1),def:Math.floor(l/3),vit:rg28('pas')*5,chance:(l>>2)+rg28('trefle')*3}};
+const ST28=()=>{const l=lv28(),E=DU.eqS9?.()||{};return{vie:20+l*2+(E.vie|0),force:3+(l>>1),def:Math.floor(l/3)+(E.def|0),vit:rg28('pas')*5+(E.vit|0),chance:(l>>2)+rg28('trefle')*3+(E.chance|0)}};
 const ch28=()=>ST28().chance/100,tir28=p=>Math.random()<p+ch28();
-DU.vit9=()=>1+rg28('pas')*.05;DU.nage9=()=>1+rg28('nage')*.25;DU.saut9=()=>rg28('bond')>1?2:1;DU.hop9=h=>h>BH+.15?Math.sqrt(40*(h+.25))/6.3:rg28('bond')?1.12:1;
+DU.vit9=()=>1+rg28('pas')*.05+((DU.eqS9?.()||{}).vit|0)/100;DU.nage9=()=>1+rg28('nage')*.25;DU.saut9=()=>rg28('bond')>1?2:1;DU.hop9=h=>h>BH+.15?Math.sqrt(40*(h+.25))/6.3:rg28('bond')?1.12:1;
 DU.endu9=()=>1-rg28('endu')*.15;DU.main9=()=>1+rg28('main')*.15;DU.pech9=()=>1+rg28('pech')*.35+ch28();DU.march9=()=>1+rg28('march')*.05;
 const joie28=t=>{if(fb27>.5)toast(t);else say(fox,t);emit('star',fox.x,fox.y+1,fox.z,7,.9,1.4,.22,.9)};
 DU.cueil9=()=>tir28(rg28('cueil')*.1)?(joie28('Double récolte !'),1):0;
@@ -6614,6 +6614,188 @@ DU.histP9=()=>{const H=HI29(),P9=H.p||[];return`<p class="pt2">Le carnet de la d
  ${[0,1,2].map(i=>P9.includes(i+1)?`<article style="display:flex;gap:10px;align-items:flex-start"><img ${im('page29')} alt="" style="width:54px;height:54px;flex:none"><div><h3 style="margin:0 0 4px">Page ${i+1}</h3><p style="margin:0;font-style:italic">« ${PG29[i]} »</p></div></article>`:`<article style="display:flex;gap:10px;align-items:center;opacity:.55"><img ${im('page29')} alt="" style="width:54px;height:54px;flex:none;filter:grayscale(1)"><div><h3 style="margin:0">Page ${i+1}</h3><p style="margin:0">Pas encore trouvée.</p></div></article>`).join('')}
  ${H.e>=4?`<article style="display:block;opacity:.75"><h3 style="margin:0 0 6px">Chapitre 1 · La Forge des Lueurs</h3><p style="margin:0">Bientôt…</p></article>`:''}`};
 if(window.__manual)Object.assign(DU.T,{HI29,intro29,bouteille29,ecaille29,CI:()=>CI29,tap29:()=>TAP29.onclick(),skip29:()=>SKP29.onclick(),BR29});
+/* =====================================================================
+   LA FORGE DES LUEURS : armes blanches, armures, équipement
+   Sept armes (épées, lances, marteaux), huit pièces d’armure qu’on voit
+   vraiment sur ton renard, une amulette, la forge, l’enclume et un
+   mannequin d’entraînement. Les stats viennent de ce que tu portes.
+   ===================================================================== */
+/* ---------- les armes (tenues en patte, la lame vers le haut) ---------- */
+const AR30={
+ w_epeeb:{n:'Épée de bois',t:'epee',atk:3,v:1,r:1.35,c:{branche:6},g:()=>[P(Cyl,'#8a5c48',0,.07,0,.024,.14,.024),P(Sml,'#a97a5c',0,-.005,0,.035),P(rbox(.17,.035,.055,.012),'#a97a5c',0,.155,0),P(rbox(.07,.42,.024,.012),'#e9bd86',0,.38,0),P(Sph,'#e9bd86',0,.59,0,.035,.05,.012),P(rbox(.012,.38,.026,.004),'#d29d62',0,.37,0)]},
+ w_lanceb:{n:'Lance de bois',t:'lance',atk:3,v:1.15,r:1.9,c:{branche:8,r_quartz:1},g:()=>[P(Cyl,'#c9935f',0,.32,0,.02,.86,.02),P(Cyl,'#8a5c48',0,.07,0,.026,.16,.026),P(new T.ConeGeometry(.05,.18,6),'#ffb0d4',0,.83,0),P(tore(.028,.01),'#ffd3e8',0,.74,0,1,1,1,HP),P(tear,'#7fd3c0',.05,.7,0,.03,.08,.01,0,0,-.6)]},
+ w_epeec:{n:'Épée de cuivre',t:'epee',atk:6,v:1,r:1.4,c:{r_cuivre:6,branche:2,noix:60},g:()=>[P(Cyl,'#6b4636',0,.07,0,.025,.15,.025),P(Sph,'#ffb585',0,-.01,0,.04),P(rbox(.2,.04,.06,.014),'#b0643a',0,.16,0),[-1,1].map(k=>P(Sph,'#ffb585',k*.1,.16,0,.025)),P(rbox(.075,.46,.024,.012),'#e58a50',0,.405,0),P(rbox(.02,.42,.027,.006),'#ffd2ac',0,.4,0),P(new T.ConeGeometry(.053,.1,4),'#e58a50',0,.68,0,1,1,.45)]},
+ w_marc:{n:'Marteau de cuivre',t:'marteau',atk:9,v:.72,r:1.35,c:{r_cuivre:8,branche:3,noix:90},g:()=>[P(Cyl,'#8a5c48',0,.24,0,.025,.5,.025),P(Cyl,'#6b4636',0,.06,0,.03,.12,.03),P(rbox(.28,.15,.15,.04),'#e58a50',0,.52,0),[-1,1].map(k=>P(rbox(.035,.17,.17,.02),'#b0643a',k*.15,.52,0)),P(Sph,'#ffd2ac',0,.52,.078,.03,.03,.01)]},
+ w_lancea:{n:'Lance d’ambre',t:'lance',atk:8,v:1.15,r:1.95,c:{r_ambre:5,branche:4,noix:100},g:()=>[P(Cyl,'#a97a5c',0,.33,0,.021,.88,.021),[.2,.5,.74].map(y=>P(tore(.026,.009),GD,0,y,0,1,1,1,HP)),P(tear,'#ffbe45',0,.86,0,.06,.15,.04),P(Sph,'#ffe08a',0,.84,.02,.025,.04,.01)]},
+ w_epeek:{n:'Épée de cristal',t:'epee',atk:11,v:1.05,r:1.45,cr:.05,c:{r_cristal:4,r_quartz:3,branche:2,noix:200},g:()=>[P(Cyl,'#6b5aa0',0,.07,0,.025,.15,.025),P(Sph,'#c9b6ff',0,-.01,0,.04),P(rbox(.21,.04,.06,.014),'#e8eef5',0,.16,0),[-1,1].map(k=>P(tear,'#e8eef5',k*.12,.18,0,.025,.05,.02,0,0,-k*.7)),P(rbox(.08,.48,.026,.012),'#8fe6ff',0,.415,0),P(rbox(.026,.44,.03,.006),'#e0fbff',0,.41,0),P(new T.ConeGeometry(.057,.12,4),'#8fe6ff',0,.71,0,1,1,.45)]},
+ w_maro:{n:'Marteau d’or',t:'marteau',atk:15,v:.72,r:1.4,c:{r_or:4,r_cuivre:6,branche:3,noix:250},g:()=>[P(Cyl,'#6b4636',0,.24,0,.026,.5,.026),P(tore(.03,.01),GD,0,.12,0,1,1,1,HP),P(rbox(.3,.17,.17,.05),'#ffd166',0,.53,0),[-1,1].map(k=>P(Sph,'#ffe9a0',k*.155,.53,0,.03,.075,.075)),ETO19('#fff6c9',0,.53,.088,.09)]}};
+/* ---------- les armures : de vraies pièces de garde-robe, avec des stats ---------- */
+const AM30={
+ a_bonm30:{n:'Bonnet matelassé',s:'h',def:1,c:{noix:60}},a_casc30:{n:'Casque de cuivre',s:'h',def:3,c:{r_cuivre:5,noix:60}},a_cask30:{n:'Casque de cristal',s:'h',def:5,vie:5,c:{r_cristal:3,r_quartz:2,noix:150}},
+ a_tunm30:{n:'Tunique matelassée',s:'b',def:2,vie:5,c:{noix:80}},a_plac30:{n:'Plastron de cuivre',s:'b',def:4,vie:10,c:{r_cuivre:7,noix:90}},a_plak30:{n:'Plastron de cristal',s:'b',def:7,vie:15,c:{r_cristal:4,r_ambre:3,noix:200}},
+ a_botm30:{n:'Bottes de toile',s:'p',vit:5,c:{noix:50}},a_botc30:{n:'Bottes de cuivre',s:'p',def:2,vit:5,c:{r_cuivre:4,noix:70}},
+ a_amul30:{n:'Amulette de Lueur',s:'c',vie:5,chance:5,c:null}};
+const CASQ30=(c,c2,k)=>HAT([P(new T.SphereGeometry(1,24,12,0,6.3,0,1.55),c,0,-.02,0,.31,.26,.31),P(tore(.31,.032),c2,0,-.01,0,1,1,1,HP),P(rbox(.05,.24,.05,.02),c2,0,.11,.27,1,1,1,-.72),[0,1,2,3,4,5].map(i=>{const a=i/6*Math.PI*2+.5;return P(Sml,c2,Math.sin(a)*.3,.03,Math.cos(a)*.3,.02)}),k?[P(new T.ConeGeometry(.05,.16,4),'#e0fbff',0,.3,0),[-1,1].map(s=>P(tear,'#8fe6ff',s*.2,.2,.05,.04,.1,.03,0,0,-s*.5))]:P(Sph,c2,0,.24,0,.05)]);
+ACC.a_bonm30={n:AM30.a_bonm30.n,s:'h',no9:1,p:()=>HAT([P(new T.SphereGeometry(1,22,12,0,6.3,0,1.6),'#9fc3e8',0,-.02,0,.32,.27,.32),P(tore(.32,.05),'#e9f1fb',0,-.01,0,1,1,1,HP),[0,1,2].map(i=>P(tore(.3-i*.07,.012),'#86aed8',0,.07+i*.07,0,1,1,1,HP)),P(Sph,'#e9f1fb',0,.27,0,.07)])};
+ACC.a_casc30={n:AM30.a_casc30.n,s:'h',no9:1,p:()=>CASQ30('#c4703f','#ffd2ac',0)};
+ACC.a_cask30={n:AM30.a_cask30.n,s:'h',no9:1,p:()=>CASQ30('#a9ecff','#e8eef5',1)};
+const PLAS30=(c,c2,c3)=>[P(new T.SphereGeometry(1,26,14,0,Math.PI*2,0,1.95),c,0,.31,.025,.335,.275,.415),P(tore(.235,.032),c2,0,.43,.12,1,1,1,T15),P(Sph,c2,0,.33,.43,.15,.13,.04),P(Sph,c3,0,.34,.455,.055,.05,.015),[-1,1].map(k=>[P(Sph,c2,k*.31,.36,.06,.06,.1,.12),P(Sml,c3,k*.2,.48,.3,.016),P(Sml,c3,k*.25,.36,.36,.016)]),P(tore(.33,.018),c2,0,.2,.03,1,.82,1.24,HP)];
+ACC.a_tunm30={n:AM30.a_tunm30.n,s:'b',no9:1,p:()=>[P(new T.SphereGeometry(1,24,14,0,Math.PI*2,0,1.9),'#8fb6e3',0,.31,.025,.33,.27,.41),[0,1,2].map(i=>P(tore(.33,.012),'#6f9ad0',0,.24+i*.08,.03,1,.82,1.24,HP)),P(tore(.235,.035),'#e9f1fb',0,.43,.12,1,1,1,T15),[0,1,2].map(i=>P(Sml,'#e9f1fb',0,.42-i*.08,.44-i*.01,.02))]};
+ACC.a_plac30={n:AM30.a_plac30.n,s:'b',no9:1,p:()=>PLAS30('#c4703f','#ffd2ac','#ffe9cf')};
+ACC.a_plak30={n:AM30.a_plak30.n,s:'b',no9:1,p:()=>PLAS30('#a9ecff','#e8eef5','#c9b6ff')};
+ACC.a_botm30={n:AM30.a_botm30.n,s:'p',no9:1,p:()=>[P(Sph,'#9fc3e8',0,-.085,.03,.115,.09,.125),P(tore(.1,.025),'#e9f1fb',0,-.01,0,1,1,1,HP)]};
+ACC.a_botc30={n:AM30.a_botc30.n,s:'p',no9:1,p:()=>[P(Sph,'#c4703f',0,-.085,.03,.122,.098,.135),P(tore(.102,.026),'#ffd2ac',0,-.01,0,1,1,1,HP),P(Sph,'#ffe9cf',0,-.06,.15,.03,.03,.015)]};
+ACC.a_amul30={n:AM30.a_amul30.n,s:'c',no9:1,p:()=>[col15('#c9a6f2',.022,.232),P(Cyl,'#c98f62',0,.3,.34,.035,.02,.035,HP),P(Sph,'#9fd8ff',0,.27,.345,.045,.05,.03),P(Sph,'#e8f7ff',.012,.28,.37,.015,.018,.008)]};
+for(const k in AM30)SH[k]=()=>SHOT(new T.Mesh(accG(k),deco),-.2,.2);
+for(const k in AR30){AR30[k].geo=mg([AR30[k].g()]);SH[k]=()=>{const m=new T.Mesh(AR30[k].geo,deco);m.rotation.z=-.75;return SHOT(m,0,.2)}}
+const NOM30=k=>AR30[k]?.n||AM30[k]?.n||k;
+/* ---------- l’équipement ---------- */
+const EQ30=()=>{const H=H28();H.inv||=[];H.eq||={};return H};
+const arme30=()=>{const k=EQ30().eq.w;return k&&AR30[k]?k:null};
+const porte30=()=>{const w=wear.renard||{};return['h','b','p','c'].map(s=>w[s]).filter(k=>AM30[k])};
+DU.eqS9=()=>{const S={def:0,vie:0,vit:0,chance:0,atk:0,cr:0};for(const k of porte30()){const a=AM30[k];for(const s of ['def','vie','vit','chance'])S[s]+=a[s]||0}const w=arme30();if(w){S.atk=AR30[w].atk;S.cr=AR30[w].cr||0}return S};
+const a30=(k,n)=>(k==='noix'?coin:bag[k]||0)>=n,ok30=c=>!c||Object.entries(c).every(([k,n])=>a30(k,n));
+const paye30=c=>{for(const [k,n] of Object.entries(c)){if(k==='noix')coin-=n;else{bag[k]-=n;if(bag[k]<=0)delete bag[k]}}};
+const equipe30=k=>{const H=EQ30();if(!H.inv.includes(k))return;if(AR30[k])H.eq.w=H.eq.w===k?null:k;else{const s=AM30[k].s,w=wear.renard||={};w[s]=w[s]===k?undefined:k;dress(fox,'renard')}majArme30();save();tone(780,0,.07,.08);tone(1170,.06,.12,.07)};
+/* ---------- les décors : forge, enclume, mannequin ---------- */
+const FORGE30=()=>[P(rbox(.86,.62,.7,.1),'#b9b1cf',0,.31,-.02),[[-.3,.12],[0,.12],[.3,.12],[-.15,.35],[.15,.35],[-.3,.55],[.3,.55]].map(([x,y],i)=>P(rbox(.26,.17,.03,.04),i%2?'#a59cbc':'#cbc4dd',x,y,.335)),
+ P(new T.CylinderGeometry(.2,.2,.04,20,1,false,0,Math.PI),'#3a2f3a',0,.28,.335,1,1,1,HP,0,0),P(rbox(.4,.2,.03,.08),'#3a2f3a',0,.2,.335),P(rbox(.46,.05,.06,.02),'#8a8299',0,.08,.34),
+ P(rbox(.34,.62,.34,.06),'#a59cbc',.16,.92,-.1),P(rbox(.4,.06,.4,.02),'#8a8299',.16,1.24,-.1),P(Cyl,'#8a8299',.16,1.32,-.1,.1,.14,.1),
+ P(Sph,'#c98f62',-.5,.26,.1,.1,.08,.16),P(rbox(.05,.05,.22,.02),'#8a5c48',-.5,.3,.3),P(new T.ConeGeometry(.05,.12,8),'#6b4636',-.5,.26,-.09,1,1,1,-HP,0,0),face(.48,.345,1.2,.08)];
+const ENCL30=()=>[P(new T.CylinderGeometry(.24,.28,.36,14),'#a97a5c',0,.18,0),P(tore(.25,.02),'#8a5c48',0,.3,0,1,1,1,HP),P(rbox(.34,.1,.18,.03),'#6f6a86',0,.42,0),P(rbox(.2,.08,.12,.02),'#5e5a73',0,.5,0),P(new T.ConeGeometry(.06,.18,4),'#6f6a86',.24,.5,0,1,1,.8,0,0,-HP),P(rbox(.16,.06,.16,.03),'#6f6a86',-.17,.5,0),
+ P(Cyl,'#8a5c48',.12,.66,-.08,.018,.26,.018,.4,0,.5),P(rbox(.12,.07,.07,.02),'#ff9a5e',.2,.77,-.14,1,1,1,.4,0,.5),face(.17,.255,1,.07)];
+const MANN30=()=>[P(Cyl,'#a97a5c',0,.4,0,.04,.8,.04),P(new T.CylinderGeometry(.3,.34,.06,16),'#8a5c48',0,.03,0),P(Sph,'#f0d48a',0,.62,0,.23,.27,.2),[0,1,2].map(i=>P(tore(.22-i*.02,.014),'#c9a35a',0,.47+i*.13,0,1,1,.9,HP)),
+ P(tore(.13,.025),'#ff6f7d',0,.62,.19),P(tore(.06,.02),'#ffffff',0,.62,.2),P(Sph,'#ff6f7d',0,.62,.205,.03,.03,.01),P(Sph,'#f0d48a',0,.98,0,.15),face(1,.14,1,.06),
+ P(Cyl,'#a97a5c',0,.78,0,.03,.6,.03,0,0,HP),[-1,1].map(k=>[P(Sph,'#f0d48a',k*.3,.78,0,.08,.07,.07),P(tear,'#e8c46a',k*.34,.72,0,.03,.09,.02,0,0,k*.4)])];
+for(const [k,f,n] of [['forge30',FORGE30,'Forge des Lueurs'],['enclume30',ENCL30,'Enclume'],['mannequin30',MANN30,'Mannequin d’entraînement']]){
+ G[k]=f;geo[k]=mg([f()]);decos.push(k);const m=new T.InstancedMesh(geo[k],deco,N*N);m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);inst[k]=m;
+ SOLID.add(k);RB[k]=.45;SH[k]=()=>SHOT(new T.Mesh(geo[k],deco),-.4,k==='forge30'?.3:.2);NAM[k]=LAB[k]=n;CAT.d[1].push(k);GIFT[k]=k}
+/* le feu de la forge : une lueur qui danse, des étincelles, de la fumée */
+const FEU30=new T.Group();FEU30.visible=false;scene.add(FEU30);
+{const s=new T.Sprite(new T.SpriteMaterial({map:halo29,color:'#ffb35c',transparent:true,depthWrite:false,blending:T.AdditiveBlending}));s.scale.setScalar(1);s.position.set(0,.25,.4);FEU30.add(s);
+ const s2=new T.Sprite(new T.SpriteMaterial({map:halo29,color:'#7fd3ff',transparent:true,depthWrite:false,blending:T.AdditiveBlending}));s2.scale.setScalar(.55);s2.position.set(0,.24,.38);FEU30.add(s2);const FLG=new T.LatheGeometry([[0,0],[.5,.05],[.85,.18],[.97,.34],[.8,.54],[.48,.74],[.2,.9],[0,1]].map(([x,y])=>new T.Vector2(x,y)),14),bm=(c,o=1)=>new T.MeshBasicMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o>=1});[[-.5,'#6b4636'],[.5,'#5a3a2e']].forEach(([r,c])=>{const m=new T.Mesh(rbox(.3,.055,.055,.02),bm(c));m.position.set(0,.13,.385);m.rotation.set(0,r,r*.25);FEU30.add(m)});const em=[];[[-.09,.12],[0,.115],[.09,.12],[-.045,.11],[.05,.11]].forEach(([x,y],i)=>{const m=new T.Mesh(Sph,bm('#ff8a3d'));m.scale.setScalar(.03);m.position.set(x,y,.415);FEU30.add(m);em.push(m)});const fl=[];[['#ff6a3d',0,.31,.12,.395,.97],['#ff9a3d',-.09,.2,.075,.4,.97],['#ff9a3d',.09,.22,.075,.4,.97],['#ffc94d',0,.23,.085,.405,.98],['#fff3c4',0,.14,.05,.41,.99],['#9fdcff',0,.06,.04,.415,.9]].forEach(([c,x,h,r,z,o],i)=>{const m=new T.Mesh(FLG,bm(c,o));m.userData.b=[r,h];m.scale.set(r,h,r*.55);m.position.set(x,.14,z);m.renderOrder=2+i;FEU30.add(m);fl.push(m)});FEU30.userData={s,s2,fl,em}}
+let FG30=[];const forgeI30=()=>{const L=[];for(let i=0;i<N*N;i++){const t=W.d[i]?.t;if(t==='forge30'||t==='enclume30')L.push(i)}return L};
+/* ---------- l’arme qu’on voit sur le renard (au dos, puis en patte) ---------- */
+const WP30=new T.Group();let wpK30='';
+const majArme30=()=>{const k=arme30();if(k===wpK30)return;wpK30=k;WP30.clear();WP30.parent?.remove(WP30);if(!k){majVue30();return}const m=new T.Mesh(AR30[k].geo,deco);m.castShadow=true;WP30.add(m);fox.b.add(WP30);dos30();majVue30()};
+const dos30=()=>{if(WP30.parent!==fox.b){WP30.parent?.remove(WP30);fox.b.add(WP30)}const t=AR30[wpK30]?.t;WP30.position.set(.02,.36,-.27);WP30.rotation.set(t==='lance'?-.15:-.2,0,t==='lance'?.9:.75);WP30.scale.setScalar(t==='lance'?.78:.92)};
+/* en vue FPS, l’arme est dans la patte droite */
+const VW30=new T.Group();let vwK30='';
+const majVue30=()=>{const k=arme30(),r=PG27.children.find(m=>m.userData.s>0);if(vwK30===k&&VW30.parent===r)return;vwK30=k;VW30.clear();VW30.parent?.remove(VW30);if(!k||!r)return;const m=new T.Mesh(AR30[k].geo,pat27M);m.renderOrder=9999;m.frustumCulled=false;VW30.add(m);VW30.position.set(0,.02,-.03);VW30.rotation.set(-1.05,0,.1);VW30.scale.setScalar(.38);r.add(VW30)};
+/* ---------- l’interface de la forge ---------- */
+let TAB30='w';
+const besoin30=c=>c?`<div class="need">${Object.entries(c).map(([k,n])=>`<span class="${a30(k,n)?'ok':''}"><img ${im(k==='noix'?'noix':k)} alt="${k==='noix'?'noisettes':nom25(k)}">${k==='noix'?n:`${Math.min(bag[k]||0,n)}/${n}`}</span>`).join('')}</div>`:'<p class="pt2" style="margin:2px 0">Un cadeau de la dernière Lueur.</p>';
+const statT30=k=>{const w=AR30[k];if(w)return`Attaque ${w.atk} · ${w.t==='marteau'?'lent, frappe autour de toi':w.t==='lance'?'rapide, longue portée':'équilibrée'}${w.cr?' · coups critiques +5 %':''}`;const a=AM30[k];return[a.def&&`Défense +${a.def}`,a.vie&&`Vie +${a.vie}`,a.vit&&`Vitesse +${a.vit} %`,a.chance&&`Chance +${a.chance} %`].filter(Boolean).join(' · ')};
+const forgeUI30=(tab=TAB30)=>{TAB30=tab;const e=$('#book'),D=e.firstElementChild,y0=D.querySelector('#shop.fg30')?D.scrollTop:0;mode='book';const H=EQ30(),inv=H.inv,S=ST28();
+ const carte=k=>{const a=!!AR30[k],has=inv.includes(k),on=a?H.eq.w===k:Object.values(wear.renard||{}).includes(k),c=a?AR30[k].c:AM30[k].c;return`<article class="cmd25"><img ${im(k)} alt=""><div style="flex:1"><h3>${NOM30(k)}</h3><p>${statT30(k)}</p>${has?'':besoin30(c)}<div class="bt25">${has?`<button class="big sm ${on?'alt':''}" data-eq30="${k}">${on?'Enlever':'Équiper'}</button>`:c?`<button class="big sm ${ok30(c)?'':'alt'}" data-fo30="${k}">${ok30(c)?'Forger':'Il manque des choses'}</button>`:''}</div></div></article>`};
+ const L=tab==='w'?Object.keys(AR30):tab==='a'?Object.keys(AM30).filter(k=>AM30[k].c||inv.includes(k)):[];
+ const eqH=`<div class="st28">${Object.entries(STI28).map(([k,[t,svg]])=>`<div><svg viewBox="0 0 24 24">${svg}</svg><b>${S[k]}${k==='vit'||k==='chance'?' %':''}</b><small>${t}</small></div>`).join('')}</div><p class="pt2">Attaque : ${S.force+(DU.eqS9().atk)} (force ${S.force} + arme ${DU.eqS9().atk})</p>`+
+  [['Arme',arme30()],['Tête',(wear.renard||{}).h],['Corps',(wear.renard||{}).b],['Pattes',(wear.renard||{}).p],['Cou',(wear.renard||{}).c]].map(([t,k])=>`<article class="cmd25"><img ${im(k&&(AR30[k]||AM30[k])?k:'renard')} alt=""><div style="flex:1"><h3>${t}</h3><p>${k&&(AR30[k]||AM30[k])?`${NOM30(k)} · ${statT30(k)}`:k?'Une tenue sans stats':'Rien'}</p>${k&&inv.includes(k)?`<div class="bt25"><button class="pzb" data-eq30="${k}">Enlever</button></div>`:''}</div></article>`).join('');
+ D.innerHTML=`<div id="shop" class="et25 fg30"><header><h2>La forge des Lueurs</h2><span style="display:flex;gap:8px;align-items:center"><span class="pr" style="font-size:20px"><img ${im('noix')} alt="">${coin}</span>${FERME25}</span></header><div class="mk"><img ${im('lueur29')} alt=""><p>« ${tab==='e'?'Voici ce que tu portes, et ce que ça te donne.':'Choisis ce que tu veux forger. Le feu des Lueurs fait le reste.'} »</p></div><div class="tabs"><button data-t="w" aria-pressed="${tab==='w'}">Armes</button><button data-t="a" aria-pressed="${tab==='a'}">Armures</button><button data-t="e" aria-pressed="${tab==='e'}">Équipement</button></div>${tab==='e'?eqH:L.map(carte).join('')}</div>`;
+ e.hidden=false;D.scrollTop=y0;D.querySelector('#bx').onclick=shut;
+ D.querySelector('#shop').onclick=x=>{const b=x.target.closest('button');if(!b||b.disabled)return;const q=b.dataset;if(q.t){tone(700,0,.06,.07);D.scrollTop=0;forgeUI30(q.t);return}if(q.eq30){equipe30(q.eq30);forgeUI30();return}if(q.fo30){forge30(q.fo30)}}};
+const forge30=k=>{const H=EQ30(),c=AR30[k]?.c||AM30[k]?.c;if(!c||!ok30(c)){SFX.no();toast('Il te manque encore des matériaux.');return}paye30(c);H.inv=[...new Set([...H.inv,k])];shut();
+ const [x,y,z]=FG30.length?cel29(FG30[0]):[fox.x,fox.y,fox.z];[0,.22,.44,.66].forEach((d,i)=>setTimeout(()=>{tone(1400-i*60,0,.08,.09,'square');emit('spark',x,y+.6,z,10,1.2,1.6,.16,.6);buzz(12)},d*1000));
+ setTimeout(()=>{tone(784,0,.2,.1);tone(1047,.12,.3,.1);tone(1568,.24,.5,.08);DU.xp9?.(30,'forge');if(AR30[k]&&!H.eq.w)H.eq.w=k;majArme30();save();carte16(k,NOM30(k)+' !',`${statT30(k)}. ${AR30[k]?(H.eq.w===k?'Elle est dans ta patte : touche le bouton épée pour frapper.':'Équipe-la dans la forge, onglet Équipement.'):'Équipe-la ici, ou dans la forge.'}`,'',AR30[k]?[['Super !']]:[['L’équiper',()=>equipe30(k)],['Plus tard']]);DU.forge31?.(k)},950)};
+DU.forgeUI=forgeUI30;
+USE.forge30=['La forge',()=>pic.forge30];DO.forge30=()=>forgeUI30();
+{const p0=DU.pres9;DU.pres9=()=>{if(!IN&&!CT&&!VOY&&!DU.vis&&FG30.length&&DU.feu31?.()!==false)for(const i of FG30){const [x,,z]=cel29(i);if(Math.hypot(x-fox.x,z-fox.z)<1.5)return{k:'forge30',q:{},pr:1}}return p0()}}
+{const p0=DU.pas;let tL=0;DU.pas=(dt,t)=>{p0(dt,t);if((tL-=dt)<=0){tL=.6;FG30=forgeI30();majArme30();majVue30()}
+ const f=FG30.find(i=>W.d[i]?.t==='forge30'),v=f!==undefined&&!IN&&!CT&&!VOY&&DU.feu31?.()!==false;FEU30.visible=v;if(v){const d=W.d[f],[x,y,z]=cel29(f);FEU30.position.set(x,y,z);FEU30.rotation.y=d.r||0;const U=FEU30.userData,k=.85+Math.sin(t*9)*.08+Math.sin(t*23)*.05;U.s.scale.setScalar(1.45*k);U.s.material.opacity=.9*k;U.s2.scale.setScalar(.65*k);U.fl.forEach((m,i)=>{const b=m.userData.b;m.scale.set(b[0]*(1+Math.sin(t*13+i*2)*.07),b[1]*(.84+Math.sin(t*(10+i*2.7)+i)*.14+Math.sin(t*26+i*1.7)*.05),b[0]*.55);m.rotation.z=Math.sin(t*6.5+i*1.3)*.1});U.em.forEach((m,i)=>m.material.color.setHSL(.06+.03*Math.sin(t*3+i),1,.55+.12*Math.sin(t*5+i*2)));
+  if(Math.random()<dt*3){const a=d.r||0;emit('spark',x+Math.sin(a)*.42,y+.3,z+Math.cos(a)*.42,1,.3,.9,.12,.6)}if(Math.random()<dt*1.5){const a=d.r||0,cx=x+Math.cos(a)*.16-Math.sin(a)*.1,cz=z-Math.sin(a)*.16-Math.cos(a)*.1;emit('puff',cx,y+1.42,cz,1,.15,.6,.22,1.6)}}}}
+if(window.__manual)Object.assign(DU.T,{AR30,AM30,EQ30,forgeUI30,equipe30,forge30,arme30,WP30,FG:()=>FG30});
+/* =====================================================================
+   LE COMBAT À L’ARME BLANCHE + L’HISTOIRE, CHAPITRE 1
+   Un bouton épée : trois coups qui s’enchaînent (le troisième frappe fort),
+   une traînée de lumière derrière la lame, les dégâts qui s’affichent,
+   un petit arrêt sur image et la caméra qui tremble à l’impact.
+   Chapitre 1 : la braise des Lueurs, Barnabé construit la forge, la
+   première lame, l’entraînement, l’amulette de la dernière Lueur.
+   ===================================================================== */
+/* ---------- la traînée de la lame ---------- */
+const TRM31=12,trG31=new T.BufferGeometry(),trP31=new Float32Array(TRM31*2*3),trA31=new Float32Array(TRM31*2);
+{const ix=[];for(let i=0;i<TRM31-1;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}trG31.setIndex(ix);trG31.setAttribute('position',new T.BufferAttribute(trP31,3));trG31.setAttribute('a',new T.BufferAttribute(trA31,1))}
+const trM31=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{c:{value:new T.Color('#fff1c2')}},vertexShader:'attribute float a;varying float v;void main(){v=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;varying float v;void main(){gl_FragColor=vec4(c*v,v);}'});
+const TR31=new T.Mesh(trG31,trM31);TR31.frustumCulled=false;TR31.visible=false;scene.add(TR31);const trL31=[];
+const trail31=(a,b,on)=>{if(on)trL31.unshift([a.clone(),b.clone()]);if(trL31.length>TRM31)trL31.length=TRM31;if(!on&&trL31.length)trL31.pop();TR31.visible=trL31.length>1;for(let i=0;i<TRM31;i++){const q=trL31[Math.min(i,trL31.length-1)];if(!q)continue;trP31.set([q[0].x,q[0].y,q[0].z],i*6);trP31.set([q[1].x,q[1].y,q[1].z],i*6+3);const f=1-i/TRM31;trA31[i*2]=f;trA31[i*2+1]=f*.4}trG31.attributes.position.needsUpdate=true;trG31.attributes.a.needsUpdate=true};
+/* ---------- les chiffres des dégâts ---------- */
+document.head.insertAdjacentHTML('beforeend','<style>.dg31{position:fixed;z-index:9;pointer-events:none;font:700 22px/1 DynaPuff,Fredoka,sans-serif;color:#fffaf1;-webkit-text-stroke:1.5px #5a3930;text-shadow:0 3px 0 #5a3930;transform:translate(-50%,-50%)}.dg31.cr{color:#ffc93a;font-size:30px}.dg31.cr::after{content:" !"}#atk30{width:74px;height:74px;border-radius:50%;background:#fffaf1;display:grid;place-items:center;box-shadow:0 5px 0 #c94f5d,inset 0 0 0 4px #ff8fa3;order:-1}#atk30 svg{width:40px;height:40px;fill:none;stroke:#c94f5d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#atk30:active{transform:translateY(4px);box-shadow:0 1px 0 #c94f5d,inset 0 0 0 4px #ff8fa3}#atk30[hidden]{display:none}</style>');
+const DG31=[];const dg31=(n,x,y,z,cr)=>{const e=document.createElement('div');e.className='dg31'+(cr?' cr':'');e.textContent=n;document.body.append(e);DG31.push({e,p:new T.Vector3(x+rnd(-.15,.15),y,z),t:0})};
+/* ---------- le bouton épée ---------- */
+const BA31=document.createElement('button');BA31.id='atk30';BA31.setAttribute('aria-label','Frapper');BA31.hidden=true;BA31.innerHTML='<svg viewBox="0 0 24 24"><g transform="rotate(45 12 12)" stroke-width="1.5"><path d="M12 1.6l2.7 3V15H9.3V4.6z" fill="#fff"/><path d="M12 4.6v8.6" stroke="#ffb3c0" stroke-width="1.3"/><rect x="6.4" y="15" width="11.2" height="2.7" rx="1.35" fill="#ff8fa3"/><rect x="10.7" y="17.7" width="2.6" height="3.4" rx=".6" fill="#c94f5d"/><circle cx="12" cy="22.1" r="1.55" fill="#ff8fa3"/></g></svg>';$('#act').prepend(BA31);
+BA31.addEventListener('pointerdown',e=>{e.preventDefault();frappe31()});
+/* ---------- les cibles : les mannequins (et plus tard, les monstres) ---------- */
+let TG31=[],A31=null,Q31=0,STP31=0,SHK31=0;
+const cibles31=()=>{const L=[];if(!IN&&!CT&&!VOY)for(let i=0;i<N*N;i++)if(W.d[i]?.t==='mannequin30'){const [x,y,z]=cel29(i);L.push({x,z,y:y+.62,r:.32,i,man:1,hit:(d,cr)=>{pop(i,'d');emit('puff',x,y+.7,z,8,.9,1,.24,.6);emit('star',x,y+.8,z,4,.8,1.2,.18,.6);DU.coup31?.()}})}return L.concat(DU.cibles9?.()||[])};
+/* ---------- frapper ---------- */
+const DUR31={epee:.36,lance:.32,marteau:.52};
+const frappe31=()=>{const k=arme30();if(!k||mode!=='play'||edit)return;if(A31){if(A31.t>A31.d*.5)Q31=1;return}lance31(0)};
+const lance31=c=>{const w=AR30[arme30()];if(!w)return;if(fb27>.5)fox.ry=Math.atan2(-Math.sin(fy27),-Math.cos(fy27));A31={t:0,d:DUR31[w.t]/(w.v||1),c,hit:0,w};Q31=0;const f=[520,600,420][c];tone(f,0,.08,.07,'triangle',f*.5);if(fb27<.5){WP30.parent?.remove(WP30);fox.root.add(WP30)}};
+const touche31=()=>{const A=A31,w=A.w,S=ST28(),E=DU.eqS9(),fx=Math.sin(fox.ry),fz=Math.cos(fox.ry),ang=w.t==='marteau'?(A.c===2?Math.PI:1.9):w.t==='lance'?.7:1.2,reach=w.r*(A.c===2?1.12:1);let n=0;
+ for(const g of TG31){const dx=g.x-fox.x,dz=g.z-fox.z,d=Math.hypot(dx,dz);if(d>reach+g.r)continue;const a=Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1));if(d>.45&&a>ang/2+.15)continue;
+  const cr=Math.random()<.05+(S.chance/100)+(E.cr||0),dm=Math.max(1,Math.round((S.force+E.atk)*(A.c===2?1.5:1)*rnd(.9,1.1)*(cr?1.8:1)));g.hit(dm,cr,dx/(d||1),dz/(d||1),A.c===2);dg31(dm,g.x,g.y+.35,g.z,cr);n++;emit('spark',g.x-dx/(d||1)*g.r,g.y,g.z-dz/(d||1)*g.r,cr?16:9,1.2,1.4,.16,.5)}
+ if(n){STP31=w.t==='marteau'?.09:.055;SHK31=Math.max(SHK31,w.t==='marteau'||A.c===2?.22:.13);tone(140,0,.12,.14,'square');tone(90,.02,.16,.12,'triangle');buzz(w.t==='marteau'?40:22)}
+ if(w.t==='marteau'&&A.c===2&&!IN&&!CT){emit('puff',fox.x+fx*.6,fox.y+.1,fox.z+fz*.6,12,1.6,.5,.3,.6);SHK31=Math.max(SHK31,.18)}};
+const pt31=new T.Vector3(),pb31=new T.Vector3(),MT31=new T.Matrix4();
+/* l’animation de la lame, en vue normale */
+const anime31=(dt,t)=>{const A=A31;if(!A)return;if(STP31>0){STP31-=dt;return}A.t+=dt;const u=Math.min(1,A.t/A.d),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,w=A.w,FP=fb27>.5;
+ if(!A.hit&&u>=.42){A.hit=1;touche31()}
+ if(!FP){const fx=Math.sin(fox.ry),fz=Math.cos(fox.ry);WP30.position.set(-.3,.44,.14);if(A.c===2)WP30.rotation.set(mix(-.5,1.9,e),0,0,'XYZ');else{const s=A.c?1:-1;WP30.rotation.set(1.25,s*mix(1.7,-1.5,e),0,'YXZ')}WP30.scale.setScalar(w.t==='lance'?1.05:1.25);
+  if(u<.55&&A.c!==2){const cx=fox.x+fx*.12*(1-u),cz=fox.z+fz*.12*(1-u),j=at(cx,cz);if(j>=0&&!solid(j)&&Math.abs(floorY(j)-fox.y)<.3){fox.x=mix(fox.x,cx,.12);fox.z=mix(fox.z,cz,.12)}}
+  WP30.updateWorldMatrix(true,false);pt31.set(0,w.t==='lance'?.86:w.t==='marteau'?.55:.6,0).applyMatrix4(WP30.matrixWorld);pb31.set(0,w.t==='lance'?.5:.18,0).applyMatrix4(WP30.matrixWorld);trail31(pt31,pb31,u>.08&&u<.86)}
+ else{trail31(pt31,pb31,false)}
+ if(u>=1){A31=null;if(Q31)lance31((A.c+1)%3);else{if(!FP)dos30();setTimeout(()=>{if(!A31)trL31.length=0},200)}}};
+/* en vue FPS : la patte droite balaie l’écran */
+DU.swing27=m=>{const A=A31;if(!A)return;const u=Math.min(1,A.t/A.d),s=Math.sin(u*Math.PI);if(A.c===2){m.rotation.x+=-1.2+u*2.2;m.position.y+=.06*s;m.position.z-=.08*s}else{const k=A.c?-1:1;m.position.x+=k*(.1-u*.24);m.rotation.z+=k*(.9-u*1.8);m.rotation.y+=k*.5*s;m.position.z-=.06*s}};
+{const f0=DU.fpsC;DU.fpsC=dt=>{f0(dt);if(SHK31>0){SHK31=Math.max(0,SHK31-dt);const a=SHK31*.35;cam.position.x+=rnd(-a,a);cam.position.y+=rnd(-a,a)*.6;cam.position.z+=rnd(-a,a)}}}
+{const p0=DU.pas;let tc=0;DU.pas=(dt,t)=>{p0(dt,t);if((tc-=dt)<=0){tc=.4;TG31=cibles31()}
+ const k=arme30(),v=!!k&&mode==='play'&&!IN&&!CT&&!VOY&&!edit&&tuto>=99&&!AN26&&!LU26&&!(DU.jeu&&DU.jeu.k!=='boules'&&DU.jeu.k!=='ruee');if(BA31.hidden===v)BA31.hidden=!v;
+ anime31(dt,t);if(!A31&&WP30.parent&&WP30.parent!==fox.b&&k)dos30();
+ for(let i=DG31.length-1;i>=0;i--){const d=DG31[i];d.t+=dt;d.p.y+=dt*.9;const v9=pb31.copy(d.p).project(cam);d.e.style.left=((v9.x*.5+.5)*innerWidth)+'px';d.e.style.top=((-v9.y*.5+.5)*innerHeight)+'px';d.e.style.opacity=String(Math.min(1,(1-d.t/.9)*2));if(d.t>=.9||v9.z>1){d.e.remove();DG31.splice(i,1)}}}}
+document.addEventListener('keydown',e=>{if((e.code==='KeyF'||e.code==='KeyJ')&&!e.repeat&&mode==='play')frappe31()});
+/* =====================================================================
+   L’HISTOIRE, CHAPITRE 1 : la Forge des Lueurs   (stat.hi29.e de 5 à 10)
+   ===================================================================== */
+SH.braise31=()=>SHOT(new T.Mesh(mg([P(Sph,'#ff9a5e',0,.18,0,.16,.15,.16),P(Sph,'#ffd166',0,.22,.05,.09,.08,.07),P(Sph,'#8fd8ff',.04,.27,.06,.04),face(.18,.15,1,.06)]),deco),0,.1);
+DU.feu31=()=>(HI29().e|0)>=8;
+const BAR31={branche:10,r_cuivre:5,r_ambre:2};
+const brn31=()=>Object.entries(BAR31).map(([k,n])=>`${nom25(k)} ${Math.min(bag[k]||0,n)}/${n}`).join(' · ');
+const ch1_31=()=>{const H=HI29(),c=N/2,a=-2.2,x=fox.x,z=fox.z,y=fox.y;let L9=null;
+ cine29([{cam:[x+Math.cos(a+Math.PI)*3.6,y+2.6,z+Math.sin(a+Math.PI)*3.6,x+Math.cos(a)*3,y+1.2,z+Math.sin(a)*3],d:2,ns:1},{f:()=>{L9=mkLueur29();L9.position.set(x+Math.cos(a)*1.6,y+.5,z+Math.sin(a)*1.6);scene.add(L9);lueurM29.opacity=.94;tone(988,0,.5,.05)},w:.8},
+  {dit:['La dernière Lueur','lueur29','Porte-Lueur… la Brume s’approche de vos îles. Les Brumeux ne sont plus très loin.']},{dit:['La dernière Lueur','lueur29','Avant de les affronter, il te faut une lame forgée au feu des Lueurs.']},
+  {dit:['La dernière Lueur','lueur29','Prends cette braise. C’est le dernier feu de notre Forge. Un artisan saura lui bâtir un foyer.']},{f:()=>{H.e=5;save();SFX.grow();emit('spark',x,y+1,z,14,1,1.4,.2,1)}},
+  {dit:[moi29(),'renard','Un artisan… Barnabé, l’ébéniste de Port-Châtaigne !']},{f:()=>{if(L9)scene.remove(L9)}}],()=>{quest();win('braise31','La braise des Lueurs','Montre-la à Barnabé, l’ébéniste de Port-Châtaigne.')})};
+const barnabe31=()=>{const H=HI29(),n='Barnabé',ic='n_barnabe';
+ if(H.e===5){cine29([{dit:[n,ic,'Bonjour ! Oh… qu’est-ce que c’est, cette braise ? Elle ne s’éteint jamais ?']},{dit:[n,ic,'Le feu des Lueurs ! Mon grand-père en parlait dans ses histoires.']},
+  {dit:[n,ic,'Je peux te bâtir une forge, une enclume, et même un mannequin pour t’entraîner. Il me faut 10 branches, 5 cuivres et 2 ambres.']},{f:()=>{H.e=6;save()}}],()=>{quest()});return true}
+ if(H.e===6){const ok=Object.entries(BAR31).every(([k,v])=>(bag[k]||0)>=v);if(!ok){cine29([{dit:[n,ic,`Il me manque encore des matériaux : ${brn31()}.`]}]);return true}
+  cine29([{f:()=>{for(const [k,v] of Object.entries(BAR31))prend16(k,v)}},{dit:[n,ic,'Parfait, tout y est ! Laisse-moi faire…']},{f:()=>{[0,.2,.4,.6,.8].forEach(d=>setTimeout(()=>tone(1300+rnd(-80,80),0,.06,.08,'square'),d*1000))},w:1.2},
+   {dit:[n,ic,'Et voilà ! Une forge, une enclume et un mannequin. Je te les envoie sur ton île : tu les trouveras dans tes décorations.']},{f:()=>{obj.forge30=1;obj.enclume30=1;obj.mannequin30=1;H.e=7;bar();save();DU.xp9?.(80,'histoire')}}],()=>{quest();toast('Pose ta forge sur ton île : touche Décorer.')});return true}
+ return false};
+const allume31=i=>{const H=HI29(),[x,y,z]=cel29(i),a=W.d[i]?.r||0,fx=Math.sin(a),fz=Math.cos(a);let L9=null;
+ cine29([{cam:[x+fx*2.7+fz*2.7,y+2.4,z+fz*2.7-fx*2.7,x,y+.55,z],d:2,ns:1},{dit:[NARR29,'','La braise se pose dans le foyer froid…']},
+  {f:()=>{H.e=8;save();SHK31=.25;emit('spark',x+fx*.42,y+.3,z+fz*.42,30,1.6,2,.2,1);emit('star',x,y+1,z,16,1.4,2,.26,1.2);tone(196,0,.6,.1,'sawtooth');tone(392,.1,.8,.08);tone(784,.3,1,.06)},w:1.2},
+  {f:()=>{L9=mkLueur29();L9.position.set(x+fx*1.3+fz*.9,y+.6,z+fz*1.3-fx*.9);scene.add(L9);lueurM29.opacity=.94}},{dit:['La dernière Lueur','lueur29','Le feu des Lueurs brûle de nouveau ! Je n’espérais plus revoir cette flamme.']},
+  {dit:['La dernière Lueur','lueur29','Forge ta première lame. Une épée de bois suffira pour commencer : six branches.']},{f:()=>{if(L9)scene.remove(L9)}}],()=>{quest();toast('Approche-toi de la forge pour forger ta première arme.')})};
+DU.forge31=k=>{const H=HI29();if(H.e===8&&AR30[k]){H.e=9;H.c31=0;save();quest();setTimeout(()=>toast(FG30.some(i=>W.d[i]?.t==='mannequin30')?'Entraîne-toi sur le mannequin !':'Pose le mannequin sur ton île et entraîne-toi !'),2200)}};
+DU.coup31=()=>{const H=HI29();if(H.e!==9)return;H.c31=(H.c31|0)+1;quest();if(H.c31>=15){H.e=9.5;save();setTimeout(fin1_31,700)}};
+const fin1_31=()=>{const H=HI29(),x=fox.x,y=fox.y,z=fox.z,a=fox.ry;let L9=null;
+ cine29([{cam:[x+Math.sin(a)*2.6+Math.cos(a)*1.4,y+1.8,z+Math.cos(a)*2.6-Math.sin(a)*1.4,x,y+.8,z],d:1.8,ns:1},{f:()=>{L9=mkLueur29();L9.position.set(x+Math.sin(a)*1.4,y+.5,z+Math.cos(a)*1.4);scene.add(L9);lueurM29.opacity=.94}},
+  {dit:['La dernière Lueur','lueur29','Ta lame est vive, et ton cœur aussi. La Brume ne te fait plus peur.']},{dit:['La dernière Lueur','lueur29','Prends cette amulette. Elle garde un peu de notre lumière, pour veiller sur toi.']},
+  {f:()=>{const E=EQ30();E.inv=[...new Set([...E.inv,'a_amul30'])];(wear.renard||={}).c='a_amul30';dress(fox,'renard');H.e=10;save();DU.xp9?.(400,'histoire');emit('star',x,y+1,z,20,1.4,2,.26,1.2);SFX.yay?.()}},
+  {dit:['La dernière Lueur','lueur29','Regarde l’horizon : la Brume s’épaissit. Les Terres sauvages t’attendent, dès que tu le voudras.']},{f:()=>{if(L9)scene.remove(L9)}}],
+ ()=>{quest();win('a_amul30','Chapitre 1 terminé !','L’amulette de Lueur est à ton cou : vie +5, chance +5 %. La suite de l’histoire : les Terres sauvages.')})};
+/* les branchements */
+{const n0=DO.npc;DO.npc=a=>{if(a?.q?.a?.id==='barnabe'&&barnabe31())return;return n0(a)}}
+{const m0=DU.mis9;DU.mis9=()=>{const H=HI29(),e=H.e;if(e>=5&&e<10&&!DU.vis&&!IN&&!CT){const p=e===5?'Montre la braise des Lueurs à Barnabé, à Port-Châtaigne.':e===6?`Apporte à Barnabé : ${brn31()}.`:e===7?'Pose ta forge sur ton île : touche Décorer.':e===8?'Approche-toi de la forge et forge ta première arme.':`Entraîne-toi sur le mannequin : ${Math.min(15,H.c31|0)}/15 coups.`;
+ $('#quest').innerHTML=`<i><img ${im(e<=6?'braise31':e===7?'forge30':e===8?'w_epeeb':'mannequin30')} alt=""></i><div><b>Chapitre 1 · ${Math.min(4,Math.floor(e)-5)}/5</b>${p}</div>`;DU.misV9=8;return true}return m0()}}
+{const q=$('#quest'),o=q.onclick;q.onclick=e=>{const H=HI29();if(DU.misV9===8&&mode==='play'&&H.e>=5&&H.e<10){toast(H.e<=6?'Barnabé t’attend dans son atelier, à Port-Châtaigne.':H.e===7?'Touche Décorer : la forge est dans les décorations.':H.e===8?'Approche-toi de la forge, puis touche « La forge ».':'Équipe ton arme, approche-toi du mannequin, et touche le bouton épée.');return}o?.(e)}}
+{const a0=DU.apresA;let tA=0;DU.apresA=(dt,t)=>{a0?.(dt,t);if(tuto<99||DU.vis||CI29||mode!=='play')return;const H=HI29();
+ if(H.e===4){if($('#win:not([hidden]),#card:not([hidden]),#neuf'))return;if((tA+=dt)<9)return;tA=0;if(!window.__manual)ch1_31();return}
+ if(H.e===7){const f=FG30.find(i=>W.d[i]?.t==='forge30');if(f!==undefined&&!edit&&(tA+=dt)>1.2){tA=0;allume31(f)}}}}
+/* l’onglet Histoire raconte aussi le chapitre 1 */
+{const h0=DU.histP9;DU.histP9=()=>{const H=HI29(),s=h0();if(H.e<5)return s;const e=H.e;return s.replace(/<article style="display:block;opacity:.75"><h3 style="margin:0 0 6px">Chapitre 1 · La Forge des Lueurs<\/h3><p style="margin:0">Bientôt…<\/p><\/article>/,'')+`<article style="display:block"><h3 style="margin:0 0 6px">Chapitre 1 · La Forge des Lueurs ${e>=10?'✓':''}</h3><p style="margin:0">${e>=10?'La braise des Lueurs brûle dans ta forge. Tu as forgé ta première lame, et la dernière Lueur t’a confié son amulette.':'La dernière Lueur t’a confié une braise. Barnabé peut lui bâtir une forge.'}</p></article>${e>=10?'<article style="display:block;opacity:.75"><h3 style="margin:0 0 6px">Chapitre 2 · Les Terres sauvages</h3><p style="margin:0">Bientôt…</p></article>':''}`}}
+if(window.__manual)Object.assign(DU.T,{frappe31,A:()=>A31,TG:()=>TG31,ch1_31,barnabe31,allume31,fin1_31});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
