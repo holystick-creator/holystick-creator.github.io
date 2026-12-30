@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='f67460c455b2';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='c4665dac89f3';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -2283,7 +2283,7 @@ const rest={};
 const shook={},TREES={arbre:[3,6],noisetier:[10,18]};
 const waterAt=(x,z)=>{const i=at(x,z);return i<0||W.c[i]===''||topT(i)==='e'};
 const shore=()=>{if(CT)return shoreC();const c=at(fox.x,fox.z);if(W.c[c]===''||topT(c)==='e')return null;for(const r of [1.2,1.7])for(const k of [0,.5,-.5,1,-1,1.57,-1.57,2.3,-2.3,3.14]){const a=fox.ry+k,x=fox.x+Math.sin(a)*r,z=fox.z+Math.cos(a)*r;if(waterAt(x,z)){const i=at(x,z);return{x:fox.x+Math.sin(a)*(r+.35),z:fox.z+Math.cos(a)*(r+.35),a,mare:i>=0&&W.c[i]!==''}}}return null};
-const near=()=>{{const b9=DU.balA9?.();if(b9)return b9}if(DU.ban&&!DU.duo&&!DU.mv&&!DU.vol)return DU.assisA?.()||[];if(DU.dos&&!DU.duo&&!DU.mv&&!DU.vol)return[{k:'desc9',q:{}}];if(DU.duo||DU.mv||DU.dos||DU.deg||DU.vol||DU.ban||DU.jeu&&DU.jeu.k!=='peche')return[];const L=near0();if(!IN&&!CT&&!VOY&&tuto>=99){const o=DU.pres9?.();if(o&&(L.length<2||o.pr||o.k==='phare16'))L.unshift(o)}if(L.length<2){const o=DU.porte9?.();if(o)L.push(o)}return DU.vis&&!DU.vis.cons&&!CT&&!IN?L.filter(q=>!['eat','take','mine'].includes(q.k)):L};
+const near=()=>{{const b9=DU.balA9?.();if(b9)return b9}if(DU.ban&&!DU.duo&&!DU.mv&&!DU.vol)return DU.assisA?.()||[];if(DU.dos&&!DU.duo&&!DU.mv&&!DU.vol)return[{k:'desc9',q:{}}];if(DU.duo||DU.mv||DU.dos||DU.deg||DU.vol||DU.ban||DU.jeu&&DU.jeu.k!=='peche')return[];const L=near0();if(!IN&&!CT&&!VOY&&tuto>=99){const o=DU.pres9?.();if(o&&(L.length<2||o.pr||o.k==='phare16'))L.unshift(o)}if(L.length<2){const o=DU.porte9?.();if(o)L.push(o)}{const R9=DU.vis&&!DU.vis.cons&&!CT&&!IN?L.filter(q=>!['eat','take','mine'].includes(q.k)):L;return DU.nearF9?DU.nearF9(R9):R9}};
 const near0=()=>{const L=[];if(CT&&!IN)return nearCity();
   if(IN){if(edit)return L;if(fox.seat)return fox.seat.n>0?L:[{k:'up',q:{}}];const c=[];if(keeper){const e=Math.hypot(keeper.x-fox.x,keeper.z-fox.z);if(e<2.5)c.push([e-2,{k:'npc',q:{a:keeper}}])}for(const q of IN.m){const f=FURN[q.t];if(!f.u||rest[f.u]>clockNow||f.u==='nap'&&need.e>95&&tuto>=99)continue;const R=rect(q),dx=Math.max(R[0]-fox.x,fox.x-R[2],0),dz=Math.max(R[1]-fox.z,fox.z-R[3],0),e=Math.hypot(dx,dz);if(e<.8)c.push([e,{k:f.u,q}])}
     return c.sort((a,b)=>a[0]-b[0]).slice(0,2).map(q=>q[1])}
@@ -4323,14 +4323,14 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
   look.x=mix(look.x,tx,k);look.y=mix(look.y,ty,k*.8);look.z=mix(look.z,tz,k);const kk=mode==='play'&&pt.size?1-Math.exp(-25*dt):k;yaw=turn(yaw,wy,kk);wp=degage(wp,dt);pit=mix(pit,wp,kk);dist=mix(dist,wd,k*.7);silM.visible=!DU.vol&&!DU.duo&&!DU.dos&&!DU.A.some(a=>Math.hypot(a.x-fox.x,a.z-fox.z)<1.5)&&mode!=='photo'&&mode!=='dress'&&mode!=='facade';
   cam.position.set(look.x+Math.sin(yaw)*Math.cos(pit)*dist,look.y+Math.sin(pit)*dist,look.z+Math.cos(yaw)*Math.cos(pit)*dist);cam.lookAt(look);
   if(mode==='play')cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*(dkmin?.01:.04),innerWidth,innerHeight);else if(mode==='home')cam.setViewOffset(innerWidth,innerHeight,por?0:innerWidth*.015,innerHeight*(por?innerHeight<700?.035:-.015:-.05),innerWidth,innerHeight);else if(mode==='facade')cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*(por?.2:.12),innerWidth,innerHeight);else if(mode==='photo'||mode==='fish')cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*(mode==='fish'?.15:.12),innerWidth,innerHeight);else cam.clearViewOffset();
-  sky.position.copy(cam.position);
+  DU.fpsC?.(dt);sky.position.copy(cam.position);
   bubble();
   const n=dist<7.5?14:dist<11?9:6;U.uC.value=n;U.uL.value=clamp(.036-dist*.0011,.017,.032);for(const f of furs)f.count=n;for(const a of friends){const q=n>6&&(a.x-cam.position.x)**2+(a.y-cam.position.y)**2+(a.z-cam.position.z)**2>121;for(const f of a.furs){f.material=q?furF:furM;f.count=q?6:n}}
-  vivant(dt,t);if(mode==='home')flies.forEach(f=>{if(f.g.position.distanceTo(cam.position)<6.6)f.g.visible=false});skyU.uZ9.value=mix(skyU.uZ9.value,mode==='home'?.5:mode==='intro'?.62:1,.05);jourFrame(true);frame(dist,mode==='play'?.55:mode==='home'?.42:.95)};
+  vivant(dt,t);if(mode==='home')flies.forEach(f=>{if(f.g.position.distanceTo(cam.position)<6.6)f.g.visible=false});skyU.uZ9.value=mix(skyU.uZ9.value,mode==='home'?.5:mode==='intro'?.62:1,.05);jourFrame(true);{const F9=DU.fpsF?.();if(F9)frame(F9[0],F9[1]);else frame(dist,mode==='play'?.55:mode==='home'?.42:.95)}};
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='4.0',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='4.1',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,7 +4372,7 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['med26_3','La course des anneaux','Monte dans ta montgolfière et choisis « La course des anneaux » : fais le tour de ton île en passant dans les 12 anneaux.'],['luge26d','La descente en luge','Sur l’île des neiges, Flocon a tracé une piste. Évite les bonhommes de neige, ramasse les étoiles, et vise l’or !'],['fort26','La bataille de boules de neige','Un nouveau jeu à deux : la neige tombe exprès pour vous, et vous avez 90 secondes pour vous toucher.']];
+const NEUF9=[['renard','La vue FPS','Touche l’œil en haut à droite : tu vois avec les yeux de ton renard, tes pattes à l’écran. Joystick pour marcher, glisse le doigt pour regarder.'],['carotte','Toucher pour agir','En vue FPS, touche l’écran pour parler, cueillir ou ramasser : ton renard choisit ce que tu regardes.'],['bonhomme','Toujours au bon endroit','Dans les maisons, en ville ou en déco, la vue normale revient toute seule. Dehors, la vue FPS reprend.']];
 const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
@@ -6379,6 +6379,60 @@ H9.jh=q=>{const J=DU.jeu;if(J?.k!=='boules'||J.q!==q)return;J.moi++;const a=q.ac
   if(u>=1){b.m.visible=false;emit('puff',b.x1,b.y1,b.z1,8,1,1,.26,.6);if(!b.moi&&J.ph==='joue'&&Math.hypot(fox.x-b.x1,fox.z-b.z1)<.8&&Math.abs(fox.y+.5-b.y1)<1.3){J.lui++;dis(J.q,'jh',1);emit('puff',fox.x,fox.y+.9,fox.z,14,1.2,1.2,.32,.9);tone(300,0,.18,.12,'triangle');buzz([20,30,20]);toast('Brrr, touché !');fox.joyT=0;const e=$('#sco9 .b');if(e){e.textContent=J.lui;e.classList.remove('up');void e.offsetWidth;e.classList.add('up')}}}}}}
 DU.bilan9=(k,a,b)=>{if(k!=='boules'||a<=b)return;const E=EP26();E.bv=(E.bv|0)+1;if(E.bv===1){obj.fort26=1;titre18('boule26');bar();save();setTimeout(()=>win('fort26','Première victoire !','Te voilà « As des boules de neige » ! Et un fort de neige pour ton île.'),2400)}else save()};
 if(window.__manual)Object.assign(DU.T,{defie26:(id,k)=>{const q=amiI(id);if(q)defie(q,k)},JEUX26:JEUX,anneaux26,finA26,AN:()=>AN26,luge26,finL26,LU:()=>LU26,MEDL26,lance26,EP26,setST26:v=>{ST26=v},SC:()=>SC26});
+/* =====================================================================
+   LA VUE FPS : voir avec les yeux de ton renard
+   Un bouton (un œil) en haut : on passe en première personne sur l’île.
+   Joystick pour marcher, glisser le doigt pour regarder, toucher pour agir.
+   Tes pattes à l’écran. Retour tout seul en vue normale dans les maisons,
+   en ville, en déco, pendant les courses… puis on revient en FPS.
+   ===================================================================== */
+let FPS27=0,fb27=0,fy27=0,fp27=0,EYE27=0,vu27=0,rv27=true;
+const Q27=new T.Quaternion(),Q27b=new T.Quaternion(),V27=new T.Vector3(),E27=new T.Euler(0,0,0,'YXZ'),C27={near:cam.near,fov:cam.fov};
+const okFps27=()=>FPS27&&tuto>=99&&!IN&&!CT&&!VOY&&!edit&&!AN26&&!LU26&&!DU.vol&&!DU.duo&&!DU.dos&&!DU.ban&&!DU.mv&&['play','book','card','nap','map'].includes(mode);
+/* tes pattes, avec la couleur de ton pelage */
+const pat27M=new T.MeshLambertMaterial({vertexColors:true,fog:false});pat27M.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n gl_Position.z=gl_Position.z*.02-gl_Position.w*.98;')};
+const PAT27=()=>{const K=coat(),q=COAT[K]||{f:K},f=q.f,s=q.s||BR,r='#ffadc0';return mg([P(Sph,f,0,-.012,.1,.033,.031,.125),P(Sph,f,0,-.004,.035,.037,.034,.05),P(Sph,s,0,0,-.012,.047,.037,.056),
+ [-1,0,1].map(k=>P(Sph,s,k*.025,.005,-.06,.02,.019,.024)),[-1,0,1].map(k=>P(Sph,r,k*.025,-.011,-.064,.012,.007,.013)),P(Sph,r,0,-.03,-.016,.026,.009,.024)])};
+const PG27=new T.Group();PG27.visible=false;PG27.renderOrder=9999;scene.add(PG27);let patK27='';
+const patMaj27=()=>{const K=coat();if(K===patK27)return;patK27=K;PG27.clear();const g=PAT27();for(const s of [-1,1]){const m=new T.Mesh(g,pat27M);m.renderOrder=9999;m.frustumCulled=false;m.userData.s=s;m.scale.set(s*.82,.82,.82);PG27.add(m)}};
+let mv27=0,ph27=0,sw27=0,px27=0,pz27=0;
+/* le bouton œil */
+document.head.insertAdjacentHTML('beforeend','<style>#bFps.on{background:#ffd45e;box-shadow:0 4px 0 #d9a92f}#fps9{position:fixed;inset:0;touch-action:none}#fps9[hidden]{display:none}#vis9{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fffaf1;box-shadow:0 0 0 2px #5a393055;pointer-events:none;opacity:.8}#vis9[hidden]{display:none}body.fps27 #rpill,body.fps27 #dock{display:none!important}body.fps27 #joy{bottom:40px!important}body.fps27 #act,body.fps27 #doitW{bottom:44px!important}</style>');
+{const b=document.createElement('button');b.className='rd';b.id='bFps';b.setAttribute('aria-label','Voir avec les yeux de ton renard');b.setAttribute('aria-pressed','false');
+ b.innerHTML='<svg viewBox="0 0 24 24"><path d="M2.5 12s3.6-6.5 9.5-6.5S21.5 12 21.5 12s-3.6 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+ $('#btns').insertBefore(b,$('#bMenu'));b.onclick=()=>{fps27(!FPS27)}}
+const ov27=document.createElement('div');ov27.id='fps9';ov27.hidden=true;$('#hud').before(ov27);
+const vis27=document.createElement('div');vis27.id='vis9';vis27.hidden=true;$('#hud').before(vis27);
+{let id=null,x0=0,y0=0,lx=0,ly=0,t0=0,bouge=0;
+ ov27.addEventListener('pointerdown',e=>{if(id!==null)return;id=e.pointerId;x0=lx=e.clientX;y0=ly=e.clientY;t0=performance.now();bouge=0;ov27.setPointerCapture?.(id)});
+ ov27.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(Math.hypot(lx-x0,ly-y0)>9)bouge=1;if(!bouge)return;const k=e.pointerType==='mouse'?.0045:.0062;fy27-=dx*k;fp27=clamp(fp27-dy*k*.85,-1.25,1.2)});
+ const fin=e=>{if(e.pointerId!==id)return;id=null;if(!bouge&&performance.now()-t0<320&&mode==='play'){const d=$('#doit');if(d&&!d.hidden&&d.offsetParent){sw27=.32;d.click()}}};
+ ov27.addEventListener('pointerup',fin);ov27.addEventListener('pointercancel',e=>{if(e.pointerId===id)id=null})}
+const fps27=on=>{if(on&&(tuto<99||IN||CT||VOY||edit)){toast(IN?'La vue FPS marche dehors, sur les îles.':'Pas maintenant.');return}FPS27=on?1:0;const b=$('#bFps');b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',String(!!on));tone(on?740:560,0,.08,.08);
+ if(on){fy27=cy;fp27=-.06;if(!localStorage.getItem('fps27')){try{localStorage.setItem('fps27','1')}catch(e){}toast('Joystick pour marcher, glisse le doigt pour regarder, touche l’écran pour agir. L’œil te ramène en vue normale.',1)}}else cy=fy27};
+/* après la caméra de l’île : on se met dans la tête du renard */
+DU.fpsC=dt=>{const a=okFps27();fb27=clamp(fb27+(a?dt:-dt)/.38,0,1);const e=fb27*fb27*(3-2*fb27);
+ document.body.classList.toggle('fps27',e>.5);ov27.hidden=!a;vis27.hidden=!(a&&e>.95);
+ if(!e){if(vu27){vu27=0;fox.root.visible=rv27;PG27.visible=false;cam.near=C27.near;cam.fov=C27.fov;cam.updateProjectionMatrix()}return}
+ if(!vu27){vu27=1;rv27=fox.root.visible;C27.near=cam.near;C27.fov=cam.fov;patMaj27()}
+ if(!EYE27){const b=new T.Box3().setFromObject(fox.root);EYE27=clamp((b.max.y-b.min.y)*.62,.45,.85)}
+ if(a){cy=fy27;yaw=fy27;if(keys.KeyQ)fy27+=dt*2.2;if(keys.KeyE)fy27-=dt*2.2}
+ const sp=Math.hypot(fox.x-px27,fox.z-pz27)/Math.max(dt,1e-3);px27=fox.x;pz27=fox.z;mv27=mix(mv27,clamp(sp/3.3,0,1.4),1-Math.exp(-10*dt));ph27+=dt*(4+mv27*7);
+ if(mv27<.15&&a)fox.ry=turn(fox.ry,Math.atan2(-Math.sin(fy27),-Math.cos(fy27)),1-Math.exp(-8*dt));
+ const ey=Math.max(fox.y+EYE27+Math.sin(ph27*2)*.018*mv27,SEA+.12);V27.set(fox.x,ey,fox.z);E27.set(fp27,fy27,0,'YXZ');Q27.setFromEuler(E27);
+ Q27b.copy(cam.quaternion);cam.position.lerp(V27,e);cam.quaternion.copy(Q27b.slerp(Q27,e));
+ cam.near=mix(C27.near,.05,e);cam.fov=mix(C27.fov,innerWidth<innerHeight?76:66,e);if(e>.02)cam.clearViewOffset();cam.updateProjectionMatrix();
+ fox.root.visible=e<.55;if(e>.3)silM.visible=false;
+ PG27.visible=e>.85&&mode!=='nap';if(PG27.visible){PG27.position.copy(cam.position);PG27.quaternion.copy(cam.quaternion);sw27=Math.max(0,sw27-dt);const w=sw27>0?Math.sin((1-sw27/.32)*Math.PI):0;
+  for(const m of PG27.children){const s=m.userData.s,b=Math.sin(ph27+(s>0?Math.PI:0))*.022*mv27;m.position.set(s*(.1-(s>0?w*.04:0)),-.152+b+Math.sin(ph27*.5)*.003+(s>0?w*.05:0),-.33-(s>0?w*.09:0)+Math.abs(b)*.3);m.rotation.set(.1+(s>0?w*1.1:0),s*.32,-s*.08)}}};
+DU.fpsF=()=>fb27>.5?[8,.14]:null;
+/* en FPS, l’action choisit ce que tu regardes */
+const ou27=q=>{const o=q.q||{};if(o.a&&o.a.x!==undefined)return[o.a.x,o.a.z];if(o.i>=0)return[o.i%N+.5,((o.i/N)|0)+.5];if(o.dx!==undefined)return[o.dx,o.dz];if(o.x!==undefined&&o.z!==undefined)return[o.x,o.z];return null};
+DU.nearF9=L=>{if(fb27<.9||L.length<2)return L;const vx=-Math.sin(fy27),vz=-Math.cos(fy27),sc=q=>{if(q.pr)return-9;const p=ou27(q);if(!p)return 0;const dx=p[0]-fox.x,dz=p[1]-fox.z,d=Math.hypot(dx,dz)||1;return-(dx*vx+dz*vz)/d+d*.08};return L.map((q,i)=>[sc(q),i,q]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(e=>e[2])};
+/* le bouton n’apparaît que là où la vue FPS marche */
+const coupe27=()=>{fb27=0;document.body.classList.remove('fps27');ov27.hidden=true;vis27.hidden=true;if(vu27){vu27=0;fox.root.visible=rv27;PG27.visible=false;cam.near=C27.near;cam.fov=C27.fov;cam.updateProjectionMatrix()}};
+{const p0=DU.pas;let tv=0;DU.pas=(dt,t)=>{p0(dt,t);if((IN||CT||VOY||LU26)&&(fb27>0||!ov27.hidden))coupe27();if((tv-=dt)>0)return;tv=.25;const b=$('#bFps');if(b)b.hidden=tuto<99||!!IN||!!CT||!!VOY}}
+if(window.__manual)Object.assign(DU.T,{fps27,FPS:()=>({on:FPS27,b:fb27,fy:fy27,fp:fp27,eye:EYE27}),setVue27:(y,p)=>{fy27=y;fp27=p}});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
