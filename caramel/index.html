@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='da7e2d2e1b5d';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='e392b2462139';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -4330,7 +4330,7 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='4.5',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='4.6',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,7 +4372,7 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['c45_bl_br','Construis en grand','Un onglet « Bâtir » : 14 matières, 11 formes, des fenêtres et des portes. Touche le côté d’un bloc pour poser à côté, garde le doigt appuyé puis glisse pour toute une rangée.','4.5'],['c45_canape','Meuble ta maison','Plus de 70 meubles et objets de déco à poser partout : lits, canapés, cuisine, jardin, et des lampes qui éclairent vraiment la nuit. Une lampe posée sur une table s’y pose, un tableau se colle au mur touché.','4.5'],['c45_coffre','Les coffres','Range ce que tu veux dans des coffres. Ce que tu y ranges reste à toi, même sur une île à deux.','4.5'],['c45_p3','Bâtir à deux','Vos constructions se voient en direct quand vous jouez ensemble, et elles suivent les îles partagées. En vue FPS, vise avec le point : touche pour poser, garde le doigt appuyé pour enlever.','4.5'],['d_coeur','Les Terres sauvages à deux','Pars avec un ami : vous voyez les mêmes Brumeux, vous les battez ensemble, et chacun gagne sa part. Le Gardien se bat à deux aussi, même pour aider un ami.','4.4.1'],['boat','Les Terres sauvages','Chapitre 2 : prends ton bateau vers le nord. Une lande, un bois mort, des falaises et les ruines d’Aube t’attendent.','4.4'],['r_eclat','Les Brumeux','Quatre créatures de la Brume. Elles préviennent avant de frapper : touche le bouton bleu pour esquiver. Battues, elles libèrent une lueur qui te soigne.','4.4'],['r_boisc','Le Gardien de la Brume','Le premier boss : esquive ses charges, et vise son cœur quand il est sonné.','4.4'],['w_aube','La Lame d’Aube','Une nouvelle arme à forger. Et la vue FPS marche aussi dans les Terres sauvages.','4.4'],['lueur29','L’histoire commence','Une brume grise monte à l’horizon et une Lueur s’échoue sur ta plage… Vis le prologue, puis le chapitre 1 : « La forge des Lueurs ».','4.2'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience : des niveaux, des points et quatorze compétences qui changent vraiment le jeu. Touche le badge à côté de ton renard.','4.2'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Glisse le doigt pour regarder, touche l’écran pour agir.','4.2'],['forge30','La forge','Rallume-la avec Barnabé, puis forge des épées, des lances, des marteaux et des armures avec tes minerais.','4.3'],['w_epeec','Le combat','Près d’une cible, le bouton épée apparaît : trois coups d’affilée, le dernier frappe plus fort. Tes armures se voient sur ton renard et te donnent des stats.','4.3']];
+const NEUF9=[['c45_eol','L’électricité','Un onglet « Inventions » : éoliennes, panneaux solaires, câbles et interrupteurs. Relie une source à tes machines, et le courant passe de proche en proche.','4.6'],['c45_tre','Des machines à inventer','Portes automatiques et plaques de pression, tapis roulants, tremplins, ascenseurs, ventilateurs, arroseurs qui arrosent chaque matin, jets d’eau, lampes de couleur…','4.6'],['c45_cri','Chapitre 3 · Le Cœur de lumière','Après le Gardien : une première machine, une porte magique, puis l’énigme des pylônes dans l’arène d’Aube. Au bout, le Cristal de Lueur.','4.6'],['c45_bl_br','Construis en grand','Un onglet « Bâtir » : 14 matières, 11 formes, des fenêtres et des portes. Touche le côté d’un bloc pour poser à côté, garde le doigt appuyé puis glisse pour toute une rangée.','4.5'],['c45_canape','Meuble ta maison','Plus de 70 meubles et objets de déco à poser partout : lits, canapés, cuisine, jardin, et des lampes qui éclairent vraiment la nuit. Une lampe posée sur une table s’y pose, un tableau se colle au mur touché.','4.5'],['c45_coffre','Les coffres','Range ce que tu veux dans des coffres. Ce que tu y ranges reste à toi, même sur une île à deux.','4.5'],['c45_p3','Bâtir à deux','Vos constructions se voient en direct quand vous jouez ensemble, et elles suivent les îles partagées. En vue FPS, vise avec le point : touche pour poser, garde le doigt appuyé pour enlever.','4.5'],['d_coeur','Les Terres sauvages à deux','Pars avec un ami : vous voyez les mêmes Brumeux, vous les battez ensemble, et chacun gagne sa part. Le Gardien se bat à deux aussi, même pour aider un ami.','4.4.1'],['boat','Les Terres sauvages','Chapitre 2 : prends ton bateau vers le nord. Une lande, un bois mort, des falaises et les ruines d’Aube t’attendent.','4.4'],['r_eclat','Les Brumeux','Quatre créatures de la Brume. Elles préviennent avant de frapper : touche le bouton bleu pour esquiver. Battues, elles libèrent une lueur qui te soigne.','4.4'],['r_boisc','Le Gardien de la Brume','Le premier boss : esquive ses charges, et vise son cœur quand il est sonné.','4.4'],['w_aube','La Lame d’Aube','Une nouvelle arme à forger. Et la vue FPS marche aussi dans les Terres sauvages.','4.4'],['lueur29','L’histoire commence','Une brume grise monte à l’horizon et une Lueur s’échoue sur ta plage… Vis le prologue, puis le chapitre 1 : « La forge des Lueurs ».','4.2'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience : des niveaux, des points et quatorze compétences qui changent vraiment le jeu. Touche le badge à côté de ton renard.','4.2'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Glisse le doigt pour regarder, touche l’écran pour agir.','4.2'],['forge30','La forge','Rallume-la avec Barnabé, puis forge des épées, des lances, des marteaux et des armures avec tes minerais.','4.3'],['w_epeec','Le combat','Près d’une cible, le bouton épée apparaît : trois coups d’affilée, le dernier frappe plus fort. Tes armures se voient sur ton renard et te donnent des stats.','4.3']];
 const nv9=s=>String(s||0).split('.').reduce((t,x,i)=>t+(+x||0)*([1e4,100,1][i]||0),0);const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.filter(q=>!q[3]||!v||nv9(q[3])>nv9(v)).map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
@@ -7577,6 +7577,36 @@ const KM45=Object.keys(MEU45);
 /* l'ordre dans le dock */
 const KO45=['f1','f5','f2','f4','f3','p1','p2','p3','coffre'];
 /* =====================================================================
+   37b : LES INVENTIONS (4.6) — le catalogue électrique.
+   Des sources (éolienne, panneau solaire, cristal de Lueur), des câbles, des commandes (interrupteur,
+   plaque de pression, capteur de nuit, minuterie) et des machines (ampoule, projecteur, lampe de couleur,
+   porte automatique, tapis roulant, tremplin, ascenseur, ventilateur, arroseur, jet d'eau).
+   Le courant lui-même est calculé dans d38.
+   ===================================================================== */
+const CYAN46='#7fe9ff',VERRE46='#cfe8f7';
+const INV46={
+ eol:{n:'Éolienne',c:9,elec:'src',haut:2,top:2,mk:c=>({g:[P(new T.CylinderGeometry(.06,.13,1.36,12),c,0,.68,0),r45(c,0,1.4,.02,.16,.16,.34,.05)],f:[c45('#8e899d',0,.04,0,.22,.08),s45('#e04f5f',0,1.5,-.12,.025)]}),ani:{mk:()=>[[0,1,2].map(i=>{const a=i*2.094;return r45('#fbf7f0',Math.sin(a)*.3,Math.cos(a)*.3,0,.07,.6,.02,.012,0,0,-a)}),s45('#cfd3dc',0,0,.02,.05,.05,.07)],y:1.4,z:.21,up:(m,t)=>{m.rotation.z=-t*2.6}}},
+ sol:{n:'Panneau solaire',c:8,elec:'src',top:.32,mk:c=>({g:[[-1,1].flatMap(a=>[-1,1].map(b=>c45(c,a*.36,.14+(b>0?.06:0),b*.3,.025,.28+(b>0?.12:0)))),r45(c,0,.31,0,.9,.03,.78,.01,-.32,0,0)],f:[b45('#2f3e78',0,.33,0,.84,.012,.72,-.32,0,0),[-.21,0,.21].map(x=>b45('#9fb4c8',x,.338,0,.008,.006,.72,-.32,0,0)),[-.18,.18].map(z=>b45('#9fb4c8',0,.338+(-z)*.33,z*.95,.84,.006,.008,-.32,0,0))]})},
+ cri:{n:'Cristal de Lueur',c:9,elec:'src',top:2,fixe:1,mk:()=>({g:[],f:[r45('#a99f8b',0,.12,0,.5,.24,.5,.05),r45('#8b836f',0,.26,0,.56,.04,.56,.02),[0,1,2].map(i=>P(Cone,'#b9f4ff',Math.cos(i*2.1)*.15,.32,Math.sin(i*2.1)*.15,.05,.16,.05))]}),ani:{mk:()=>[P(Cone,CYAN46,0,.22,0,.16,.44,.16),P(Cone,CYAN46,0,-.22,0,.16,.44,.16,Math.PI,0,0),[0,1,2,3].map(i=>P(Cone,'#b9f4ff',Math.cos(i*HP)*.32,0,Math.sin(i*HP)*.32,.04,.12,.04))],y:.85,z:0,up:(m,t,p)=>{m.rotation.y=t*.8+p.x;m.position.y=.85+Math.sin(t*1.7+p.z)*.06}}},
+ cab:{n:'Câble',c:15,elec:'fil',pass:1,cable:1,mk:c=>({g:[c45(c,0,.035,0,.09,.07)],f:[c45('#e6c27a',0,.072,0,.05,.01)]})},
+ int0:{n:'Interrupteur',c:9,elec:'int',top:.26,mk:c=>({g:[r45(c,0,.1,0,.34,.2,.24,.05)],f:[c45('#4a4458',-.07,.28,0,.018,.22,0,0,.6),s45('#e04f5f',-.135,.37,0,.04),b45('#4a4458',0,.2,0,.2,.01,.06)]})},
+ int1:{n:'Interrupteur',c:9,elec:'int',top:.26,mk:c=>({g:[r45(c,0,.1,0,.34,.2,.24,.05)],f:[c45('#4a4458',.07,.28,0,.018,.22,0,0,-.6),s45('#7fb685',.135,.37,0,.04),b45('#4a4458',0,.2,0,.2,.01,.06)]}),on:()=>[s45(CYAN46,0,.21,.125,.022)]},
+ pla:{n:'Plaque de pression',c:8,elec:'pla',pass:1,mk:c=>({g:[r45(c,0,.02,0,.8,.04,.8,.015),r45(dk45(c,.9),0,.05,0,.56,.02,.56,.01)],f:[]}),on:()=>[r45(CYAN46,0,.062,0,.3,.006,.3,.003)]},
+ cap:{n:'Capteur de nuit',c:13,elec:'cap',top:.5,mk:c=>({g:[c45(c,0,.2,0,.05,.4),c45(c,0,.02,0,.14,.04)],f:[s45('#f6d877',.03,.47,0,.05,.05,.03)],v:[s45('#ffffff',0,.46,0,.1)]}),on:()=>[s45(CYAN46,-.02,.46,0,.03)]},
+ min:{n:'Minuterie',c:3,elec:'min',top:.36,mk:c=>({g:[r45(c,0,.17,0,.34,.34,.22,.06)],f:[c45('#fbf7f0',0,.19,.11,.11,.01,HP),b45('#4a4458',0,.23,.118,.012,.08,.004),b45('#4a4458',.03,.19,.118,.06,.012,.004)]}),on:()=>[s45(CYAN46,.12,.3,.1,.02)]},
+ amp:{n:'Ampoule',c:15,elec:'use',pass:1,lum:BH-.42,mk:c=>({g:[c45(c,0,BH-.04,0,.07,.03),c45(c,0,BH-.27,0,.045,.08)],f:[c45('#4a4458',0,BH-.13,0,.006,.18)],v:[s45('#ffffff',0,BH-.39,0,.075,.09,.075)]}),on:()=>[s45(LUM,0,BH-.39,0,.06,.075,.06)]},
+ spo:{n:'Projecteur',c:15,elec:'use',sur:1,top:.32,lum:.3,mk:c=>({g:[c45(c,0,.03,0,.14,.06),c45(c,0,.12,0,.025,.16),P(new T.CylinderGeometry(.09,.12,.18,14),c,0,.26,.02,1,1,1,-.7,0,0)],f:[]}),on:()=>[c45(LUM,0,.31,.085,.08,.01,-.7+HP,0,0)]},
+ col:{n:'Lampe de couleur',c:9,elec:'use',sur:1,top:.4,lum:.24,mk:c=>({g:[c45(c,0,.04,0,.12,.08)],f:[],v:[s45('#ffffff',0,.22,0,.15)]}),ani:{mat:1,mk:()=>[s45('#ffffff',0,0,0,.12)],y:.22,z:0,up:(m,t,p)=>{m.visible=!!p.on;if(p.on)m.material.color.setHSL((t*.15+p.x*.13+p.z*.07)%1,.75,.62)}}},
+ pau:{n:'Porte automatique',c:8,elec:'use',haut:2,passOn:1,rot:1,mk:c=>({g:[[-1,1].map(k=>r45(c,k*.44,BH,0,.12,BH*2,.3,.03)),r45(c,0,BH*2-.08,0,1,.16,.3,.03)],f:[[-1,1].map(k=>b45('#4a4458',k*.38,BH,0,.01,BH*2-.2,.04))]}),on:()=>[[-1,1].map(k=>b45(CYAN46,k*.44,BH*2-.17,.152,.06,.02,.004))],ani:{mk:()=>[r45('#cfd3dc',0,0,0,.76,BH*2-.18,.06,.02),[.25,.6,.95].map(y=>b45('#a9b3c4',0,y-BH+.1,.035,.7,.03,.01)),b45(CYAN46,0,.05,.036,.3,.03,.005)],y:BH-.01,z:0,up:(m,t,p,dt)=>{const o=p.on?1:0;m.userData.o=mix(m.userData.o??o,o,1-Math.exp(-6*(dt||.016)));m.position.y=BH-.01+m.userData.o*(BH*2-.3);m.scale.y=1-m.userData.o*.85}}},
+ tap:{n:'Tapis roulant',c:8,elec:'use',rot:1,top:.18,mk:c=>({g:[[-1,1].map(k=>r45(c,k*.44,.09,0,.1,.18,1,.03))],f:[r45('#4a4458',0,.12,0,.78,.12,.98,.04)]}),ani:{mk:()=>[[0,1,2].map(i=>[-1,1].map(k=>b45('#f6d877',k*.09,0,i*.33-.33,.2,.012,.05,0,-k*.7,0)))],y:.185,z:0,up:(m,t,p)=>{m.visible=true;m.position.z=p.on?-((t*1.6)%.33):0}}},
+ tre:{n:'Tremplin',c:2,elec:'use',top:.22,mk:c=>({g:[c45(c,0,.04,0,.42,.08)],f:[[0,1,2,3,4,5].map(i=>c45('#cfd3dc',Math.cos(i*1.05)*.28,.12,Math.sin(i*1.05)*.28,.015,.12))]}),ani:{mk:()=>[c45('#e04f5f',0,0,0,.38,.05),c45('#fbf7f0',0,.026,0,.18,.006)],y:.2,z:0,up:(m,t,p)=>{const k=p.saut46?Math.max(0,1-(t-p.saut46)*3):0;m.position.y=.2-k*.08+(p.on?Math.sin(t*6)*.006:0)}}},
+ asc:{n:'Ascenseur',c:13,elec:'use',top:.16,asc:1,mk:c=>({g:[[-1,1].flatMap(a=>[-1,1].map(b=>c45(c,a*.44,.05,b*.44,.04,.1)))],f:[r45('#4a4458',0,.03,0,.86,.06,.86,.02)]}),on:()=>[[-1,1].map(k=>b45(CYAN46,k*.36,.065,0,.03,.006,.6))],ani:{mk:()=>[r45('#cfd3dc',0,0,0,.9,.06,.9,.02),[-1,1].flatMap(a=>[-1,1].map(b=>s45('#f6d877',a*.38,.04,b*.38,.03))),r45('#a9b3c4',0,.035,0,.6,.01,.6,.004)],y:.13,z:0,up:(m,t,p)=>{m.position.y=.13+(p.lift||0)}}},
+ ven:{n:'Ventilateur',c:5,elec:'use',top:.9,mk:c=>({g:[c45(c,0,.03,0,.16,.06),c45(c,0,.3,0,.025,.5),P(ANN45,c,0,.62,0,.24,.24,.5)],f:[b45('#4a4458',0,.62,-.05,.03,.03,.1)]}),ani:{mk:()=>[[0,1,2,3].map(i=>r45('#fbf7f0',Math.cos(i*HP)*.11,Math.sin(i*HP)*.11,0,.17,.07,.01,.01,0,.35,i*HP)),s45('#e6c27a',0,0,0,.035,.035,.03)],y:.62,z:.03,up:(m,t,p,dt)=>{m.userData.v=mix(m.userData.v||0,p.on?14:0,1-Math.exp(-2*(dt||.016)));m.rotation.z-=m.userData.v*(dt||.016)}}},
+ arr:{n:'Arroseur',c:12,elec:'use',top:.4,mk:c=>({g:[c45(c,0,.15,0,.035,.3),c45(c,0,.02,0,.1,.04)],f:[c45('#cfd3dc',0,.33,0,.05,.06),c45('#cfd3dc',0,.36,0,.012,.05)]}),ani:{mk:()=>[[0,1,2,3,4,5].map(i=>s45('#a8def2',.12+i*.1,.02+Math.sin(i*.6)*.07,0,.022)),[0,1,2,3,4,5].map(i=>s45('#a8def2',-.12-i*.1,.02+Math.sin(i*.6)*.07,0,.022))],y:.37,z:0,up:(m,t,p)=>{m.visible=!!p.on;if(p.on)m.rotation.y=t*2.2}}},
+ jet:{n:'Jet d’eau',c:5,elec:'use',top:.3,mk:c=>({g:[c45(c,0,.1,0,.4,.2),c45(dk45(c,.9),0,.21,0,.4,.03)],f:[c45('#a8def2',0,.2,0,.36,.01),c45('#cfd3dc',0,.24,0,.04,.08)]}),ani:{mk:()=>[[0,1,2,3,4,5].map(i=>s45('#cfeefa',0,i*.15,0,.05-i*.004,.09,.05-i*.004)),[0,1,2,3].map(i=>P(tear,'#cfeefa',Math.cos(i*HP)*.14,.75,Math.sin(i*HP)*.14,.025,.06,.025,Math.PI,0,0))],y:.24,z:0,up:(m,t,p,dt)=>{m.userData.h=mix(m.userData.h||0,p.on?1:0,1-Math.exp(-4*(dt||.016)));const h=m.userData.h;m.visible=h>.02;m.scale.set(1,h*(1+Math.sin(t*7+p.x)*.06),1)}}}};
+for(const k in INV46)P45[k]={rot:1,...INV46[k],inv:1};P45.cri.verrou=()=>!stat.cri46;
+const KI46=['eol','sol','cri','cab','int0','pla','cap','min','amp','spo','col','pau','tap','tre','asc','ven','arr','jet'];
+/* =====================================================================
    37 : LA CONSTRUCTION EN BLOCS LIBRES (4.5) — le moteur.
    Deux onglets : « Bâtir » (14 matières × 11 formes, fenêtres, portes, coffre) et « Meubles »
    (plus de 70 meubles et objets de déco, dedans comme dehors). On touche le côté d'un bloc pour poser
@@ -7606,23 +7636,25 @@ const index45=()=>{OCC45=new Map();COL45=new Map();CHE45=[];const B=W.b||(W.b={}
  /* posé sur un meuble, une demi-dalle : il descend jusqu'à elle */
  for(const p of L0){const q=OCC45.get(cle45(p.x,p.L-1,p.z));if(q&&q!==p&&!q.T.pass&&!q.T.ramp){const s=q.y0+top45(q.T);if(s<p.y0-.01&&s>p.y0-BH)p.y0=s}}};
 /* hauteur où l'on marche sur une pièce, au point (x,z) */
+const passe45=p=>p.T.pass||(p.T.passOn&&p.on);
 const surf45=(p,x,z)=>{const T=p.T;if(T.ramp){const a=p.r*HP,dx=x-p.x-.5,dz=z-p.z-.5,lz=dx*Math.sin(a)+dz*Math.cos(a),lx=dx*Math.cos(a)-dz*Math.sin(a);
-  return p.y0+(T.prof==='es'?BH*(lz>0?.5:1):T.prof==='pe'?BH*clamp(.5-lz,0,1):T.prof==='ci'?BH*clamp(Math.min(.5-lz,.5-lx),0,1):BH*clamp(Math.max(.5-lz,.5-lx),0,1))}return p.y0+top45(T)};
-const occ45=(p,a,b)=>!p.T.pass&&p.y0+(p.T.bot||0)<b&&p.y0+(p.T.ramp?BH:top45(p.T))>a;
+  return p.y0+(T.prof==='es'?BH*(lz>0?.5:1):T.prof==='pe'?BH*clamp(.5-lz,0,1):T.prof==='ci'?BH*clamp(Math.min(.5-lz,.5-lx),0,1):BH*clamp(Math.max(.5-lz,.5-lx),0,1))}return p.y0+top45(T)+(p.lift||0)};
+const occ45=(p,a,b)=>!passe45(p)&&p.y0+(p.T.bot||0)+(p.lift||0)<b&&p.y0+(p.T.ramp?BH:top45(p.T))+(p.lift||0)>a;
 /* ---------- marcher dedans ---------- */
-DU.goB45=(i,x,z)=>{const C=COL45.get(i);if(!C||IN||CT)return undefined;const Y=fox.y,hop=BH*(DU.saut9?.()||1)+.15,Ft=terre45(i),S=[];if(Ft!==null)S.push({s:Ft,p:null});for(const p of C)if(!p.T.pass)S.push({s:surf45(p,x,z),p,ramp:p.T.ramp});S.sort((a,b)=>b.s-a.s);
+DU.goB45=(i,x,z)=>{const C=COL45.get(i);if(!C||IN||CT)return undefined;const Y=fox.y,hop=BH*(DU.saut9?.()||1)+.15,Ft=terre45(i),S=[];if(Ft!==null)S.push({s:Ft,p:null});for(const p of C)if(!passe45(p))S.push({s:surf45(p,x,z),p,ramp:p.T.ramp});S.sort((a,b)=>b.s-a.s);
  for(const c of S){if(c.s>Y+(c.ramp?.5:hop))continue;if(C.some(p=>p!==c.p&&occ45(p,c.s+.03,c.s+1.25)))continue;if(!c.p&&solid(i))return false;if(c.s<=Y+(c.p?.42:.08))return true;if(fox.gr){fox.vy=6.3*(DU.hop9?.(c.s-Y)||1);fox.gr=false;SFX.hop()}return false}
  return Ft===null?undefined:false};
-DU.flB45=(x,z,y)=>{if(IN||CT)return undefined;const i=at(x,z);if(i<0)return undefined;const C=COL45.get(i);if(!C)return undefined;const Ft=terre45(i),tol=fox.vy>.5?.05:.42;let b=Ft===null?-9:Ft;for(const p of C){if(p.T.pass)continue;const s=surf45(p,x,z);if(s<=y+tol&&s>b)b=s}return b===-9?undefined:b};
+DU.flB45=(x,z,y)=>{if(IN||CT)return undefined;const i=at(x,z);if(i<0)return undefined;const C=COL45.get(i);if(!C)return undefined;const Ft=terre45(i),tol=fox.vy>.5?.05:.42;let b=Ft===null?-9:Ft;for(const p of C){if(passe45(p))continue;const s=surf45(p,x,z);if(s<=y+tol&&s>b)b=s}return b===-9?undefined:b};
 /* monter une marche : le renard glisse vers le haut au lieu de sauter d'un coup */
 let LY45=null,OY45=0;{const p0=DU.apresA;DU.apresA=(dt,t)=>{p0?.(dt,t);const y=fox.y;if(LY45!==null&&fox.gr&&y-LY45>.08&&y-LY45<.5)OY45-=y-LY45;LY45=y;OY45*=Math.exp(-16*dt);if(Math.abs(OY45)<.003)OY45=0;if(OY45)fox.root.position.y+=OY45}}
-DU.surB45=(x,z,y)=>{const C=COL45.get(at(x,z));return !!C&&C.some(p=>!p.T.pass&&Math.abs(surf45(p,x,z)-y)<.14)};
+DU.surB45=(x,z,y)=>{const C=COL45.get(at(x,z));return !!C&&C.some(p=>!passe45(p)&&Math.abs(surf45(p,x,z)-y)<.14)};
 /* les outils du jardin ne creusent pas sous une construction */
 DU.actB45=i=>{if(tool==='arrosoir'&&!pelleOn())return'';const C=COL45.get(i);if(!C)return'';const top=niv45(i)*BH;return C.some(p=>p.y0<top+BH*2+.01)?'Enlève d’abord ta construction ici.':''};
 /* ---------- le dessin ---------- */
 const matB45=soft(.4,''),verreM45=new T.MeshLambertMaterial({color:'#d6ecff',transparent:true,opacity:.34,depthWrite:false});const CLIP45=new T.Plane(new T.Vector3(0,-1,0),1e4);
 matB45.clippingPlanes=[CLIP45];verreM45.clippingPlanes=[CLIP45];try{R.localClippingEnabled=true}catch(e){}
 const G45=new T.Group();scene.add(G45);const GEO45={},IM45={},PORTES45=[],ANI45=[],LUM45=[];DU.lum45=()=>G45.visible?LUM45:null;
+const lumMaj45=()=>{LUM45.length=0;for(const p of new Set(OCC45.values()))if(p.T.lum&&(!p.T.elec||p.on)){const a=p.r*HP,lz=p.T.mur?-.3:0;LUM45.push({x:p.x+.5-Math.sin(a)*lz,y:p.y0+p.T.lum-.95,z:p.z+.5-Math.cos(a)*lz-.28,t:'b45'})}};
 const geo45=k=>{if(GEO45[k])return GEO45[k];const o=P45[k].mk('#ffffff'),ok=a=>{const L=[a].flat(Infinity);return L.length?mg(L):null};return GEO45[k]={m:ok(o.g),f:ok(o.f||[]),v:ok(o.v||[])}};
 const M4b=new T.Matrix4(),Qb=new T.Quaternion(),Vb=new T.Vector3(),Sb1=new T.Vector3(1,1,1),Cb=new T.Color();
 const inst45=(key,g,m,n,col)=>{let im=IM45[key];if(!im||im.instanceMatrix.count<n){if(im){G45.remove(im);im.dispose()}let cap=8;while(cap<n)cap*=2;im=new T.InstancedMesh(g,m,cap);im.castShadow=m!==verreM45;im.receiveShadow=true;im.frustumCulled=false;if(col)im.setColorAt(0,Cb.set('#ffffff'));IM45[key]=im;G45.add(im)}im.count=n;return im};
@@ -7630,8 +7662,8 @@ const rebat45=()=>{index45();for(const d of PORTES45)G45.remove(d.m);PORTES45.le
  for(const t of K45){const L=par[t];if(!L&&!IM45['m'+t]&&!IM45['f'+t]&&!IM45['v'+t])continue;const Y=P45[t],A=L||[],G=geo45(t),pose=(im,col)=>{A.forEach((p,j)=>{Qb.setFromAxisAngle(UP,p.r*HP);im.setMatrixAt(j,M4b.compose(Vb.set(p.x+.5,p.y0,p.z+.5),Qb,Sb1));if(col)im.setColorAt(j,Cb.set(PAL45[p.c]))});im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true};
   if(G.m)pose(inst45('m'+t,G.m,matB45,A.length,1),1);if(G.f)pose(inst45('f'+t,G.f,matB45,A.length));if(G.v)pose(inst45('v'+t,G.v,verreM45,A.length));
   if(Y.porte)for(const p of A){const m=new T.Mesh(mg([Y.batt(PAL45[p.c])]),matB45);m.castShadow=true;const g=new T.Group();g.position.set(p.x+.5,p.y0,p.z+.5);g.rotation.y=p.r*HP;m.position.x=-.4;g.add(m);G45.add(g);PORTES45.push({m:g,b:m,p,o:0})}
-  if(Y.ani)for(const p of A){const m=new T.Mesh(Y.ani.g||=mg(Y.ani.mk()),matB45);m.castShadow=true;const g=new T.Group();g.position.set(p.x+.5,p.y0,p.z+.5);g.rotation.y=p.r*HP;m.position.set(0,Y.ani.y,Y.ani.z);g.add(m);G45.add(g);ANI45.push({m:g,b:m,p,u:Y.ani.up})}}
- SALE45=0;LUM45.length=0;for(const p of new Set(OCC45.values()))if(p.T.lum){const a=p.r*HP,lz=p.T.mur?-.3:0;LUM45.push({x:p.x+.5-Math.sin(a)*lz,y:p.y0+p.T.lum-.95,z:p.z+.5-Math.cos(a)*lz-.28,t:'b45'})}
+  if(Y.ani)for(const p of A){const m=new T.Mesh(Y.ani.g||=mg(Y.ani.mk()),Y.ani.mat?new T.MeshBasicMaterial({color:'#ffffff',clippingPlanes:[CLIP45]}):matB45);m.castShadow=true;const g=new T.Group();g.position.set(p.x+.5,p.y0,p.z+.5);g.rotation.y=p.r*HP;m.position.set(0,Y.ani.y,Y.ani.z);g.add(m);G45.add(g);ANI45.push({m:g,b:m,p,u:Y.ani.up})}}
+ SALE45=0;DU.reB45?.();lumMaj45();
  /* une pièce posée par un ami juste sur le renard : il remonte dessus */
  if(!IN&&!CT&&!VOY)for(const p of COL45.get(at(fox.x,fox.z))||[])if(occ45(p,fox.y+.05,fox.y+.6)&&surf45(p,fox.x,fox.z)<fox.y+1.6){fox.y=surf45(p,fox.x,fox.z);fox.vy=0}};
 /* ---------- poser, enlever, partager ---------- */
@@ -7664,7 +7696,7 @@ const enleve45=(p,h)=>{if(p.T.coffre&&Object.keys(stat.co45?.[cleC45(p.k)]||{}).
 const murR45=h=>{if(!h?.prev||h.L===undefined)return -1;const dx=h.cx-h.prev.cx,dz=h.cz-h.prev.cz,dL=h.L-h.prev.L;if(dL||Math.abs(dx)+Math.abs(dz)!==1)return -1;return((Math.round(Math.atan2(-dx,-dz)/HP)%4)+4)%4};
 const tapB45=(px,py,tenu,f)=>{if(!tool?.startsWith('c45_')||dkmin&&!f||IN||CT||VOY||mode!=='play')return false;if(!tenu&&!f){const h0=pick(px,py);if(h0?.fr)return false}if(!peutB45())return true;const h=vise45(px,py);if(!h){SFX.no();return true}
  if(tool==='c45_gomme'){if(!h.p){if(!tenu)toast('Touche une pièce pour l’enlever.');return true}const H=[],m=enleve45(h.p,H);if(m){toast(m);SFX.no();return true}H45.push(H);if(H45.length>60)H45.shift();SFX.dig();return tenu?{L:h.p.L,cx:h.p.x,cz:h.p.z,h:H}:true}
- const t=tool.slice(4),T=P45[t],c=h.prev;if(!T||!c){SFX.no();return true}let r=rot45(T);if(T.mur){r=murR45(h);if(r<0){toast('Touche le côté d’un mur pour l’y accrocher.');SFX.no();return true}}
+ const t=tool.slice(4),T=P45[t],c=h.prev;if(!T||!c){SFX.no();return true}if(T.verrou?.()){toast('Cette pièce se débloque plus tard dans l’histoire.');SFX.no();return true}let r=rot45(T);if(T.mur){r=murR45(h);if(r<0){toast('Touche le côté d’un mur pour l’y accrocher.');SFX.no();return true}}
  const m=refus45(c.cx,c.L,c.cz,T,r);if(m){toast(m);SFX.no();return true}
  const H=[];pose45(cle45(c.cx,c.L,c.cz),t+'.'+r+'.'+coul45(t),H);compte45(T);H45.push(H);if(H45.length>60)H45.shift();SFX.pop();emit('star',c.cx+.5,c.L*BH+.6,c.cz+.5,3,.6,.8,.18,.6);try{navigator.vibrate?.(8)}catch(e){}
  if(!stat.c45n){stat.c45n=1;setTimeout(()=>toast('Garde le doigt appuyé puis glisse : tu en poses toute une rangée.'),900)}return tenu&&!T.mur?{L:c.L,cx:c.cx,cz:c.cz,h:H}:true};
@@ -7682,7 +7714,7 @@ DU.peintB45=(px,py)=>{if(!PE45)return false;const {ro,rd}=rayon45(px,py),yp=(PE4
  PE45.x=X;PE45.z=Z;return true};
 DU.finB45=()=>{clearTimeout(PT45);if(PE45&&PE45.n>1){SFX.pop();try{navigator.vibrate?.(10)}catch(e){}}PE45=null};
 /* ---------- en vue FPS : on vise avec le point au centre ; toucher pose, maintenir enlève ---------- */
-const onglet45=()=>btab==='c'||btab==='m';
+const onglet45=()=>btab==='c'||btab==='m'||btab==='e';
 const cfps45=()=>FPS27&&fb27>.9&&onglet45()&&tool?.startsWith('c45_')&&mode==='play'&&!IN&&!CT&&!VOY;let FH45=0,FHd45=0;
 DU.fpsBas45=()=>{clearTimeout(FH45);FHd45=0;if(!cfps45())return;FH45=setTimeout(()=>{if(!cfps45()||!peutB45())return;FHd45=1;const h=vise45(innerWidth/2,innerHeight/2);if(!h?.p){SFX.no();return}const H=[],m=enleve45(h.p,H);if(m){toast(m);SFX.no();return}H45.push(H);if(H45.length>60)H45.shift();SFX.dig();try{navigator.vibrate?.(20)}catch(e){}},430)};
 DU.fpsBouge45=()=>clearTimeout(FH45);
@@ -7694,7 +7726,7 @@ const listeC45=()=>['c45_gomme',...FK45.map(f=>'c45_'+f+'_'+MATC45),...KO45.map(
 const listeM45=()=>['c45_gomme',...(CATM45==='tout'?KM45:CATM45L[CATM45]).map(k=>'c45_'+k)];
 CAT.c=['Bâtir',listeC45()];CAT.m=['Meubles',listeM45()];
 LAB.c45_gomme=NAM.c45_gomme='Enlever';for(const k of K45){LAB['c45_'+k]=P45[k].n;NAM['c45_'+k]=P45[k].court||P45[k].n}
-{const c0=DU.cherche9;DU.cherche9=()=>{const L=c0?.();if(L===null||L===undefined)return L;const q=sansA9(RECH9||'').trim();if(!q)return L;const X=K45.map(k=>'c45_'+k).filter(k=>sansA9(LAB[k]).includes(q)&&!L.includes(k));return[...L,...X].slice(0,160)}}
+{const c0=DU.cherche9;DU.cherche9=()=>{const L=c0?.();if(L===null||L===undefined)return L;const q=sansA9(RECH9||'').trim();if(!q)return L;const X=K45.filter(k=>!P45[k].verrou?.()&&k!=='int1').map(k=>'c45_'+k).filter(k=>sansA9(LAB[k]).includes(q)&&!L.includes(k));return[...L,...X].slice(0,160)}}
 /* ---------- les rangées du dock : matière, sens, couleur, famille ---------- */
 document.head.insertAdjacentHTML('beforeend',`<style>
 #pal45{display:none;flex-direction:column;gap:5px;padding:3px 0 2px}#pal45.on{display:flex}#pal45 .r{display:flex;gap:7px;align-items:center;padding:0 12px;overflow-x:auto;scrollbar-width:none}#pal45 .r::-webkit-scrollbar{display:none}
@@ -7704,7 +7736,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #pal45 .nm{flex:none;font:700 13px Fredoka,sans-serif;color:#a0705e;white-space:nowrap;padding-right:2px}
 #pal45 .t svg{width:18px;height:18px;fill:none;stroke:#7a4a3e;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 #pc45{position:fixed;right:18px;bottom:150px;width:66px;height:66px;border-radius:50%;background:#fffaf1;box-shadow:0 4px 0 #e6d6c4,0 6px 18px #5a39302a;display:none;place-items:center;z-index:30;border:0}#pc45 img{width:46px;height:46px}#pc45 small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font:600 12px Fredoka,sans-serif;color:#fffaf1;text-shadow:0 1px 3px #5a3930aa;white-space:nowrap}body.fps27.c45 #pc45{display:grid}body.fps27.dk45 #pc45{bottom:252px}body.fps27.dk45 #dock{display:block!important;z-index:31}
-body.p45 #joy,body.p45 #act{margin-bottom:var(--p45,0px)}@media (max-width:440px){#btabs{gap:4px;padding:0 8px}#btabs button{font-size:14px;min-width:0;padding:0 2px;letter-spacing:-.01em}}
+body.p45 #joy,body.p45 #act{margin-bottom:var(--p45,0px)}@media (max-width:520px){#btabs{gap:4px;padding:0 8px;overflow-x:auto;scrollbar-width:none}#btabs::-webkit-scrollbar{display:none}#btabs button{font-size:13.5px;min-width:0;flex:1 0 auto;padding:0 9px;letter-spacing:-.01em}#btabs .loupe9{flex:none}}
 #coffre45{display:grid;gap:12px}#coffre45 h3{margin:4px 0 0;font:700 17px DynaPuff,Fredoka,sans-serif;color:#7a4a3e}#coffre45 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
 #coffre45 .g button{position:relative;aspect-ratio:1;border-radius:16px;background:#fff7ec;box-shadow:0 3px 0 #ead9c6;display:grid;place-items:center}#coffre45 .g img{width:70%;height:70%}
 #coffre45 .g b{position:absolute;right:5px;bottom:3px;font:700 13px Fredoka,sans-serif;color:#7a4a3e}#coffre45 .v{color:#a08a7c;font:500 14px Fredoka,sans-serif;margin:0}#coffre45 .a{display:flex;gap:8px;flex-wrap:wrap}#coffre45 .a button{flex:1;min-width:130px}#coffre45 .a button:disabled{opacity:.45}
@@ -7714,6 +7746,7 @@ const sensH45=()=>`<button class="t" data-r="1" aria-label="Tourner la pièce"><
 const coulH45=t=>{const col=coul45(t);return PAL45.map((c,i)=>`<button class="c" data-c="${i}" style="background:${c}" aria-label="Couleur ${i+1}" aria-pressed="${i===col}"></button>`).join('')};
 const palUI45=()=>{const t=tool?.slice(4),T=P45[t];let a='',b='';
  if(btab==='m')a=CATS45.map(([k,n])=>`<button class="k" data-k="${k}" aria-pressed="${CATM45===k}">${n}</button>`).join('');
+ else if(btab==='e')a='<span class="t">Relie une source à tes machines avec des câbles ⚡</span>';
  else a=`<span class="nm">${MAT45[MATC45].n}</span>`+MK45.map(m=>`<button class="m" data-m="${m}" aria-label="${MAT45[m].n}" aria-pressed="${m===MATC45}"><img ${im('c45_bl_'+m)} alt=""></button>`).join('');
  if(!T)b=tool==='c45_gomme'?'<span class="t">Touche une pièce pour l’enlever · doigt appuyé : plusieurs</span>':'';
  else b=(T.mur?'<span class="t">Se colle au mur touché</span>':T.rot?sensH45():'')+(T.coffre?'<span class="t">16 coffres au plus</span>':coulH45(t));
@@ -7743,7 +7776,7 @@ let orT45=0;
  const dehors=!IN&&!CT&&!VOY;G45.visible=dehors;if(!dehors)return;if(onglet45()&&H45.length)$('#bUndo').classList.remove('vide');
  if((orT45-=dt)<0){orT45=1.5;if(mode==='play')orphelins45()}
  for(const d of PORTES45){const p=d.p,cx=p.x+.5,cz=p.z+.5,pr=[fox,...DU.A].some(a=>Math.hypot(a.x-cx,a.z-cz)<1.15&&Math.abs((a.y||0)-p.y0)<1.2);d.o=mix(d.o,pr?1:0,1-Math.exp(-7*dt));d.b.rotation.y=-d.o*1.5}
- for(const a of ANI45)a.u(a.b,t,a.p);
+ for(const a of ANI45)a.u(a.b,t,a.p,dt);
  /* dedans : le haut s'efface (pas en vue FPS) */
  let cut=1e4;if(fb27<.5){const C=COL45.get(at(fox.x,fox.z));if(C&&C.some(p=>!p.T.pass&&p.y0>fox.y+1.3&&p.y0<fox.y+6))cut=Math.ceil((fox.y+1.25)/BH-.01)*BH+.002}CLIP45.constant=cut>1e3?1e4:CLIP45.constant>1e3?cut+2.5:mix(CLIP45.constant,cut,1-Math.exp(-9*dt));
  if(onglet45()&&!stat.c45o&&mode==='play'&&!dkmin){stat.c45o=1;toast(btab==='m'?'Touche le sol, une table ou un mur pour poser.':'Touche le sol ou le côté d’un bloc pour poser à côté.')}
@@ -7752,6 +7785,121 @@ let orT45=0;
  {const Y=P45[tool?.slice(4)];if(Y?.mat&&Y.mat!==MATC45){MATC45=Y.mat;stat.m45=Y.mat;CAT.c[1]=listeC45()}}
  const pk=onglet45()&&(!dkmin||FPS27)&&mode==='play'?btab+tool+MATC45+CATM45:'';if(pk!==palK45){palK45=pk;PALE45.classList.toggle('on',!!pk);document.body.classList.toggle('p45',!!pk);palUI45();document.body.classList.toggle('c45',!!pk&&tool?.startsWith('c45_'));if(pk&&tool?.startsWith('c45_'))PC45.innerHTML=`<img ${im(tool)} alt=""><small>${NAM[tool]||''}</small>`;if(!pk)document.body.classList.remove('dk45')}}}
 if(window.__manual)Object.assign(DU.T,{pose45:(k,v)=>pose45(k,v),vise45,tapB45,P45,PAL45,MAT45,rebat45,ouvre45,occ:()=>OCC45,col:()=>COL45,H45,sale:()=>{dirty=true},clip:()=>CLIP45.constant,coffres:()=>stat.co45,matC45,geo45});
+/* =====================================================================
+   38 : LE COURANT (4.6).
+   Une source active (éolienne, panneau solaire le jour, cristal de Lueur) allume tout ce qui la touche,
+   de proche en proche : câbles, machines. Un interrupteur ouvert, une plaque vide, un capteur de jour,
+   une minuterie en pause coupent le chemin. Chacun calcule le courant chez soi, à partir des mêmes
+   pièces : à deux, tout le monde voit la même chose. Les machines : lumière, porte, tapis, tremplin,
+   ascenseur, ventilateur, arroseur, jet d'eau.
+   ===================================================================== */
+const VOIS46=[[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],[0,1,0],[0,-1,0]];
+let ELEC46=[],DYN46=0,TC46=0,ETAT46='',LIFT46={},TGT46={};
+const nuit46=()=>U.uN.value>.5;
+const presse46=p=>[fox,...DU.A].some(a=>Math.floor(a.x)===p.x&&Math.floor(a.z)===p.z&&Math.abs((a.y||0)-p.y0)<.45);
+const conduit46=(p,t)=>{const e=p.T.elec;return e==='src'||e==='fil'||e==='use'?true:e==='int'?p.t==='int1':e==='pla'?presse46(p):e==='cap'?nuit46():e==='min'?Math.floor(t*1.25)%2===0:false};
+const actif46=p=>p.T.elec==='src'&&!(p.t==='sol'&&nuit46());
+const cases46=p=>{const L=[];for(let j=0;j<(p.T.haut||1);j++){L.push([p.x,p.L+j,p.z]);if(p.x2)L.push([p.x2[0],p.L+j,p.x2[1]])}return L};
+/* le chemin du courant : de chaque source active, de voisin en voisin */
+const courant46=t=>{for(const p of ELEC46){p.on=false;p.vu46=0}const Q=[];for(const p of ELEC46)if(actif46(p)){p.on=true;p.vu46=1;Q.push(p)}
+ while(Q.length){const p=Q.pop();for(const [x,L,z] of cases46(p))for(const [a,b,c] of VOIS46){const q=OCC45.get(cle45(x+a,L+b,z+c));if(!q||!q.T.elec||q.vu46)continue;q.vu46=1;if(conduit46(q,t)){q.on=true;Q.push(q)}}}
+ return ELEC46.map(p=>p.on?1:0).join('')};
+/* ---------- ce qui se voit : parties allumées, bouts de câble, lumières ---------- */
+const GON46={},geoOn46=t=>GON46[t]||=mg([P45[t].on()]);
+const STUB46={h0:mg([b45('#4a4458',.25,.035,0,.5,.05,.07)]),h1:mg([b45(CYAN46,.25,.035,0,.5,.05,.07)]),v0:mg([b45('#4a4458',0,BH/2+.035,0,.06,BH,.06)]),v1:mg([b45(CYAN46,0,BH/2+.035,0,.06,BH,.06)])};
+const vis46=()=>{const par={};for(const p of ELEC46)if(p.on&&p.T.on)(par[p.t]||=[]).push(p);
+ for(const t of KI46.concat('int1')){const T=P45[t];if(!T.on)continue;const L=par[t]||[];if(!L.length&&!IM45['o'+t])continue;const im=inst45('o'+t,geoOn46(t),matB45,L.length);L.forEach((p,j)=>{Qb.setFromAxisAngle(UP,p.r*HP);im.setMatrixAt(j,M4b.compose(Vb.set(p.x+.5,p.y0,p.z+.5),Qb,Sb1))});im.instanceMatrix.needsUpdate=true}
+ const S={h0:[],h1:[],v0:[],v1:[]};for(const p of ELEC46){if(!p.T.cable)continue;for(let d=0;d<5;d++){const [a,b,c]=VOIS46[d],q=OCC45.get(cle45(p.x+a,p.L+b,p.z+c));if(!q||!q.T.elec)continue;if(d<4)S[p.on?'h1':'h0'].push([p,Math.atan2(-c,a)]);else S[p.on?'v1':'v0'].push([p,0])}}
+ for(const k in S){const L=S[k];if(!L.length&&!IM45['s'+k])continue;const im=inst45('s'+k,STUB46[k],matB45,L.length);L.forEach(([p,a],j)=>{Qb.setFromAxisAngle(UP,a);im.setMatrixAt(j,M4b.compose(Vb.set(p.x+.5,p.y0,p.z+.5),Qb,Sb1))});im.instanceMatrix.needsUpdate=true}
+ lumMaj45()};
+/* après chaque reconstruction : la liste des pièces électriques, et le courant */
+DU.reB45=()=>{ELEC46=[...new Set(OCC45.values())].filter(p=>p.T.elec);DYN46=ELEC46.some(p=>['pla','cap','min','sol'].includes(p.T.elec==='src'?p.t:p.T.elec));for(const p of ELEC46)if(p.T.asc){p.lift=LIFT46[p.k]||0;p.monte46=true}ETAT46=courant46(performance.now()/1000);vis46()};
+/* ---------- l'interrupteur : le bouton d'action, partagé comme une pièce ---------- */
+USE.allume46=['Allumer',()=>pic.c45_int1];USE.eteint46=['Éteindre',()=>pic.c45_int0];
+const bascule46=k=>{const v=W.b?.[k];if(!v||!peutB45())return;const d=dec45(v),n=(d.t==='int0'?'int1':'int0')+'.'+d.r+'.'+d.c;pose45(k,n);tone(d.t==='int0'?900:620,0,.05,.08,'square');tone(d.t==='int0'?1200:480,.04,.05,.05,'square');try{navigator.vibrate?.(12)}catch(e){}};
+DO.allume46=({q})=>bascule46(q.k);DO.eteint46=({q})=>bascule46(q.k);
+{const p0=DU.pres9;DU.pres9=()=>{if(!IN&&!CT&&!VOY&&ELEC46.length){let b=null,bd=1.25;for(const p of ELEC46){if(p.T.elec!=='int')continue;const d=Math.hypot(p.x+.5-fox.x,p.z+.5-fox.z);if(d<bd&&Math.abs(p.y0-fox.y)<1.2){bd=d;b=p}}if(b)return{k:b.t==='int0'?'allume46':'eteint46',q:{k:b.k},pr:1}}return p0?.()}}
+/* ---------- l'onglet Inventions ---------- */
+const listeE46=()=>['c45_gomme',...KI46.filter(k=>!P45[k].verrou?.()).map(k=>'c45_'+k)];
+CAT.e=['Inventions',listeE46()];
+{const b=$('#btabs'),o=b.onclick;b.onclick=e=>{o?.call(b,e);b.querySelector('[aria-pressed=true]')?.scrollIntoView?.({block:'nearest',inline:'nearest'})}}
+/* ---------- les machines, à chaque image ---------- */
+let arrT46=0,trT46=0;
+{const p0=DU.pas;DU.pas=(dt,t)=>{p0?.(dt,t);if(IN||CT||VOY||!ELEC46.length)return;
+ /* le courant change : plaques, nuit, minuteries, soleil */
+ if(DYN46&&(TC46-=dt)<0){TC46=.12;const s=courant46(t);if(s!==ETAT46){ETAT46=s;vis46()}}
+ /* l'ascenseur monte tant qu'il a du courant, jusqu'à trois étages ou un plafond */
+ for(const p of ELEC46){if(!p.T.asc)continue;let max=0;for(let j=1;j<=3;j++){if(OCC45.has(cle45(p.x,p.L+j,p.z)))break;max=j*BH}const v=LIFT46[p.k]||0,s=p.y0+top45(p.T)+v,dessus=[fox,...DU.A].some(a=>Math.floor(a.x)===p.x&&Math.floor(a.z)===p.z&&Math.abs((a.y||0)-s)<.16);
+  if(dessus&&!p.monte46)TGT46[p.k]=v<max/2?max:0;p.monte46=dessus;const g=p.on?Math.min(TGT46[p.k]||0,max):0,n=v<g?Math.min(g,v+1.1*dt):Math.max(g,v-1.4*dt);LIFT46[p.k]=n;p.lift=n}
+ /* l'arroseur : chaque nouveau jour, il arrose les plantes autour (chez soi) */
+ if(!DU.vis&&(arrT46-=dt)<0){arrT46=2;const A=stat.arr46||={};for(const p of ELEC46){if(p.t!=='arr'||!p.on||A[p.k]===days)continue;A[p.k]=days;const i0=p.z*N+p.x,R=(ring(i0)||[i0]).filter(j=>{const q=W.d[j];return q&&SWAY.has(q.t)&&(q.s<3||q.g<1)});for(const j of R){const q=W.d[j];W.d[j]=DU.arro9?DU.arro9(q,j===R[0],j):q.g<1?{...q,g:1}:{...q,s:q.s+1};pop(j,'d');emit('drop',j%N+.5,(W.c[j].length-UG)*BH+1,((j/N)|0)+.5,4,.7,.6,.15,.7)}if(R.length){dirty=true;save()}}}}}
+/* sur le tapis, le renard avance ; sur le tremplin, il s'envole */
+const libre46=(x,z)=>{const i=at(x,z);if(i<0)return false;if(i===at(fox.x,fox.z))return true;const r=DU.goB45(i,x,z);if(r!==undefined)return r;if(solid(i)||!W.c[i])return false;return floorY(i)<=fox.y+.08};
+{const p0=DU.apresA;DU.apresA=(dt,t)=>{p0?.(dt,t);if(IN||CT||VOY||!ELEC46.length||!fox.gr)return;const C=COL45.get(at(fox.x,fox.z));if(!C)return;
+ for(const p of C){if(!p.on||Math.abs(surf45(p,fox.x,fox.z)-fox.y)>.12)continue;
+  if(p.t==='tap'){const a=p.r*HP,dx=-Math.sin(a)*1.9*dt,dz=-Math.cos(a)*1.9*dt;if(libre46(fox.x+dx+Math.sign(dx)*.27,fox.z))fox.x+=dx;if(libre46(fox.x,fox.z+dz+Math.sign(dz)*.27))fox.z+=dz}
+  if(p.t==='tre'&&t-(p.saut46||-9)>.45){p.saut46=t;fox.vy=11.4;fox.gr=false;tone(260,0,.3,.1,'sine',880);emit('star',fox.x,fox.y+.2,fox.z,6,.9,1.2,.2,.7);try{navigator.vibrate?.(15)}catch(e){}}}}}
+if(window.__manual)Object.assign(DU.T,{courant46:()=>courant46(performance.now()/1000),elec:()=>ELEC46,LIFT46:()=>LIFT46,bascule46});
+/* =====================================================================
+   39 : CHAPITRE 3 — « LE CŒUR DE LUMIÈRE » (4.6).
+   Le Gardien l'avait dit : pour rallumer le Cœur, il faudra une énergie nouvelle et des mains pour bâtir.
+   Étape 15 : une première machine (une source, des câbles, une lumière).
+   Étape 16 : une porte qui s'ouvre quand on marche sur une plaque.
+   Étape 17 : dans l'arène d'Aube, trois pylônes et le Cœur endormi : écouter le Cœur, rejouer sa mélodie.
+   Étape 18 : le Cœur brille, la Brume recule ; le Cristal de Lueur se débloque. À deux, chacun voit les
+   pylônes que l'autre touche.
+   ===================================================================== */
+const PYL46=[[29.3,7.5],[32,8.9],[34.7,7.5]],NOTE46=[523.25,659.25,783.99],SEQ46=[0,2,1,2],COE46=[32,5.5];
+let PROG46=0,CO46=null,ECO46=0;
+const H46=()=>HI29();
+/* ---------- sur l'île : le bandeau et les deux premières étapes ---------- */
+const ETAPE46=()=>{const e=H46().e|0;return e===15?{ic:'c45_eol',t:'Une énergie nouvelle',d:'Pose une éolienne et relie-la à une ampoule avec des câbles (onglet Inventions).'}:e===16?{ic:'c45_pau',t:'Une porte magique',d:'Fais s’ouvrir une porte automatique quand Caramel marche sur une plaque de pression.'}:{ic:'c45_cri',t:'Le Cœur de lumière',d:'Retourne aux ruines d’Aube : le Cœur dort dans l’arène du Gardien.'}};
+{const m0=DU.mis9;DU.mis9=()=>{const e=H46().e|0;if(e>=15&&e<18&&!DU.vis&&!IN&&!CT){const o=ETAPE46();$('#quest').innerHTML=`<i><img ${im(o.ic)} alt=""></i><div><b>${o.t}</b>${o.d}</div>`;DU.misV9=9;return true}return m0()}}
+{const q=$('#quest'),o=q.onclick;q.onclick=e=>{const H=H46();if(DU.misV9===9&&mode==='play'&&!CT&&H.e>=15&&H.e<18){if(H.e===17){toast('Touche ton bateau, puis « Les Terres sauvages ».');return}btab='e';bar();$('#bar').scrollLeft=0;if(dkmin)$('#dkh')?.click();toast(H.e===15?'Éolienne, câbles, ampoule : pose-les côte à côte.':'Plaque, câble, porte automatique : et marche sur la plaque !');return}o?.(e)}}
+let chk46=0;
+{const p0=DU.pas;DU.pas=(dt,t)=>{p0?.(dt,t);if((chk46-=dt)>0||mode!=='play'||DU.vis||IN||CT||VOY)return;chk46=.5;const H=H46(),e=H.e|0;if(e!==15&&e!==16)return;const L=DU.T?.elec?.()||ELEC46;
+ if(e===15&&L.some(p=>p.on&&['amp','spo','col'].includes(p.t))){H.e=16;DU.xp9?.(200,'histoire');save();SFX.yay();setTimeout(()=>win('c45_amp','Ça brille !','Ta première machine marche. Le Gardien avait raison : il faut une énergie nouvelle. Prochaine idée : une porte qui s’ouvre toute seule.'),400);quest()}
+ else if(e===16&&L.some(p=>p.t==='pau'&&p.on)&&L.some(p=>p.t==='pla'&&p.on)){H.e=17;DU.xp9?.(250,'histoire');save();SFX.yay();setTimeout(()=>win('c45_pau','Une porte magique !','Tes mains savent bâtir et inventer. Il est temps de rallumer le Cœur de lumière, dans l’arène d’Aube, au nord des Terres sauvages.'),400);quest()}}}
+/* ---------- l'onglet Histoire ---------- */
+{const h0=DU.histP9;DU.histP9=()=>{const s=h0(),e=H46().e|0;if(e<15)return s;const r=s.replace(/<article style="display:block;opacity:.75"><h3 style="margin:0 0 6px">Chapitre 3 · Le Cœur de lumière<\/h3><p style="margin:0">Bientôt…<\/p><\/article>/,'');
+ const p=e>=18?'Tu as rallumé le Cœur de lumière. La Brume recule, et le Cristal de Lueur t’attend dans l’onglet Inventions.':e===17?'Dans l’arène d’Aube, écoute le Cœur, puis touche les trois pylônes dans le même ordre.':e===16?'Fabrique une porte automatique qui s’ouvre quand tu marches sur une plaque de pression.':'Pose une éolienne et relie-la à une ampoule avec des câbles.';
+ return r+`<article style="display:block"><h3 style="margin:0 0 6px">Chapitre 3 · Le Cœur de lumière ${e>=18?'✓':''}</h3><p style="margin:0">${p}</p></article>${e>=18?'<article style="display:block;opacity:.75"><h3 style="margin:0 0 6px">Chapitre 4</h3><p style="margin:0">Bientôt…</p></article>':''}`}}
+/* ---------- dans l'arène : le Cœur et les pylônes ---------- */
+const cristalG46=()=>mg([P(Cone,'#ffffff',0,.32,0,.3,.64,.3),P(Cone,'#ffffff',0,-.32,0,.3,.64,.3,Math.PI,0,0)]);
+const batir46=()=>{if(!CT||CT.k!=='w'||CT.c46)return;const S=CT.s,G=new T.Group(),y0=hW33(COE46[0],COE46[1]);CT.c46={G,pyl:[],coeur:null,ray:[]};
+ const socle=new T.Mesh(mg([P(Cyl,'#a99f8b',0,.25,0,.95,.5,.95),P(Cyl,'#8b836f',0,.53,0,1.02,.06,1.02),[0,1,2,3,4,5].map(i=>P(rbox(.16,.7,.16,.03),'#b0a693',Math.cos(i*1.047)*.82,.75,Math.sin(i*1.047)*.82))]),monM32);socle.position.set(COE46[0],y0,COE46[1]);G.add(socle);
+ const cm=new T.MeshBasicMaterial({color:'#5e5486'}),c=new T.Mesh(cristalG46(),cm);c.position.set(COE46[0],y0+1.75,COE46[1]);c.scale.setScalar(1.3);G.add(c);CT.c46.coeur=c;
+ const hal=new T.Sprite(new T.SpriteMaterial({map:halo29,color:CYAN46,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));hal.position.copy(c.position);hal.scale.setScalar(4.5);G.add(hal);CT.c46.hal=hal;
+ PYL46.forEach(([x,z],i)=>{const y=hW33(x,z),b=new T.Mesh(mg([P(rbox(.5,1.5,.5,.06),'#b0a693',0,.75,0),P(rbox(.62,.1,.62,.03),'#8b836f',0,1.5,0),P(rbox(.62,.12,.62,.03),'#8b836f',0,.06,0),[0,1,2].map(k=>P(rbox(.012,.3,.012,.004),'#e6c27a',(k-1)*.1,.9,.252))]),monM32);b.position.set(x,y,z);G.add(b);
+  const m=new T.MeshBasicMaterial({color:'#5e5486'}),k=new T.Mesh(cristalG46(),m);k.scale.setScalar(.42);k.position.set(x,y+1.95,z);G.add(k);
+  const r=new T.Mesh(new T.CylinderGeometry(.045,.045,1,8),new T.MeshBasicMaterial({color:CYAN46,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));r.visible=false;G.add(r);
+  CT.c46.pyl.push({x,z,y,k,m,r,t:-9});OBW33.push([x,z,.55])});
+ OBW33.push([COE46[0],COE46[1],1.05]);S.add(G);if((H46().e|0)>=18)allume46(1)};
+/* la lumière : un pylône qui chante, ou le Cœur rallumé pour de bon */
+const chante46=(i,ext)=>{const P=CT?.c46?.pyl[i];if(!P)return;P.t=performance.now()/1000;tone(NOTE46[i],0,.7,.1,'triangle');tone(NOTE46[i]*2,0,.4,.03,'sine');if(!ext)for(const q of amisW36())dis(q,'wpy',i)};
+const allume46=d=>{const C=CT?.c46;if(!C)return;C.lit=1;for(const P of C.pyl){const a=new T.Vector3(P.x,P.y+1.95,P.z),b=C.coeur.position,m=a.clone().add(b).multiplyScalar(.5);P.r.position.copy(m);P.r.scale.set(1,a.distanceTo(b),1);P.r.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());P.r.visible=true;P.r.material.opacity=d?.55:0}};
+{const m0=DU.mondeW9;DU.mondeW9=(dt,t)=>{m0?.(dt,t);const C=CT?.c46;if(!C){if((H46().e|0)>=17)batir46();return}
+ const lit=C.lit;C.coeur.rotation.y+=dt*(lit?1.2:.25);C.coeur.position.y=hW33(COE46[0],COE46[1])+1.75+Math.sin(t*1.3)*.08;C.coeur.material.color.set(lit?CYAN46:'#5e5486');C.hal.material.opacity=lit?.45+Math.sin(t*2)*.08:Math.max(0,C.hal.material.opacity-dt);
+ for(const P of C.pyl){const k=Math.max(0,1-(t-P.t)*1.6);P.k.rotation.y+=dt*(lit?1.5:.4);P.m.color.set(lit||k>0?CYAN46:'#5e5486');P.k.scale.setScalar(.42*(1+k*.25));if(lit&&P.r.visible)P.r.material.opacity=Math.min(.55,P.r.material.opacity+dt*.6)}}}
+/* écouter le Cœur : la mélodie, et chaque pylône s'allume à son tour */
+const ecoute46=()=>{if(ECO46)return;ECO46=1;PROG46=0;SEQ46.forEach((i,k)=>setTimeout(()=>{chante46(i,1)},400+k*700));setTimeout(()=>{ECO46=0;toast('Touche les trois pylônes dans le même ordre.')},400+SEQ46.length*700)};
+const touche46=(i,ext)=>{chante46(i,ext);if(ECO46||CT?.c46?.lit)return;if(SEQ46[PROG46]===i){PROG46++;if(PROG46>=SEQ46.length){PROG46=0;setTimeout(()=>reussi46(ext),500)}}else{PROG46=SEQ46[0]===i?1:0;if(!ext){setTimeout(()=>tone(196,0,.3,.07,'sine',150),350);toast('Pas tout à fait… Écoute encore le Cœur.')}}};
+H9.wpy=(q,i)=>{if(CT?.k==='w'&&Number.isInteger(i)&&i>=0&&i<3)touche46(i,1)};
+const reussi46=ext=>{const C=CT?.c46;if(!C||C.lit)return;const H=H46(),x=COE46[0],z=COE46[1],y=hW33(x,z);
+ cine29([{cam:[x+3.5,y+3.2,z+8.5,x,y+1.6,z],d:1.6,ns:1},{f:()=>{allume46(0);[523,659,784,1047].forEach((f,k)=>{tone(f,k*.15,1.4,.07,'triangle');tone(f/2,k*.15,1.2,.04)});for(let k=0;k<26;k++)lueur34(x+rnd(-2.5,2.5),y+rnd(1,4),z+rnd(-2.5,2.5),0);onde34(x,y+.2,z,10)},w:2.2},
+  {dit:['Le Gardien d’Aube','r_boisc','Le Cœur… il bat de nouveau. Tu l’as rallumé avec tes propres inventions.']},{dit:['Le Gardien d’Aube','r_boisc','Écoute : la Brume recule. Les Lueurs vont revenir, une à une, sur toutes les îles.']},
+  {dit:['Le Gardien d’Aube','r_boisc','Prends ce cristal. Il porte la lumière du Cœur : chez toi, il alimentera tes machines pour toujours.']},
+  {f:()=>{if((H.e|0)===17){H.e=18;stat.cri46=1;earn(500);DU.xp9?.(800,'histoire');titre18('lumiere');CAT.e[1]=listeE46()}save();emit('star',fox.x,fox.y+1,fox.z,24,1.4,2,.26,1.2)}}],
+  ()=>{cityUI();if(stat.vu46)return;stat.vu46=1;save();win('c45_cri','Chapitre 3 terminé !','Le Cœur de lumière brille de nouveau. Tu reçois le Cristal de Lueur (onglet Inventions), 500 noisettes et le titre « Cœur de lumière ».')})};
+TIT18.lumiere='Cœur de lumière';
+/* le bandeau et la flèche des Terres sauvages */
+{const b0=DU.butW9;DU.butW9=()=>{const o=b0?.(),e=H46().e|0;if(o&&o.ic!=='r_boisc')return o;return e===17?{ic:'c45_cri',t:'Chapitre 3 · Le Cœur de lumière',d:'Dans l’arène, écoute le Cœur, puis touche les pylônes dans le même ordre.'}:e>=18?{ic:'c45_cri',t:'Les Terres sauvages',d:'Le Cœur de lumière brille de nouveau. La Brume recule, grâce à toi.'}:o}}
+{const c0=DU.cibleW9;DU.cibleW9=()=>{const r=c0?.();if(r)return r;if((H46().e|0)===17&&mode==='play'&&!CT?.c46?.lit&&Math.hypot(COE46[0]-fox.x,COE46[1]-fox.z)>4)return{x:COE46[0],z:COE46[1],y:hW33(COE46[0],COE46[1])+2.4};return null}}
+USE.coeur46=['Écouter le Cœur',()=>pic.c45_cri];DO.coeur46=()=>ecoute46();
+USE.pyl46=['Toucher le pylône',()=>pic.c45_cri];DO.pyl46=({q})=>touche46(q.i);
+{const a0=DU.actW9;DU.actW9=()=>{const L=a0?.()||[],C=CT?.c46;if(!C||C.lit)return L;if(Math.hypot(COE46[0]-fox.x,COE46[1]-fox.z)<2.3)L.push({k:'coeur46',q:{}});C.pyl.forEach((P,i)=>{if(Math.hypot(P.x-fox.x,P.z-fox.z)<1.4)L.push({k:'pyl46',q:{i}})});return L}}
+{const e0=DU.entreW9;DU.entreW9=()=>{e0?.();PROG46=0;ECO46=0;if((H46().e|0)>=17)setTimeout(batir46,50)}}
+if(window.__manual)Object.assign(DU.T,{touche46,ecoute46,reussi46,batir46,C46:()=>CT?.c46,PROG46:()=>PROG46});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
