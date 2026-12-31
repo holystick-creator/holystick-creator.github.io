@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='6fcdc4cca48c';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='8c49193b6d41';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -6999,7 +6999,6 @@ const batirW33=()=>{if(monW33)return monW33;const C=new T.Scene();C.fog=new T.Fo
  /* les ruines d'Aube : piliers, arches cassées, blocs tombés */
  const PI=[[27.5,11.5,2.6],[36.5,11.5,2.2],[27,18.5,1.4],[37.2,18,2.9],[24.5,14.5,.9],[39.6,14.8,1.6],[29,21.5,1.1],[35.4,21.8,2.3]];
  PI.forEach(([x,z,h],i)=>{const y=hW33(x,z);dec.push(P(rbox(.72,h,.72,.06),'#b0a693',x,y+h/2,z,1,1,1,0,i*.4,i%2?.05:-.04),P(rbox(.88,.18,.88,.05),'#9a907e',x,y+h+.06,z,1,1,1,0,i*.4,0),P(rbox(.88,.16,.88,.05),'#9a907e',x,y+.08,z,1,1,1,0,i*.4,0),P(Sph,'#7a9c5b',x+.1,y+h+.18,z,.36,.08,.34));ob(x,z,.55)});
- dec.push(P(rbox(9.6,.5,.75,.06),'#b0a693',32,hW33(32,11.5)+2.85,11.5,1,1,1,0,0,.02));
  [[30,16,.6],[34.5,13,.9],[25.5,19.5,.4],[38.5,20.4,1.2]].forEach(([x,z,ry],i)=>{const y=hW33(x,z);dec.push(P(rbox(1.2,.4,.8,.08),'#a49b8c',x,y+.2,z,1,1,1,.08,ry,.15));ob(x,z,.6)});
  /* le camp : tente, feu, caisses, ponton et bateau */
  const yC=hW33(32,50);
@@ -7220,7 +7219,7 @@ TIT18.vaillant='Cœur vaillant';
 document.head.insertAdjacentHTML('beforeend',`<style>.dg31.ec35{color:#c58cff;font-size:19px}
 #boss35{position:absolute;left:50%;top:calc(var(--st) + 178px);transform:translateX(-50%);width:min(74vw,420px);display:none;text-align:center;font:700 15px/1.2 DynaPuff,Fredoka,sans-serif;color:#fff6ea;text-shadow:0 2px 0 #3a2f45}
 #boss35 .b{height:14px;margin-top:5px;border-radius:9px;background:#3a2f45cc;overflow:hidden;position:relative;box-shadow:0 3px 0 #2a2236}#boss35 .b i{position:absolute;inset:2px;width:calc(100% - 4px);background:linear-gradient(#e0b0ff,#9d5cff);border-radius:7px;transition:width .3s}
-#boss35.on{display:block;animation:pp .45s cubic-bezier(.3,1.5,.5,1)}#boss35.sonne .b i{background:linear-gradient(#bfe8ff,#5fb8ff)}
+#boss35.on{display:block;animation:pp .45s cubic-bezier(.3,1.5,.5,1)}body.w33 #toast{top:calc(var(--st) + 186px)!important}body.w33.boss35 #toast{top:calc(var(--st) + 236px)!important}#boss35.sonne .b i{background:linear-gradient(#bfe8ff,#5fb8ff)}
 
 </style>`);
 const BOE35=document.createElement('div');BOE35.id='boss35';BOE35.setAttribute('role','status');BOE35.innerHTML='Le Gardien de la Brume<div class="b"><i></i></div>';$('#hud').append(BOE35);
@@ -7263,9 +7262,9 @@ const espritM35=new T.MeshLambertMaterial({color:'#c4e2ff',emissive:'#4f9dff',em
 const espritG35=new T.MeshBasicMaterial({color:'#e8f8ff',fog:false}),espritC35=new T.MeshLambertMaterial({color:'#bfe8ff',emissive:'#3fa0ff',emissiveIntensity:.7,transparent:true,opacity:.9});
 const libere35=o=>o.traverse(q=>{if(q.isMesh){q.material=q.material===glowM32?espritG35:q.material===cristM32?espritC35:espritM35}if(q.isSprite)q.material.color.set(q.material.map===halo29?'#7fc4ff':'#cfe6ff')});
 const nB35=(st,libre)=>{const o=gardien32(),y=hW33(32,2.6);o.position.set(32,y,2.6);CT.s.add(o);if(libre)libere35(o);B35={o,x:32,z:2.6,y,ry:0,hp:900,hpM:900,st,t:0,cd:2,fl:0,n:0,ph:1,sv:1};return B35};
-const bossFin35=()=>{BOE35.classList.remove('on','sonne');PLU35.splice(0).forEach(p=>{p.r.parent?.remove(p.r);p.c?.parent?.remove(p.c)})};
+const bossFin35=()=>{BOE35.classList.remove('on','sonne');document.body.classList.remove('boss35');PLU35.splice(0).forEach(p=>{p.r.parent?.remove(p.r);p.c?.parent?.remove(p.c)})};
 const entreArene35=()=>{if(B35||KO34)return;nB35('intro');B35.o.scale.setScalar(.25);const y=hW33(32,4.5);
- cine29([{cam:[32,y+3.4,12.4,32,y+2.4,3],d:1.8,ns:1},{w:2.6},{f:()=>{titre('Le Gardien de la Brume','Le gardien de la cité d’Aube');tone(65,0,1.4,.2,'sawtooth',45);tone(98,.1,1.2,.12,'triangle',70);SEC34=.9;buzz(120)},w:2.4}],()=>{if(!B35)return;B35.st='garde';B35.t=0;B35.cd=1.4;BOE35.classList.add('on');majB35();cityUI()})};
+ cine29([{cam:[32,y+3.4,12.4,32,y+2.4,3],d:1.8,ns:1},{w:2.6},{f:()=>{titre('Le Gardien de la Brume','Le gardien de la cité d’Aube');tone(65,0,1.4,.2,'sawtooth',45);tone(98,.1,1.2,.12,'triangle',70);SEC34=.9;buzz(120)},w:2.4}],()=>{if(!B35)return;B35.st='garde';B35.t=0;B35.cd=1.4;BOE35.classList.add('on');document.body.classList.add('boss35');majB35();cityUI()})};
 const majB35=()=>{if(!B35)return;BOE35.querySelector('i').style.width=`calc(${Math.max(0,B35.hp/B35.hpM)*100}% - 4px)`;BOE35.classList.toggle('sonne',B35.st==='sonne')};
 const hitB35=(dm,cr,dx,dz,f)=>{const B=B35;if(!B||['intro','mort','libre'].includes(B.st))return;const k=B.st==='sonne'?2.2:1;B.hp-=dm*(k-1);B.hp-=dm;B.fl=.1;if(k>1)dg31(Math.round(dm*(k-1)),B.x,B.y+3.2,B.z,1);majB35();if(B.hp<=0){B.hp=0;victoire35()}};
 const pasB35=(dt,t)=>{const B=B35;if(!B)return;const o=B.o,p=o.userData.p;B.t+=dt;B.cd-=dt;B.fl=Math.max(0,B.fl-dt);
@@ -7295,7 +7294,7 @@ const pasB35=(dt,t)=>{const B=B35;if(!B)return;const o=B.o,p=o.userData.p;B.t+=d
  {const a=fox.x-B.x,b=fox.z-B.z,l=Math.hypot(a,b);if(l<2.1&&l>.01){const nx=B.x+a/l*2.1,nz=B.z+b/l*2.1;if(libreW33(nx,nz)){fox.x=nx;fox.z=nz}}}
  o.position.set(B.x,B.y=hW33(B.x,B.z),B.z);o.rotation.y=B.ry;const w=Math.sin(B.n)*.4;p.pattes[0].rotation.x=w;p.pattes[3].rotation.x=w;p.pattes[1].rotation.x=-w;p.pattes[2].rotation.x=-w;if(B.st==='prep_pie'||B.st==='appel'){p.pattes[0].rotation.x=-.6;p.pattes[1].rotation.x=-.6}
  if(B.fl>0){if(!B.fM){B.fM=[];o.traverse(q=>{if(q.isMesh&&q.material===monM32){B.fM.push(q);q.material=flashM34}})}}else if(B.fM){B.fM.forEach(q=>q.material=monM32);B.fM=null}};
-const victoire35=()=>{const B=B35;if(!B||B.st==='mort')return;B.st='mort';B.t=0;BOE35.classList.remove('on');PLU35.splice(0).forEach(p=>{p.r.parent?.remove(p.r);p.c?.parent?.remove(p.c)});for(const m of MON34)if(m.ar35&&!m.mort)meurt34(m);
+const victoire35=()=>{const B=B35;if(!B||B.st==='mort')return;B.st='mort';B.t=0;BOE35.classList.remove('on');document.body.classList.remove('boss35');PLU35.splice(0).forEach(p=>{p.r.parent?.remove(p.r);p.c?.parent?.remove(p.c)});for(const m of MON34)if(m.ar35&&!m.mort)meurt34(m);
  const H=HI29(),W=HW35(),x=B.x,z=B.z,y=B.y;tone(65,0,1.6,.2,'sawtooth',40);SEC34=1;
  cine29([{cam:[x+5.5,y+3.4,z+8.5,x,y+2.6,z],d:2,ns:1},{f:()=>{brume34(x,y+2,z,46,3,1.2,1.4,2);B.o.rotation.x=0},w:1.2},
   {f:()=>{libere35(B.o);B.st='libre';[523,659,784,1047,1319].forEach((f,i)=>{tone(f,i*.18,1.2,.07,'triangle');tone(f/2,i*.18,1,.04)});for(let i=0;i<30;i++)lueur34(x+rnd(-2,2),y+rnd(1,4),z+rnd(-2,2),0)},w:2},
