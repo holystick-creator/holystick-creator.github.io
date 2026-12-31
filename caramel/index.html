@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='8c49193b6d41';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='1b73a86fd1c3';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -4330,7 +4330,7 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='4.4',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='4.4.1',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,7 +4372,7 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['boat','Les Terres sauvages','Chapitre 2 : prends ton bateau vers le nord. Une lande, un bois mort, des falaises et les ruines d’Aube t’attendent.','4.4'],['r_eclat','Les Brumeux','Quatre créatures de la Brume. Elles préviennent avant de frapper : touche le bouton bleu pour esquiver. Battues, elles libèrent une lueur qui te soigne.','4.4'],['r_boisc','Le Gardien de la Brume','Le premier boss : esquive ses charges, et vise son cœur quand il est sonné.','4.4'],['w_aube','La Lame d’Aube','Une nouvelle arme à forger. Et la vue FPS marche aussi dans les Terres sauvages.','4.4'],['lueur29','L’histoire commence','Une brume grise monte à l’horizon et une Lueur s’échoue sur ta plage… Vis le prologue, puis le chapitre 1 : « La forge des Lueurs ».','4.2'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience : des niveaux, des points et quatorze compétences qui changent vraiment le jeu. Touche le badge à côté de ton renard.','4.2'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Glisse le doigt pour regarder, touche l’écran pour agir.','4.2'],['forge30','La forge','Rallume-la avec Barnabé, puis forge des épées, des lances, des marteaux et des armures avec tes minerais.','4.3'],['w_epeec','Le combat','Près d’une cible, le bouton épée apparaît : trois coups d’affilée, le dernier frappe plus fort. Tes armures se voient sur ton renard et te donnent des stats.','4.3']];
+const NEUF9=[['d_coeur','Les Terres sauvages à deux','Pars avec un ami : vous voyez les mêmes Brumeux, vous les battez ensemble, et chacun gagne sa part. Le Gardien se bat à deux aussi, même pour aider un ami.','4.4.1'],['boat','Les Terres sauvages','Chapitre 2 : prends ton bateau vers le nord. Une lande, un bois mort, des falaises et les ruines d’Aube t’attendent.','4.4'],['r_eclat','Les Brumeux','Quatre créatures de la Brume. Elles préviennent avant de frapper : touche le bouton bleu pour esquiver. Battues, elles libèrent une lueur qui te soigne.','4.4'],['r_boisc','Le Gardien de la Brume','Le premier boss : esquive ses charges, et vise son cœur quand il est sonné.','4.4'],['w_aube','La Lame d’Aube','Une nouvelle arme à forger. Et la vue FPS marche aussi dans les Terres sauvages.','4.4'],['lueur29','L’histoire commence','Une brume grise monte à l’horizon et une Lueur s’échoue sur ta plage… Vis le prologue, puis le chapitre 1 : « La forge des Lueurs ».','4.2'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience : des niveaux, des points et quatorze compétences qui changent vraiment le jeu. Touche le badge à côté de ton renard.','4.2'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Glisse le doigt pour regarder, touche l’écran pour agir.','4.2'],['forge30','La forge','Rallume-la avec Barnabé, puis forge des épées, des lances, des marteaux et des armures avec tes minerais.','4.3'],['w_epeec','Le combat','Près d’une cible, le bouton épée apparaît : trois coups d’affilée, le dernier frappe plus fort. Tes armures se voient sur ton renard et te donnent des stats.','4.3']];
 const nv9=s=>String(s||0).split('.').reduce((t,x,i)=>t+(+x||0)*([1e4,100,1][i]||0),0);const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.filter(q=>!q[3]||!v||nv9(q[3])>nv9(v)).map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
@@ -4425,15 +4425,15 @@ const ackS=()=>{let o;for(const q of DU.P.values())if(q.nci)(o||={})[q.peer]=[q.
 /* ma position, en entiers ; renvoyée telle quelle quand rien ne bouge */
 let posD=null,posK='',gesN=0,gesO=null,gesE;
 const posE=()=>{const f=fox,R=v=>Math.round(v*100),w=!IN&&!CT&&(()=>{const i=at(f.x,f.z);return i<0||W.c[i]===''||topT(i)==='e'})(),b=(f.gr?1:0)|(f.roll?2:0)|(f.sleep?4:0)|(w?8:0)|(f.seat?16:0)|(sad()?32:0)|((mode!=='play'&&mode!=='photo'&&mode!=='fish')||edit||DU.ecrit?64:0)|(f.gone?128:0)|(DU.mv?.bul?256:0)|(f.joyT>0?512:0)|(DU.ecrit?1024:0)|(mode==='fish'?2048:0)|(mode==='photo'?4096:0),L=[R(f.x),R(f.y),R(f.z),R(Math.atan2(Math.sin(f.ry),Math.cos(f.ry))),Math.round(f.mv*10),b],k=L.join();if(k!==posK){posK=k;posD=[Math.round(performance.now()),...L]}return posD};
-const CH9=['v','id','n','a','e','tt','lv','b','cz','t','p','g','d','w','j','s','k'];
+const CH9=['v','id','n','a','e','tt','lv','he','m','b','cz','t','p','g','d','w','j','s','k'];
 const etatE=t=>{const A=AM(),n=DU.P.size;if(fox.ge!==gesO){gesO=fox.ge;gesN++;gesE=[gesO?gesO.k:'',gesN,gesO?Math.round(gesO.d*10):0]}
- return{v:DV9,id:A.id,n:A.n||'',a:tenue9(),e:lieu9(),tt:stat.ti18||undefined,lv:DU.lv9?.()||undefined,b:document.hidden?1:undefined,cz:window.DecompressionStream?1:undefined,t:n?Math.floor(t/2500):undefined,p:n&&DU.ens?posE():undefined,g:n&&DU.ens?gesE:undefined,d:DU.dos||DU.deg?[DU.dos||'',DU.deg||'']:undefined,w:DU.inv.size?DU.mondeE?.():undefined,j:DU.jeuE?.(),s:n?filS():undefined,k:n?ackS():undefined}};
+ return{v:DV9,id:A.id,n:A.n||'',a:tenue9(),e:lieu9(),tt:stat.ti18||undefined,lv:DU.lv9?.()||undefined,he:(stat.hi29?.e|0)||undefined,m:DU.monE?.(),b:document.hidden?1:undefined,cz:window.DecompressionStream?1:undefined,t:n?Math.floor(t/2500):undefined,p:n&&DU.ens?posE():undefined,g:n&&DU.ens?gesE:undefined,d:DU.dos||DU.deg?[DU.dos||'',DU.deg||'']:undefined,w:DU.inv.size?DU.mondeE?.():undefined,j:DU.jeuE?.(),s:n?filS():undefined,k:n?ackS():undefined}};
 const emet=f=>{const r=DU.r,t=performance.now(),cache=AM().off&&!DU.vis&&!DU.inv.size;DU.D?.envoie(t,f,cache);if(!r||!DU.co)return;if(cache){if(der9.v){const d={};for(const k of CH9)if(der9[k]!==undefined)d[k]=null;der9={};r.presence(d).catch(()=>{})}return}
  const gap=!DU.P.size?900:urg||[...DU.P.values()].some(q=>q.out.length)?38:66;if(!f&&t-te9<gap)return;const o=etatE(t),d={};let m=0;for(const k of CH9){const v=o[k],j=v===undefined?undefined:JSON.stringify(v);if(j!==der9[k]){d[k]=v===undefined?null:v;der9[k]=j;m++}}
  if(!m)return;te9=t;urg=0;r.presence(d).catch(()=>{der9={}})};
 const recoit=p=>{const o=p.presence||{},n=performance.now();let q=DU.P.get(p.peer);if(!q){if(DU.P.size>11)return;q=DU.F.get(p.peer)||neufQ(p.peer);DU.F.delete(p.peer);q.parti=0;q.via=p.via||0;DU.P.set(p.peer,q)}
  if(o.v===undefined){q.muet=1;return}q.muet=0;q.vieux=o.v!==DV9;if(q.vieux)return;if(o.t!==q.t9){q.t9=o.t;q.vu=n}q.zz=!!o.b;q.cz=!!o.cz;
- const id=mot(o.id,16);const K=JSON.stringify([o.a,o.n]);if(K!==q.K){q.K=K;q.n=propre(o.n,14);q.a=tenueOK(o.a);q.neuf=1}q.e=mot(o.e,40)||'a';q.tt=mot(o.tt,12)||'';q.lv=nb(o.lv,0,99,0)|0;
+ const id=mot(o.id,16);const K=JSON.stringify([o.a,o.n]);if(K!==q.K){q.K=K;q.n=propre(o.n,14);q.a=tenueOK(o.a);q.neuf=1}q.e=mot(o.e,40)||'a';q.tt=mot(o.tt,12)||'';q.lv=nb(o.lv,0,99,0)|0;q.he=nb(o.he,0,99,0)|0;if(o.m&&typeof o.m==='object')DU.recM?.(q,o.m);
  const moi=moiQ(q);if(Array.isArray(o.k?.[moi])){const [c,a]=o.k[moi];if(c===q.nc)while(q.out.length&&q.out[0].n<=a)q.out.shift()}
  if(Array.isArray(o.p)){const L=Array.isArray(o.p[0])?o.p.slice(0,14):[o.p];q.vu=n;if(L.at(-1)?.[0]<q.pt-4e3)q.pt=undefined;for(const x of L)if(Array.isArray(x)&&!(x[0]<=q.pt)){q.pt=x[0];DU.recP?.(q,x)}}if(Array.isArray(o.g)&&o.g[1]!==q.gn){const v=q.gn===undefined;q.gn=o.g[1];q.ga=[GES[o.g[0]]?o.g[0]:'',nb(o.g[2],0,9999)/10,v];q.gq=n+(q.del||150)}
  q.d=Array.isArray(o.d)?[mot(o.d[0],40),mot(o.d[1])]:null;q.j=o.j;if(o.w)DU.recW?.(q,o.w);lit(q,o.s?.[moi]);
@@ -4643,6 +4643,7 @@ let suitT=0;const suitLieu=dt=>{const p=DU.suis?.p||DU.dos,q=p&&DU.P.get(p);if(!
 const rejoindre=q=>{const e=q.e.split('/'),moi=lieu9();if(q.e===moi){if(q.act)sautA(q);return 1}if(mode!=='play'||VOY)return 0;const meme=e[1]===ile9();
  if(e[0]==='i'&&meme){if(CT){veil('',()=>{quitCity();const i=poseMoi(q.act?.x??11.5,q.act?.z??16.5,0)},()=>{});return 1}if(IN){veil('',leave);return 1}}
  if(e[0]==='m'&&meme&&!CT){const h=()=>homes.find(h=>h.i===+e[2])||DU.lieuX9?.(e[2]);if(IN){veil('',()=>{leave();dirty=false;draw();env();const k=h();if(k)enter(k)});return 1}if(h()){veil('',()=>enter(h()));return 1}}
+ if(e[0]==='w'&&e.length<2&&CT?.k!=='w'&&!VOY){DU.partirW9?.();return 1}
  if((e[0]==='v'||e[0]==='e')&&e.length<2&&!CT&&(DU.vis?.moi.ct||ct).arr&&(e[0]==='v'||(DU.vis?.moi.ct||ct).e?.arr)){veil(e[0]==='v'?'En route pour Port-Châtaigne…':'Vers les étoiles…',()=>e[0]==='v'?goCity(32,47):goEto());return 1}
  if(e[0]==='v'&&IN&&CT&&!CT.k&&e.length<2){veil('',leave);return 1}
  if((e[0]==='i'||e[0]==='m')&&!meme&&!DU.vis&&e[1]===q.id){demander(q);return 1}
@@ -7060,7 +7061,8 @@ DU.quitW=()=>{if(CT?.k!=='w')return;document.body.classList.remove('w33');scene.
 const partirW33=()=>veil('Cap au nord, vers les Terres sauvages…',()=>{if(VOY)finVoy();else if(CT)quitCity();allerW33();save()},()=>{DU.arriveW9?.()});
 const rentrerW33=()=>veil('Retour à la maison…',()=>{quitCity()},()=>{});
 /* le bateau propose la nouvelle destination dès que l'histoire y mène */
-{const b0=DU.bal9;DU.bal9=()=>[...((stat.hi29?.e|0)>=10&&!DU.vis?[['Les Terres sauvages',()=>partirW33()]]:[]),...(b0?.()||[])]}
+{const b0=DU.bal9;DU.bal9=()=>[...((stat.hi29?.e|0)>=10?[['Les Terres sauvages',()=>partirW33()]]:[]),...(b0?.()||[])]}
+DU.partirW9=()=>partirW33();
 /* ---------- les actions sur place ---------- */
 USE.feuW33=['Se reposer',()=>pic.feu||pic.renard];USE.batW33=['Rentrer',()=>pic.boat];
 DO.feuW33=()=>{DU.reposW9?.();fox.joyT=2;emit('heart',fox.x,fox.y+1.2,fox.z,4,.6,1,.22,1);SFX.grow?.()};
@@ -7113,7 +7115,11 @@ const sol34=(x,z)=>hW33(x,z);
 const nait34=(k,x,z)=>{const Y=MT34[k],o=MK32[k]();o.position.set(x,sol34(x,z),z);CT.s.add(o);
  const bar=new T.Group(),bg=new T.Mesh(new T.PlaneGeometry(.9,.1),new T.MeshBasicMaterial({color:'#3a2f45',transparent:true,opacity:.75,depthTest:false})),fi=new T.Mesh(new T.PlaneGeometry(.86,.06),new T.MeshBasicMaterial({color:'#ff8fa3',depthTest:false}));fi.position.z=.001;fi.geometry.translate(.43,0,0);fi.position.x=-.43;bar.add(bg,fi);bar.renderOrder=60;bg.renderOrder=60;fi.renderOrder=61;bar.visible=false;CT.s.add(bar);
  const m={k,T:Y,o,bar,fi,x,z,y:o.position.y,ry:rnd(6.28),hp:Y.hp,st:'repos',t:rnd(2),hx:x,hz:z,vx:0,vz:0,cd:0,fl:0,ph:rnd(6.28),mort:0,vy:0,alt:Y.vol?2.3:0};MON34.push(m);return m};
-const peuple34=()=>{for(const m of MON34){m.o.parent?.remove(m.o);m.bar.parent?.remove(m.bar)}MON34=[];for(const [z,k,n,hx,hz] of PEUPLE34)for(let i=0;i<n;i++){const a=i/n*6.283+rnd(.5),r=n>1?1.2:0;nait34(k,hx+Math.cos(a)*r,hz+Math.sin(a)*r).zo=z}};
+let IDM34=100;
+const peuple34=()=>{for(const m of MON34){m.o.parent?.remove(m.o);m.bar.parent?.remove(m.bar)}MON34=[];let s=0;for(const [z,k,n,hx,hz] of PEUPLE34)for(let i=0;i<n;i++){const a=i/n*6.283+rnd(.5),r=n>1?1.2:0,m=nait34(k,hx+Math.cos(a)*r,hz+Math.sin(a)*r);m.zo=z;m.id=s++}};
+/* les joueurs que les créatures peuvent viser : moi, et les amis venus avec moi */
+const joueurs34=()=>{const L=[];if(actif34())L.push({x:fox.x,z:fox.z,y:fox.y,ok:1,moi:1});for(const p of DU.ciblesW9?.()||[])L.push(p);return L};
+const cibleM34=m=>{let b=null,bd=1e9;for(const p of joueurs34()){const d=Math.hypot(p.x-m.x,p.z-m.z);if(d<bd){bd=d;b=p}}return b?{x:b.x,z:b.z,ok:1,d:bd,moi:b.moi}:{x:fox.x,z:fox.z,ok:0,d:Math.hypot(fox.x-m.x,fox.z-m.z)}};
 /* ---------- la vie de chaque créature ---------- */
 const va34=(m,tx,tz,v,dt)=>{const dx=tx-m.x,dz=tz-m.z,d=Math.hypot(dx,dz);if(d<.05)return d;const s=Math.min(d,v*dt),nx=m.x+dx/d*s,nz=m.z+dz/d*s;if(libreM34(nx,m.z,m))m.x=nx;if(libreM34(m.x,nz,m))m.z=nz;m.ry=turn(m.ry,Math.atan2(dx,dz),1-Math.exp(-8*dt));return d};
 const libreM34=(x,z,m)=>{const dx=x-WC33,dz=z-WC33;if(Math.hypot(dx,dz)>rW33(Math.atan2(dz,dx))-1.2)return false;if(DU.porteW33?.()&&z<12.3&&z>10.6&&Math.abs(x-32)<5)return false;if(m.T.vol&&m.alt>1)return true;for(const q of OBW33){const a=x-q[0],b=z-q[1];if(a*a+b*b<(q[2]+m.T.r*.6)**2&&a*a+b*b<(m.x-q[0])**2+(m.z-q[1])**2)return false}return true};
@@ -7121,16 +7127,16 @@ const touche34=(x,z,r,dg,m)=>{const dx=fox.x-x,dz=fox.z-z,d=Math.hypot(dx,dz);if
 const actif34=()=>mode==='play'&&!KO34&&CT?.k==='w'&&!edit;
 const pasM34=(m,dt,t)=>{const T=m.T;
  if(m.mort){m.mort+=dt;const u=Math.min(1,m.mort/1.1);m.o.scale.setScalar(Math.max(.01,1-u*u));m.o.position.y=m.y+u*1.2+m.alt;m.o.rotation.y+=dt*6;if(Math.random()<dt*30)brume34(m.x,m.y+T.h*.5+u,m.z,1,T.r*2,.5,.4+T.r*.6,1);if(u>=1&&m.o.parent){m.o.parent.remove(m.o);m.bar.visible=false}
-  if(m.mort>48&&Math.hypot(fox.x-m.hx,fox.z-m.hz)>16&&!m.unique){const n=nait34(m.k,m.hx,m.hz);n.zo=m.zo;MON34.splice(MON34.indexOf(m),1)}return}
- {const dv=Math.hypot(fox.x-m.x,fox.z-m.z);m.o.visible=dv<34||fb27>.5&&dv<40;if(dv>42&&m.st==='repos'){m.bar.visible=false;return}}
+  if(m.mort>48&&!DU.miroirOn9?.()&&!joueurs34().some(p=>Math.hypot(p.x-m.hx,p.z-m.hz)<16)&&!m.unique){const n=nait34(m.k,m.hx,m.hz);n.zo=m.zo;n.id=m.id;MON34.splice(MON34.indexOf(m),1)}return}
+ const C=cibleM34(m);{const dv=Math.hypot(fox.x-m.x,fox.z-m.z);m.o.visible=dv<34||fb27>.5&&dv<40;if(dv>42&&C.d>42&&m.st==='repos'){m.bar.visible=false;return}}
  m.t+=dt;m.cd-=dt;m.fl=Math.max(0,m.fl-dt);
  if(m.vx||m.vz){const nx=m.x+m.vx*dt,nz=m.z+m.vz*dt;if(libreM34(nx,m.z,m))m.x=nx;if(libreM34(m.x,nz,m))m.z=nz;const f=Math.exp(-7*dt);m.vx*=f;m.vz*=f;if(Math.abs(m.vx)+Math.abs(m.vz)<.05)m.vx=m.vz=0}
- const dx=fox.x-m.x,dz=fox.z-m.z,d=Math.hypot(dx,dz),act=actif34(),loin=Math.hypot(m.x-m.hx,m.z-m.hz);let mv=0,alt=T.vol?2.3:0;
+ const dx=C.x-m.x,dz=C.z-m.z,d=Math.hypot(dx,dz),act=!!C.ok,loin=Math.hypot(m.x-m.hx,m.z-m.hz);let mv=0,alt=T.vol?2.3:0;
  if(m.st==='repos'){if(!m.c||m.t>4.5||Math.hypot(m.c[0]-m.x,m.c[1]-m.z)<.3){m.c=[m.hx+rnd(-3,3),m.hz+rnd(-3,3)];m.t=0}if(m.t>1.2)mv=va34(m,m.c[0],m.c[1],T.v*.55,dt)>.3?.5:0;if(act&&d<T.ag&&loin<14){m.st='alerte';m.t=0;emit('exc',m.x,m.y+T.h+.5+(T.vol?m.alt:0),m.z,1,0,.3,.55,1.2);cri34(m)}}
  else if(m.st==='alerte'){m.ry=turn(m.ry,Math.atan2(dx,dz),1-Math.exp(-10*dt));if(m.t>.5)m.st='chasse'}
- else if(m.st==='chasse'){if(!act||d>T.ag*2.3||loin>17){m.st='retour';m.t=0}else{let tx=fox.x,tz=fox.z;if(m.k==='loup'&&d<T.ar+2.4){const a=Math.atan2(-dx,-dz)+(m.ph%2>1?1:-1)*.9;tx=fox.x+Math.sin(a)*(T.ar+.3);tz=fox.z+Math.cos(a)*(T.ar+.3)}
-  if(d>T.ar*.75||m.k==='loup')mv=va34(m,tx,tz,T.vc,dt)>.2?1:0;else m.ry=turn(m.ry,Math.atan2(dx,dz),1-Math.exp(-10*dt));if(d<T.ar&&m.cd<=0&&(m.k!=='loup'||m.t>.9)){m.st='prep';m.t=0;m.ax=fox.x;m.az=fox.z;prep34(m)}}}
- else if(m.st==='prep'){m.ry=turn(m.ry,Math.atan2(m.ax-m.x,m.az-m.z),1-Math.exp(-12*dt));if(m.k!=='golem'&&m.t<T.prep*.6){m.ax=fox.x;m.az=fox.z}if(m.t>=T.prep){m.st='frappe';m.t=0;m.ox=m.x;m.oz=m.z;m.hit=0}}
+ else if(m.st==='chasse'){if(!act||d>T.ag*2.3||loin>17){m.st='retour';m.t=0}else{let tx=C.x,tz=C.z;if(m.k==='loup'&&d<T.ar+2.4){const a=Math.atan2(-dx,-dz)+(m.ph%2>1?1:-1)*.9;tx=C.x+Math.sin(a)*(T.ar+.3);tz=C.z+Math.cos(a)*(T.ar+.3)}
+  if(d>T.ar*.75||m.k==='loup')mv=va34(m,tx,tz,T.vc,dt)>.2?1:0;else m.ry=turn(m.ry,Math.atan2(dx,dz),1-Math.exp(-10*dt));if(d<T.ar&&m.cd<=0&&(m.k!=='loup'||m.t>.9)){m.st='prep';m.t=0;m.ax=C.x;m.az=C.z;prep34(m)}}}
+ else if(m.st==='prep'){m.ry=turn(m.ry,Math.atan2(m.ax-m.x,m.az-m.z),1-Math.exp(-12*dt));if(m.k!=='golem'&&m.t<T.prep*.6){m.ax=C.x;m.az=C.z}if(m.t>=T.prep){m.st='frappe';m.t=0;m.ox=m.x;m.oz=m.z;m.hit=0}}
  else if(m.st==='frappe'){const ux=m.ax-m.ox,uz=m.az-m.oz,ul=Math.hypot(ux,uz)||1;
   if(m.k==='brumelin'){const u=Math.min(1,m.t/.26),L=Math.min(ul+.3,2.1);m.x=m.ox+ux/ul*L*u;m.z=m.oz+uz/ul*L*u;if(!libreM34(m.x,m.z,m)){m.x=m.ox+ux/ul*L*(u-.1);m.z=m.oz+uz/ul*L*(u-.1)}if(!m.hit&&u>.4){touche34(m.x,m.z,.5,T.dg,m);m.hit=1}if(u>=1)fin34(m)}
   else if(m.k==='loup'){const u=Math.min(1,m.t/.46),L=Math.min(ul+.6,3.8);const nx=m.ox+ux/ul*L*u,nz=m.oz+uz/ul*L*u;if(libreM34(nx,nz,m)){m.x=nx;m.z=nz}m.o.position.y=m.y+Math.sin(u*Math.PI)*.9;if(!m.hit&&u>.55){touche34(m.x,m.z,.75,T.dg,m);m.hit=1}if(u>=1){fin34(m);emit('puff',m.x,m.y+.1,m.z,6,.8,.5,.3,.6)}}
@@ -7156,7 +7162,7 @@ const anime34=(m,dt,t,mv)=>{const o=m.o,p=o.userData.p,T=m.T,pr=m.st==='prep'?Ma
  if(m.fl>0){if(!m.fM){m.fM=[];o.traverse(q=>{if(q.isMesh&&q.material===monM32){m.fM.push(q);q.material=flashM34}})}}else if(m.fM){m.fM.forEach(q=>q.material=monM32);m.fM=null}
  const b=m.bar;b.visible=m.hp<T.hp&&!m.mort;if(b.visible){b.position.set(m.x,m.y+T.h+.45+(T.vol?m.alt:0),m.z);b.quaternion.copy(cam.quaternion);m.fi.scale.x=Math.max(.001,m.hp/T.hp)}};
 /* ---------- recevoir un coup d'épée ---------- */
-const frappeM34=(m,dm,cr,dx,dz,fort)=>{if(m.mort)return;m.hp-=dm;m.fl=.11;const k=(fort?5.5:3.2)/m.T.poids;m.vx+=dx*k;m.vz+=dz*k;
+const frappeM34=(m,dm,cr,dx,dz,fort)=>{if(m.mort)return;if(DU.coupW9?.(m,dm,cr,dx,dz,fort))return;m.hp-=dm;m.fl=.11;const k=(fort?5.5:3.2)/m.T.poids;m.vx+=dx*k;m.vz+=dz*k;
  if(m.st==='repos'||m.st==='retour'||m.st==='alerte'){m.st='chasse';m.t=0}if((m.k==='brumelin'||fort&&m.T.poids<3)&&m.st==='prep'){m.st='recup';m.t=0;m.cd=m.T.cd*.6}
  if(m.k==='corbeau'&&m.alt>1.2){m.alt=1;m.st='bas';m.t=.4}
  if(m.hp<=0)meurt34(m)};
@@ -7173,14 +7179,14 @@ const blesse34=(dg,dx,dz)=>{if(INV34>0||KO34||mode!=='play'||CT?.k!=='w')return;
  HIT34.classList.add('on');setTimeout(()=>HIT34.classList.remove('on'),90);SEC34=Math.max(SEC34,.25);tone(220,0,.12,.12,'square',110);tone(150,.05,.2,.1,'triangle');buzz(70);fox.joyT=0;
  const e=document.createElement('div');e.className='dg31 moi34';e.textContent='−'+dm;document.body.append(e);DG31?.push({e,p:new T.Vector3(fox.x,fox.y+1.3,fox.z),t:0});majPV34();if(PV34<=0)ko34()};
 const ko34=()=>{KO34=1;DASH34=null;tone(392,0,.3,.1,'triangle');tone(330,.25,.3,.1,'triangle');tone(262,.5,.6,.1,'triangle');
- veil('Caramel est à bout de forces…',()=>{Object.assign(fox,{x:32,z:52,y:hW33(32,52),vy:0,ry:Math.PI});look.set(32,fox.y+.6,52);PV34=pvMax34();majPV34();for(const m of MON34)if(!m.mort){m.x=m.hx;m.z=m.hz;m.hp=m.T.hp;m.st='repos';m.t=0;m.alt=m.T.vol?2.3:0}DU.koW9?.();KO34=0},()=>{toast('Retour au camp, près du feu. Rien n’est perdu !')},1300)};
+ veil('Caramel est à bout de forces…',()=>{Object.assign(fox,{x:32,z:52,y:hW33(32,52),vy:0,ry:Math.PI});look.set(32,fox.y+.6,52);PV34=pvMax34();majPV34();if(!DU.coopW9?.())for(const m of MON34)if(!m.mort){m.x=m.hx;m.z=m.hz;m.hp=m.T.hp;m.st='repos';m.t=0;m.alt=m.T.vol?2.3:0}DU.koW9?.();KO34=0},()=>{toast('Retour au camp, près du feu. Rien n’est perdu !')},1300)};
 /* ---------- l'esquive ---------- */
 const esquive34=()=>{if(!actif34()||DASH34||CDE34>0)return;let ix=jx,iz=jz;if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;if(keys.KeyW||keys.ArrowUp)iz-=1;if(keys.KeyS||keys.ArrowDown)iz+=1;let L=Math.hypot(ix,iz),dx,dz;
  if(L>.2){const c=Math.cos(cy),s=Math.sin(cy);dx=(ix*c+iz*s)/L;dz=(-ix*s+iz*c)/L}else{dx=Math.sin(fox.ry);dz=Math.cos(fox.ry)}DASH34={t:0,dx,dz};CDE34=.75;INV34=Math.max(INV34,.38);fox.ry=Math.atan2(dx,dz);tone(700,0,.1,.06,'triangle',1100);ESQ34.classList.add('cd');buzz(15)};
 ESQ34.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();esquive34()});addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='KeyK')&&CT?.k==='w'&&mode==='play'){e.preventDefault();esquive34()}});
 /* ---------- la boucle : créatures, lueurs, ondes, esquive, recul, vie qui revient ---------- */
 DU.mondeW9=(dt,t)=>{const d2=Math.min(dt,.05);
- for(const m of [...MON34])pasM34(m,d2,t);pasLu34(d2);pasBr34(d2);
+ for(const m of [...MON34])if(!DU.miroirW9?.(m,d2,t))pasM34(m,d2,t);pasLu34(d2);pasBr34(d2);
  for(let i=ONDES34.length-1;i>=0;i--){const o=ONDES34[i];o.t+=d2;const u=o.t/.45;o.g.scale.setScalar(.3+u*o.R);o.g.material.opacity=Math.max(0,.9-u*.9);if(u>=1){o.g.parent?.remove(o.g);ONDES34.splice(i,1)}}
  INV34=Math.max(0,INV34-d2);CDE34=Math.max(0,CDE34-d2);if(CDE34<=0)ESQ34.classList.remove('cd');CALM34+=d2;
  if(DASH34){DASH34.t+=d2;const s=11*d2*(1-DASH34.t/.24);const nx=fox.x+DASH34.dx*s,nz=fox.z+DASH34.dz*s;if(libreW33(nx,fox.z))fox.x=nx;if(libreW33(fox.x,nz))fox.z=nz;if(Math.random()<d2*40)emit('puff',fox.x,fox.y+.15,fox.z,1,.3,.3,.22,.4);if(DASH34.t>=.24)DASH34=null}
@@ -7251,8 +7257,8 @@ DU.cibleW9=()=>{const H=HI29(),e=H.e|0;if(mode!=='play'||B35&&B35.st!=='libre')r
 const eveil35=()=>{const H=HI29();if((H.e|0)!==11)return;const [x,z]=PIERRES33[2],y=hW33(x,z);
  cine29([{cam:[x+5,y+3.2,z+7,x,y+1,z],d:2.4,ns:1},{f:()=>{CT.pier.forEach(g=>emit('star',g.position.x,g.position.y+1.2,g.position.z,14,1,1.6,.24,1));tone(523,0,.4,.07,'triangle');tone(784,.2,.5,.06,'triangle')},w:1},
   {dit:['La dernière Lueur','lueur29','Tu entends ? Les pierres d’Aube se réveillent ! Il y en a trois : dans le bois mort, sur les falaises, et ici, dans les ruines.']},{dit:['La dernière Lueur','lueur29','Bats les Brumeux qui les gardent, puis touche chaque pierre pour la rallumer.']},{f:()=>{H.e=12;save();DU.xp9?.(120,'histoire')}}],()=>{cityUI();win('lueur29','Dix lueurs libérées !','Les pierres d’Aube se réveillent. Rallume-les toutes les trois.')})};
-const rallume35=i=>{const H=HI29(),W=HW35();if((H.e|0)!==12||W.p[i])return;if(garde35(i)){toast('Des Brumeux la gardent encore : bats-les d’abord !');SFX.no?.();return}
- const [x,z]=PIERRES33[i],y=hW33(x,z);W.p[i]=1;save();DU.xp9?.(80,'histoire');tone(523,0,.3,.08,'triangle');tone(659,.12,.3,.08,'triangle');tone(784,.24,.5,.08,'triangle');emit('star',x,y+1.2,z,24,1.2,2.2,.26,1.2);fox.joyT=2;
+const rallume35=(i,f)=>{const H=HI29(),W=HW35();if((H.e|0)!==12||W.p[i])return;if(!f&&garde35(i)){toast('Des Brumeux la gardent encore : bats-les d’abord !');SFX.no?.();return}
+ const [x,z]=PIERRES33[i],y=hW33(x,z);W.p[i]=1;save();if(!f)DU.pierreB9?.(i);DU.xp9?.(80,'histoire');tone(523,0,.3,.08,'triangle');tone(659,.12,.3,.08,'triangle');tone(784,.24,.5,.08,'triangle');emit('star',x,y+1.2,z,24,1.2,2.2,.26,1.2);fox.joyT=2;
  const n=W.p.filter(Boolean).length;if(n<3){toast(`Pierre d’Aube rallumée : ${n}/3`);cityUI();return}
  setTimeout(()=>cine29([{cam:[32,5.4,19,32,2.6,10],d:2.4,ns:1},{f:()=>{tone(392,0,.8,.07,'triangle');tone(587,.3,.8,.06,'triangle');tone(784,.6,1.2,.06,'triangle')},w:.6},{f:()=>{H.e=13;save()},w:1.6},
   {dit:['La dernière Lueur','lueur29','Les trois pierres brillent : la porte de brume se dissipe.']},{dit:['La dernière Lueur','lueur29','Au fond de l’arène dort le Gardien de la Brume. Autrefois, il protégeait la cité d’Aube…']},{dit:['La dernière Lueur','lueur29','Quand il charge, esquive. S’il heurte un menhir, il est sonné : vise son cœur.']}],()=>{cityUI();win('r_eclat','La porte est ouverte','Le Gardien de la Brume t’attend dans son arène, tout au nord.')}),900)};
@@ -7263,15 +7269,15 @@ const espritG35=new T.MeshBasicMaterial({color:'#e8f8ff',fog:false}),espritC35=n
 const libere35=o=>o.traverse(q=>{if(q.isMesh){q.material=q.material===glowM32?espritG35:q.material===cristM32?espritC35:espritM35}if(q.isSprite)q.material.color.set(q.material.map===halo29?'#7fc4ff':'#cfe6ff')});
 const nB35=(st,libre)=>{const o=gardien32(),y=hW33(32,2.6);o.position.set(32,y,2.6);CT.s.add(o);if(libre)libere35(o);B35={o,x:32,z:2.6,y,ry:0,hp:900,hpM:900,st,t:0,cd:2,fl:0,n:0,ph:1,sv:1};return B35};
 const bossFin35=()=>{BOE35.classList.remove('on','sonne');document.body.classList.remove('boss35');PLU35.splice(0).forEach(p=>{p.r.parent?.remove(p.r);p.c?.parent?.remove(p.c)})};
-const entreArene35=()=>{if(B35||KO34)return;nB35('intro');B35.o.scale.setScalar(.25);const y=hW33(32,4.5);
+const entreArene35=()=>{if(B35||KO34)return;DU.introB9?.();nB35('intro');B35.o.scale.setScalar(.25);const y=hW33(32,4.5);
  cine29([{cam:[32,y+3.4,12.4,32,y+2.4,3],d:1.8,ns:1},{w:2.6},{f:()=>{titre('Le Gardien de la Brume','Le gardien de la cité d’Aube');tone(65,0,1.4,.2,'sawtooth',45);tone(98,.1,1.2,.12,'triangle',70);SEC34=.9;buzz(120)},w:2.4}],()=>{if(!B35)return;B35.st='garde';B35.t=0;B35.cd=1.4;BOE35.classList.add('on');document.body.classList.add('boss35');majB35();cityUI()})};
 const majB35=()=>{if(!B35)return;BOE35.querySelector('i').style.width=`calc(${Math.max(0,B35.hp/B35.hpM)*100}% - 4px)`;BOE35.classList.toggle('sonne',B35.st==='sonne')};
-const hitB35=(dm,cr,dx,dz,f)=>{const B=B35;if(!B||['intro','mort','libre'].includes(B.st))return;const k=B.st==='sonne'?2.2:1;B.hp-=dm*(k-1);B.hp-=dm;B.fl=.1;if(k>1)dg31(Math.round(dm*(k-1)),B.x,B.y+3.2,B.z,1);majB35();if(B.hp<=0){B.hp=0;victoire35()}};
+const hitB35=(dm,cr,dx,dz,f)=>{const B=B35;if(!B||['intro','mort','libre'].includes(B.st))return;if(DU.coupB9?.(dm,cr,dx,dz,f))return;const k=B.st==='sonne'?2.2:1;B.hp-=dm*(k-1);B.hp-=dm;B.fl=.1;if(k>1)dg31(Math.round(dm*(k-1)),B.x,B.y+3.2,B.z,1);majB35();if(B.hp<=0){B.hp=0;victoire35()}};
 const pasB35=(dt,t)=>{const B=B35;if(!B)return;const o=B.o,p=o.userData.p;B.t+=dt;B.cd-=dt;B.fl=Math.max(0,B.fl-dt);
  if(B.st==='libre'){o.position.y=B.y+Math.sin(t*1.2)*.06;p.tete.rotation.x=Math.sin(t*.7)*.05;return}
  if(B.st==='intro'){const u=Math.min(1,B.t/2.6);o.scale.setScalar(.25+.75*u*u*(3-2*u));if(Math.random()<dt*26)brume34(B.x+rnd(-1.6,1.6),B.y+rnd(0,2.6),B.z+rnd(-1.6,1.6),1,1,.7,1.2,1.4);o.rotation.y=0;return}
  if(B.st==='mort')return;
- const dx=fox.x-B.x,dz=fox.z-B.z,d=Math.hypot(dx,dz),act=actif34(),ph=B.hp>B.hpM*.6?1:B.hp>B.hpM*.3?2:3,kf=ph===3?1.3:1;if(ph!==B.ph){B.ph=ph;toast(ph===2?'Le Gardien appelle la Brume à l’aide !':'Le Gardien entre dans une rage folle !');tone(70,0,1,.16,'sawtooth',50);SEC34=.6}
+ const C=cibleM34(B),dx=C.x-B.x,dz=C.z-B.z,d=Math.hypot(dx,dz),act=!!C.ok,ph=B.hp>B.hpM*.6?1:B.hp>B.hpM*.3?2:3,kf=ph===3?1.3:1;if(ph!==B.ph){B.ph=ph;toast(ph===2?'Le Gardien appelle la Brume à l’aide !':'Le Gardien entre dans une rage folle !');tone(70,0,1,.16,'sawtooth',50);SEC34=.6}
  const anim=(rx,tx)=>{o.rotation.x=mix(o.rotation.x,rx,1-Math.exp(-8*dt));p.tete.rotation.x=mix(p.tete.rotation.x,tx,1-Math.exp(-8*dt))};
  const marche=(v)=>{const a=Math.atan2(dx,dz);B.ry=turn(B.ry,a,1-Math.exp(-3*dt));if(v){const nx=B.x+Math.sin(B.ry)*v*dt,nz=B.z+Math.cos(B.ry)*v*dt;if(Math.hypot(nx-32,nz-4.5)<5.2){B.x=nx;B.z=nz}B.n+=dt*v*2.2}};
  if(B.st==='garde'){anim(0,Math.sin(t*1.4)*.06);if(!act){marche(0);return}marche(d>5?1.5*kf:0);
@@ -7284,8 +7290,8 @@ const pasB35=(dt,t)=>{const B=B35;if(!B)return;const o=B.o,p=o.userData.p;B.t+=d
   if(Math.hypot(nx-32,nz-4.5)>5.9){B.st='sonne';B.t=0;onde34(B.x+B.cx*1.6,B.y,B.z+B.cz*1.6,2.2);SEC34=.8;tone(55,0,.7,.24,'square');tone(37,.05,.8,.2,'triangle');buzz(140);emit('star',B.x,B.y+3.6,B.z,12,1,1,.3,1.4);if(!B.vu){B.vu=1;toast('Il est sonné : vise son cœur !')}majB35();cityUI()}
   else{B.x=nx;B.z=nz;if(B.t>1.3){B.st='recup';B.t=0}}}
  else if(B.st==='sonne'){anim(.18,.55);if(Math.random()<dt*6)emit('star',B.x+Math.cos(t*4)*.8,B.y+3.9,B.z+Math.sin(t*4)*.8,1,.2,.4,.26,.8);p.coeur.scale.setScalar(1.25+Math.sin(t*10)*.12);if(B.t>3.4){p.coeur.scale.setScalar(1);B.st='recup';B.t=0;majB35();cityUI()}}
- else if(B.st==='prep_pluie'){anim(-.12,-.25);marche(0);if(!B.pl){B.pl=1;for(let i=0;i<(ph===3?7:5);i++){const a=rnd(6.28),r=i?rnd(1,3.4):0,x=fox.x+Math.cos(a)*r,z=fox.z+Math.sin(a)*r;if(Math.hypot(x-32,z-4.5)>6.4)continue;const R=new T.Mesh(new T.RingGeometry(.7,.95,24),new T.MeshBasicMaterial({color:'#c58cff',transparent:true,opacity:.8,depthWrite:false,side:T.DoubleSide}));R.rotation.x=-HP;R.position.set(x,hW33(x,z)+.06,z);CT.s.add(R);PLU35.push({x,z,t:-i*.12,r:R})}}if(B.t>.9){B.pl=0;B.st='recup';B.t=0}}
- else if(B.st==='appel'){anim(-.3,-.3);if(B.t>.5&&!B.ap){B.ap=1;tone(70,0,.8,.16,'sawtooth',90);for(let i=0;i<2;i++){const a=rnd(6.28),m=nait34('brumelin',32+Math.cos(a)*5,4.5+Math.sin(a)*5);m.unique=1;m.ar35=1;m.st='chasse';brume34(m.x,m.y+.4,m.z,10,1.2,.8,.6,1)}}if(B.t>1.1){B.ap=0;B.st='recup';B.t=0}}
+ else if(B.st==='prep_pluie'){anim(-.12,-.25);marche(0);if(!B.pl){B.pl=1;for(let i=0;i<(ph===3?7:5);i++){const a=rnd(6.28),r=i?rnd(1,3.4):0,x=C.x+Math.cos(a)*r,z=C.z+Math.sin(a)*r;if(Math.hypot(x-32,z-4.5)>6.4)continue;const R=new T.Mesh(new T.RingGeometry(.7,.95,24),new T.MeshBasicMaterial({color:'#c58cff',transparent:true,opacity:.8,depthWrite:false,side:T.DoubleSide}));R.rotation.x=-HP;R.position.set(x,hW33(x,z)+.06,z);CT.s.add(R);PLU35.push({x,z,t:-i*.12,r:R})}DU.pluieW9?.(PLU35)}if(B.t>.9){B.pl=0;B.st='recup';B.t=0}}
+ else if(B.st==='appel'){anim(-.3,-.3);if(B.t>.5&&!B.ap){B.ap=1;tone(70,0,.8,.16,'sawtooth',90);for(let i=0;i<2;i++){const a=rnd(6.28),m=nait34('brumelin',32+Math.cos(a)*5,4.5+Math.sin(a)*5);m.unique=1;m.ar35=1;m.id=IDM34++;m.st='chasse';brume34(m.x,m.y+.4,m.z,10,1.2,.8,.6,1)}}if(B.t>1.1){B.ap=0;B.st='recup';B.t=0}}
  else if(B.st==='recup'){anim(0,0);marche(0);if(B.t>.8/kf){B.st='garde';B.t=0;B.cd=(ph===3?.7:1.15)}}
  AP35-=dt;
  for(let i=PLU35.length-1;i>=0;i--){const q=PLU35[i];q.t+=dt;q.r.material.opacity=.45+.4*Math.sin(q.t*14);if(q.t>1.2&&!q.c){q.c=new T.Mesh(mg([PD32(shard32,C32.gl2,0,0,0,.18,.9,.18,0,-1,0)]),cristM32);q.c.position.set(q.x,hW33(q.x,q.z)+6,q.z);CT.s.add(q.c)}
@@ -7294,24 +7300,24 @@ const pasB35=(dt,t)=>{const B=B35;if(!B)return;const o=B.o,p=o.userData.p;B.t+=d
  {const a=fox.x-B.x,b=fox.z-B.z,l=Math.hypot(a,b);if(l<2.1&&l>.01){const nx=B.x+a/l*2.1,nz=B.z+b/l*2.1;if(libreW33(nx,nz)){fox.x=nx;fox.z=nz}}}
  o.position.set(B.x,B.y=hW33(B.x,B.z),B.z);o.rotation.y=B.ry;const w=Math.sin(B.n)*.4;p.pattes[0].rotation.x=w;p.pattes[3].rotation.x=w;p.pattes[1].rotation.x=-w;p.pattes[2].rotation.x=-w;if(B.st==='prep_pie'||B.st==='appel'){p.pattes[0].rotation.x=-.6;p.pattes[1].rotation.x=-.6}
  if(B.fl>0){if(!B.fM){B.fM=[];o.traverse(q=>{if(q.isMesh&&q.material===monM32){B.fM.push(q);q.material=flashM34}})}}else if(B.fM){B.fM.forEach(q=>q.material=monM32);B.fM=null}};
-const victoire35=()=>{const B=B35;if(!B||B.st==='mort')return;B.st='mort';B.t=0;BOE35.classList.remove('on');document.body.classList.remove('boss35');PLU35.splice(0).forEach(p=>{p.r.parent?.remove(p.r);p.c?.parent?.remove(p.c)});for(const m of MON34)if(m.ar35&&!m.mort)meurt34(m);
+const victoire35=()=>{const B=B35;if(!B||B.st==='mort')return;DU.victB9?.();B.st='mort';B.t=0;BOE35.classList.remove('on');document.body.classList.remove('boss35');PLU35.splice(0).forEach(p=>{p.r.parent?.remove(p.r);p.c?.parent?.remove(p.c)});for(const m of MON34)if(m.ar35&&!m.mort)meurt34(m);
  const H=HI29(),W=HW35(),x=B.x,z=B.z,y=B.y;tone(65,0,1.6,.2,'sawtooth',40);SEC34=1;
  cine29([{cam:[x+5.5,y+3.4,z+8.5,x,y+2.6,z],d:2,ns:1},{f:()=>{brume34(x,y+2,z,46,3,1.2,1.4,2);B.o.rotation.x=0},w:1.2},
   {f:()=>{libere35(B.o);B.st='libre';[523,659,784,1047,1319].forEach((f,i)=>{tone(f,i*.18,1.2,.07,'triangle');tone(f/2,i*.18,1,.04)});for(let i=0;i<30;i++)lueur34(x+rnd(-2,2),y+rnd(1,4),z+rnd(-2,2),0)},w:2},
   {dit:['Le Gardien d’Aube','r_boisc','… La Brume s’en va. Je vois de nouveau le ciel.']},{dit:['Le Gardien d’Aube','r_boisc','Merci, petit cœur vaillant. Depuis que le Cœur de lumière s’est éteint, la Brume me tenait prisonnier.']},
   {dit:['Le Gardien d’Aube','r_boisc','Le Cœur dort sous la cité d’Aube. Pour le rallumer, il faudra une énergie nouvelle… et des mains pour bâtir.']},{dit:['Le Gardien d’Aube','r_boisc','Prends ce bois de cristal, tombé de mes bois. Ta forge en fera une lame digne de l’aube.']},
-  {f:()=>{W.b=1;H.e=15;found('r_boisc');const E=EQ30();E.inv=[...new Set([...E.inv,'a_couraube'])];earn(300);DU.xp9?.(600,'histoire');titre18('vaillant');save();emit('star',fox.x,fox.y+1,fox.z,24,1.4,2,.26,1.2)}}],
-  ()=>{cityUI();win('a_couraube','Chapitre 2 terminé !','Le Gardien d’Aube est libre. Tu reçois la Couronne d’Aube, du bois de cristal, 300 noisettes et le titre « Cœur vaillant ». La Lame d’Aube t’attend à la forge.')})};
+  {f:()=>{if((H.e|0)===13){W.b=1;H.e=15;found('r_boisc');const E=EQ30();E.inv=[...new Set([...E.inv,'a_couraube'])];earn(300);DU.xp9?.(600,'histoire');titre18('vaillant')}else{earn(120);DU.xp9?.(250,'combat');found('r_eclat');put('r_eclat',7)}save();emit('star',fox.x,fox.y+1,fox.z,24,1.4,2,.26,1.2)}}],
+  ()=>{cityUI();if((H.e|0)!==15||W.vu35){toast('Le Gardien est libre ! Merci pour ton aide : +120 noisettes et 8 éclats de brume.');return}W.vu35=1;save();win('a_couraube','Chapitre 2 terminé !','Le Gardien d’Aube est libre. Tu reçois la Couronne d’Aube, du bois de cristal, 300 noisettes et le titre « Cœur vaillant ». La Lame d’Aube t’attend à la forge.')})};
 /* pendant le combat, la caméra recule pour voir le Gardien en entier */
 DU.camW9=por=>{const B=B35;if(!B||['intro','libre','mort'].includes(B.st)||mode!=='play'||fb27>.5)return null;return[mix(fox.x,B.x,.32),fox.y+1.3,mix(fox.z,B.z,.32),cy,Math.max(cp,.5),por?17:14]};
 /* la boucle : l'arène, le Gardien */
 {const m0=DU.mondeW9;DU.mondeW9=(dt,t)=>{m0?.(dt,t);const H=HI29(),e=H.e|0;
- if(e===13&&!B35&&!CI29&&mode==='play'&&Math.hypot(fox.x-32,fox.z-4.5)<6.2)entreArene35();
- pasB35(Math.min(dt,.05),t);if(LC35){LC35.position.y=hW33(LC35.position.x,LC35.position.z)+.35+Math.sin(t*1.6)*.08;LC35.rotation.y=Math.atan2(fox.x-LC35.position.x,fox.z-LC35.position.z)}}}
+ if(DU.coopW9?.()?DU.bossCoop9?.():e===13&&!B35&&!CI29&&mode==='play'&&Math.hypot(fox.x-32,fox.z-4.5)<6.2)entreArene35();
+ if(!DU.miroirB9?.(Math.min(dt,.05),t))pasB35(Math.min(dt,.05),t);if(LC35){LC35.position.y=hW33(LC35.position.x,LC35.position.z)+.35+Math.sin(t*1.6)*.08;LC35.rotation.y=Math.atan2(fox.x-LC35.position.x,fox.z-LC35.position.z)}}}
 {const c0=DU.cibles9;DU.cibles9=()=>{const L=c0?.()||[];if(CT?.k==='w'&&B35&&!['intro','mort','libre'].includes(B35.st))L.push({x:B35.x,z:B35.z,y:B35.y+2.1,r:1.9,hit:hitB35});return L}}
 {const e0=DU.entreW9;DU.entreW9=()=>{B35=null;e0?.();lueurCamp35();if(HW35().b)nB35('libre',1)}}
 {const s0=DU.sortW9;DU.sortW9=()=>{s0?.();bossFin35();if(B35){B35.o.parent?.remove(B35.o);B35=null}if(LC35){LC35.parent?.remove(LC35);LC35=null}}}
-{const k0=DU.koW9;DU.koW9=()=>{k0?.();if(B35&&B35.st!=='libre'){B35.o.parent?.remove(B35.o);B35=null;bossFin35();for(const m of [...MON34])if(m.ar35){m.o.parent?.remove(m.o);m.bar.parent?.remove(m.bar);MON34.splice(MON34.indexOf(m),1)}}cityUI()}}
+{const k0=DU.koW9;DU.koW9=()=>{k0?.();if(B35&&B35.st!=='libre'&&!DU.coopW9?.()){B35.o.parent?.remove(B35.o);B35=null;bossFin35();for(const m of [...MON34])if(m.ar35){m.o.parent?.remove(m.o);m.bar.parent?.remove(m.bar);MON34.splice(MON34.indexOf(m),1)}}cityUI()}}
 /* parler au Gardien libéré */
 USE.gardW35=['Parler',()=>pic.r_boisc];DO.gardW35=()=>{const x=B35.x,z=B35.z,y=B35.y;cine29([{cam:[x+5,y+3,z+8,x,y+2.6,z],d:1.4,ns:1},{dit:['Le Gardien d’Aube','r_boisc','Le Cœur de lumière dort sous la cité d’Aube.']},{dit:['Le Gardien d’Aube','r_boisc','Bâtis, invente, et tu sauras un jour le rallumer. Je veillerai sur toi d’ici.']}],()=>cityUI())};
 {const a0=DU.actW9;DU.actW9=()=>{const L=a0?.()||[];if(B35?.st==='libre'&&Math.hypot(B35.x-fox.x,B35.z-fox.z)<3.6)L.push({k:'gardW35',q:{}});return L}}
@@ -7320,6 +7326,97 @@ USE.gardW35=['Parler',()=>pic.r_boisc];DO.gardW35=()=>{const x=B35.x,z=B35.z,y=B
 {const q=$('#quest'),o=q.onclick;q.onclick=e=>{const H=HI29();if(DU.misV9===8&&mode==='play'&&!CT&&H.e>=10&&H.e<15){toast('Touche ton bateau, puis « Les Terres sauvages ».');return}o?.(e)}}
 {const h0=DU.histP9;DU.histP9=()=>{const H=HI29(),s=h0(),e=H.e|0;if(e<10)return s;const W=HW35();return s.replace(/<article style="display:block;opacity:.75"><h3 style="margin:0 0 6px">Chapitre 2 · Les Terres sauvages<\/h3><p style="margin:0">Bientôt…<\/p><\/article>/,'')+`<article style="display:block"><h3 style="margin:0 0 6px">Chapitre 2 · Les Terres sauvages ${e>=15?'✓':''}</h3><p style="margin:0">${e>=15?'Tu as libéré le Gardien d’Aube. Il t’a parlé du Cœur de lumière, endormi sous la cité d’Aube.':e===13?'Les pierres d’Aube brillent. Le Gardien de la Brume t’attend dans son arène.':e===12?`Les pierres d’Aube se réveillent : ${W.p.filter(Boolean).length}/3 rallumées.`:e===11?`Libère les lueurs prisonnières des Brumeux : ${Math.min(10,W.l)}/10.`:'Prends ton bateau vers les Terres sauvages.'}</p></article>${e>=15?'<article style="display:block;opacity:.75"><h3 style="margin:0 0 6px">Chapitre 3 · Le Cœur de lumière</h3><p style="margin:0">Bientôt…</p></article>':''}`}}
 if(window.__manual)Object.assign(DU.T,{HW35,B:()=>B35,entreArene35,victoire35,rallume35,eveil35,parleLueur35,hitB35,ETAPE35});
+/* =====================================================================
+   36 : LES TERRES SAUVAGES À DEUX (et plus).
+   On part ensemble (ou on rejoint un ami là-bas). Un seul téléphone fait vivre les créatures :
+   le « meneur », celui qui est le plus avancé dans l'histoire (à égalité : le plus petit identifiant).
+   Il publie ce qu'il voit (clé de présence « m »), les autres le rejouent, et chacun vérifie lui-même
+   s'il est touché. Les coups des autres lui sont envoyés ; chaque créature battue compte pour tout le monde.
+   ===================================================================== */
+const K36=['brumelin','loup','golem','corbeau'],ST36=['repos','alerte','chasse','prep','frappe','recup','retour','bas','mort'],
+ BS36=['intro','garde','prep_pie','pie','prep_charge','charge','sonne','prep_pluie','appel','recup','mort','libre'];
+let COOP36=0,LEAD36=1,CHEF36='',tM36=0,lastM36,wasL36=1;const SNAP36={M:new Map(),b:null,t:0,po:0,mort:new Map()};
+const amisW36=()=>CT?.k!=='w'?[]:[...DU.P.values()].filter(q=>q.e==='w'&&!q.muet&&!q.vieux&&q.id);
+const majChef36=()=>{const L=amisW36();COOP36=L.length?1:0;const moi={id:AM().id,he:HI29().e|0};let b=moi;for(const q of L){const he=q.he|0;if(he>b.he||he===b.he&&q.id<b.id)b={id:q.id,he}}CHEF36=b.id;LEAD36=!COOP36||b.id===moi.id?1:0};
+const tous36=(ty,d)=>{for(const q of amisW36())dis(q,ty,d)},chef36=()=>amisW36().find(q=>q.id===CHEF36);
+DU.coopW9=()=>CT?.k==='w'&&!!COOP36;DU.miroirOn9=()=>CT?.k==='w'&&COOP36&&!LEAD36;
+/* les amis présents : des cibles pour les créatures du meneur */
+DU.ciblesW9=()=>CT?.k!=='w'?[]:amisW36().map(q=>q.act).filter(a=>a&&a.root.visible).map(a=>({x:a.x,z:a.z,y:a.y,ok:1}));
+/* ---------- le meneur publie ---------- */
+DU.monE=()=>{if(CT?.k!=='w'||!COOP36||!LEAD36)return undefined;const n=performance.now();if(n-tM36<150&&lastM36)return lastM36;tM36=n;
+ const J=[{x:fox.x,z:fox.z},...DU.ciblesW9()],R=v=>Math.round(v*10),M=[];
+ for(const m of MON34){if(m.mort||!K36.includes(m.k))continue;if(m.st==='repos'&&!J.some(p=>Math.hypot(p.x-m.x,p.z-m.z)<32))continue;const vise=m.st==='prep'||m.st==='frappe';M.push([m.id,K36.indexOf(m.k),R(m.x),R(m.z),Math.round(((m.ry%6.2832)+6.2832)%6.2832*100),Math.max(0,Math.round(m.hp)),Math.max(0,ST36.indexOf(m.st)),R(m.alt),vise?R(m.ax??m.x):0,vise?R(m.az??m.z):0])}
+ const B=B35;return lastM36={M,b:B?[R(B.x),R(B.z),Math.round(((B.ry%6.2832)+6.2832)%6.2832*100),Math.max(0,Math.round(B.hp)),Math.max(0,BS36.indexOf(B.st)),B.ph|0]:0,po:DU.porteW33?.()?1:0}};
+/* ---------- les autres reçoivent ---------- */
+DU.recM=(q,o)=>{if(CT?.k!=='w'||q.id!==CHEF36||!Array.isArray(o.M))return;const t=performance.now();SNAP36.t=t;const vu=new Set();
+ for(const r of o.M.slice(0,80)){if(!Array.isArray(r)||r.length<10)continue;const v=r.map(x=>nb(x,-1e5,1e5));const id=v[0]|0;if(t-(SNAP36.mort.get(id)||-1e9)<4000)continue;vu.add(id);SNAP36.M.set(id,{k:K36[v[1]|0]||'brumelin',x:v[2]/10,z:v[3]/10,ry:v[4]/100,hp:Math.max(0,v[5]),st:ST36[v[6]|0]||'repos',alt:v[7]/10,ax:v[8]/10,az:v[9]/10,t})}
+ for(const [id,s] of SNAP36.M)if(!vu.has(id)&&t-s.t>2500)SNAP36.M.delete(id);
+ SNAP36.b=Array.isArray(o.b)?o.b.map(x=>nb(x,-1e5,1e5)):null;SNAP36.po=o.po?1:0};
+/* ---------- rejouer une créature ---------- */
+const coupLoc36=m=>{const T=m.T;if(m.k==='golem'){const fx=m.x+Math.sin(m.ry)*1.1,fz=m.z+Math.cos(m.ry)*1.1;m.hq={t:.18,x:fx,z:fz,r:2.5,o:1}}else m.hq={t:{brumelin:.13,loup:.28,corbeau:.32}[m.k]||.2,x:m.ax??m.x,z:m.az??m.z,r:{brumelin:.8,loup:.95,corbeau:.8}[m.k]||.8}};
+DU.miroirW9=(m,dt,t)=>{if(CT?.k!=='w'||!COOP36||LEAD36)return false;if(m.mort)return false;
+ const s=SNAP36.M.get(m.id);m.fl=Math.max(0,m.fl-dt);
+ {const dv=Math.hypot(fox.x-m.x,fox.z-m.z);m.o.visible=dv<34||fb27>.5&&dv<40}
+ if(!s){anime34(m,dt,t,0);return true}
+ const k=1-Math.exp(-9*dt),mv=Math.hypot(s.x-m.x,s.z-m.z)>.08?1:0;m.x=mix(m.x,s.x,k);m.z=mix(m.z,s.z,k);m.ry=turn(m.ry,s.ry,k);m.alt=mix(m.alt,s.alt,k);if(s.ax||s.az){m.ax=s.ax;m.az=s.az}
+ if(!(performance.now()-(m.hl||0)<700))m.hp=s.hp;
+ if(s.st!==m.st){m.st=s.st;m.t=0;m.hq=null;if(m.st==='alerte'){emit('exc',m.x,m.y+m.T.h+.5+(m.T.vol?m.alt:0),m.z,1,0,.3,.55,1.2);cri34(m)}else if(m.st==='prep')prep34(m);else if(m.st==='frappe')coupLoc36(m)}else m.t+=dt;
+ if(m.hq&&m.t>=m.hq.t){const h=m.hq;m.hq=null;if(h.o){onde34(h.x,sol34(h.x,h.z),h.z,2.7);SEC34=Math.max(SEC34,.3);tone(70,0,.3,.18,'square')}touche34(h.x,h.z,h.r,m.T.dg,{y:m.T.vol?sol34(h.x,h.z):fox.y})}
+ m.y=sol34(m.x,m.z);if(m.k==='loup'&&m.st==='frappe')m.o.position.y=m.y+Math.sin(Math.min(1,m.t/.46)*Math.PI)*.9;anime34(m,dt,t,mv);return true};
+/* mes coups sur une créature du meneur : je lui envoie, et je vois l'effet tout de suite */
+DU.coupW9=(m,dm,cr,dx,dz,fort)=>{if(CT?.k!=='w'||!COOP36||LEAD36)return false;const q=chef36();if(q)dis(q,'wh',[m.id,Math.round(dm),cr?1:0,Math.round(dx*100),Math.round(dz*100),fort?1:0]);
+ m.fl=.11;m.hp=Math.max(1,m.hp-dm);m.hl=performance.now();const k=(fort?2.2:1.2)/m.T.poids;m.x+=dx*k*.25;m.z+=dz*k*.25;return true};
+H9.wh=(q,d)=>{if(CT?.k!=='w'||!LEAD36||!Array.isArray(d))return;const m=MON34.find(x=>x.id===(nb(d[0],0,1e5)|0)&&!x.mort);if(!m)return;frappeM34(m,nb(d[1],1,500),!!d[2],nb(d[3],-100,100)/100,nb(d[4],-100,100)/100,!!d[5])};
+/* une créature battue : le meneur prévient tout le monde, chacun la voit s'évaporer et gagne sa part */
+{const m0=DU.morteW9;DU.morteW9=m=>{m0?.(m);if(CT?.k==='w'&&COOP36&&LEAD36)tous36('wk',[m.id])}}
+H9.wk=(q,d)=>{if(CT?.k!=='w'||!Array.isArray(d))return;const id=nb(d[0],0,1e5)|0;SNAP36.M.delete(id);SNAP36.mort.set(id,performance.now());const m=MON34.find(x=>x.id===id&&!x.mort);if(m)meurt34(m)};
+/* le meneur a fait renaître une créature, ou le Gardien en a appelé : on la crée ici aussi */
+const accorde36=()=>{for(const [id,s] of SNAP36.M){let m=MON34.find(x=>x.id===id);if(m&&m.mort&&m.mort>1.2){m.o.parent?.remove(m.o);m.bar.parent?.remove(m.bar);MON34.splice(MON34.indexOf(m),1);m=null}
+ if(!m&&s.st!=='mort'){const n=nait34(s.k,s.x,s.z);n.id=id;n.st=s.st;n.alt=s.alt;if(id>=100){n.unique=1;n.ar35=1}else{const P=PEUPLE34.flatMap(([z,k,c,hx,hz])=>Array(c).fill([z,hx,hz]))[id];if(P){n.zo=P[0];n.hx=P[1];n.hz=P[2]}}}}};
+/* ---------- le Gardien, rejoué ---------- */
+let BL36='';
+DU.miroirB9=(dt,t)=>{if(CT?.k!=='w'||!COOP36||LEAD36)return false;const b=SNAP36.b;let B=B35;
+ if(!b){if(B&&B.st!=='mort'&&!CI29){B.o.parent?.remove(B.o);B35=null;bossFin35()}return true}
+ const st=BS36[b[4]|0]||'garde',libre=st==='libre';if(st==='mort'||B?.st==='mort')return true;if(B?.st==='libre'){B.lib=true;if(!libre){B.o.parent?.remove(B.o);B35=B=null}}
+ if(B&&!!B.lib!==libre){B.o.parent?.remove(B.o);B35=B=null;bossFin35()}
+ if(!B){if(st==='intro'||st==='mort')return true;B=nB35(st,libre);B.lib=libre;if(!libre){BOE35.classList.add('on');document.body.classList.add('boss35')}}
+ if(B.st==='mort')return true;if(B.st==='intro'){B.t+=dt;const u=Math.min(1,B.t/2.6);B.o.scale.setScalar(.25+.75*u*u*(3-2*u));if(Math.random()<dt*26)brume34(B.x+rnd(-1.6,1.6),B.y+rnd(0,2.6),B.z+rnd(-1.6,1.6),1,1,.7,1.2,1.4);if(CI29||st==='intro')return true}if(B.o.scale.x<1)B.o.scale.setScalar(1);const o=B.o,p=o.userData.p,k=1-Math.exp(-9*dt);
+ if(libre){B.st='libre';B.x=b[0]/10;B.z=b[1]/10;o.position.set(B.x,B.y=hW33(B.x,B.z)+Math.sin(t*1.2)*.06,B.z);p.tete.rotation.x=Math.sin(t*.7)*.05;return true}
+ const ox=B.x,oz=B.z;B.x=mix(B.x,b[0]/10,k);B.z=mix(B.z,b[1]/10,k);B.ry=turn(B.ry,b[2]/100,k);if(!(performance.now()-(B.hl||0)<700))B.hp=b[3];B.ph=b[5]|0;
+ if(st!==B.st){B.st=st;B.t=0;B.hitL=0;if(st==='pie'){onde34(B.x,B.y,B.z,3.9);touche34(B.x,B.z,3.9,16,B);SEC34=Math.max(SEC34,.55);tone(60,0,.5,.22,'square');tone(40,.04,.6,.18,'triangle');buzz(90)}
+  else if(st==='sonne'){onde34(B.x+Math.sin(B.ry)*1.6,B.y,B.z+Math.cos(B.ry)*1.6,2.2);SEC34=.8;tone(55,0,.7,.24,'square');emit('star',B.x,B.y+3.6,B.z,12,1,1,.3,1.4);if(!B.vu){B.vu=1;toast('Il est sonné : vise son cœur !')}}
+  else if(st==='prep_charge'||st==='prep_pie')tone(st==='prep_charge'?110:80,0,.6,.1,'sawtooth',60);majB35();cityUI()}else B.t+=dt;
+ if(st==='charge'&&!B.hitL&&Math.hypot(fox.x-B.x,fox.z-B.z)<1.9){B.hitL=1;touche34(B.x,B.z,1.9,18,B)}
+ const R=(rx,tx)=>{o.rotation.x=mix(o.rotation.x,rx,1-Math.exp(-8*dt));p.tete.rotation.x=mix(p.tete.rotation.x,tx,1-Math.exp(-8*dt))};
+ const pr=st==='prep_pie'?Math.min(1,B.t/1):0;R(st==='prep_pie'?-.38*pr:st==='charge'?.12:st==='sonne'?.18:st==='appel'?-.3:st==='prep_pluie'?-.12:0,st==='prep_charge'||st==='charge'?.4:st==='sonne'?.55:Math.sin(t*1.4)*.06);
+ if(st==='sonne'){p.coeur.scale.setScalar(1.25+Math.sin(t*10)*.12);if(Math.random()<dt*6)emit('star',B.x+Math.cos(t*4)*.8,B.y+3.9,B.z+Math.sin(t*4)*.8,1,.2,.4,.26,.8)}else p.coeur.scale.setScalar(1);
+ B.n+=Math.hypot(B.x-ox,B.z-oz)*2.2;const w=Math.sin(B.n)*.4;p.pattes[0].rotation.x=w;p.pattes[3].rotation.x=w;p.pattes[1].rotation.x=-w;p.pattes[2].rotation.x=-w;if(st==='prep_pie'||st==='appel'){p.pattes[0].rotation.x=-.6;p.pattes[1].rotation.x=-.6}
+ o.position.set(B.x,B.y=hW33(B.x,B.z),B.z);o.rotation.y=B.ry;
+ {const a=fox.x-B.x,c=fox.z-B.z,l=Math.hypot(a,c);if(l<2.1&&l>.01){const nx=B.x+a/l*2.1,nz=B.z+c/l*2.1;if(libreW33(nx,nz)){fox.x=nx;fox.z=nz}}}
+ for(let i=PLU35.length-1;i>=0;i--){const q=PLU35[i];q.t+=dt;q.r.material.opacity=.45+.4*Math.sin(q.t*14);if(q.t>1.2&&!q.c){q.c=new T.Mesh(mg([PD32(shard32,C32.gl2,0,0,0,.18,.9,.18,0,-1,0)]),cristM32);q.c.position.set(q.x,hW33(q.x,q.z)+6,q.z);CT.s.add(q.c)}
+  if(q.c){q.c.position.y-=dt*24;if(q.c.position.y<=hW33(q.x,q.z)+.4){touche34(q.x,q.z,.95,11,{y:hW33(q.x,q.z)});emit('spark',q.x,hW33(q.x,q.z)+.3,q.z,10,1,1.2,.2,.5);q.c.parent?.remove(q.c);q.r.parent?.remove(q.r);PLU35.splice(i,1)}}}
+ if(B.fl>0){B.fl-=dt;if(!B.fM){B.fM=[];o.traverse(q=>{if(q.isMesh&&q.material===monM32){B.fM.push(q);q.material=flashM34}})}}else if(B.fM){B.fM.forEach(q=>q.material=monM32);B.fM=null}
+ return true};
+DU.coupB9=(dm,cr,dx,dz,f)=>{if(CT?.k!=='w'||!COOP36||LEAD36)return false;const q=chef36();const k=B35?.st==='sonne'?2.2:1;if(q)dis(q,'whb',[Math.round(dm),cr?1:0,Math.round(dx*100),Math.round(dz*100),f?1:0]);if(B35){B35.fl=.1;B35.hp=Math.max(1,B35.hp-dm*k);B35.hl=performance.now();if(k>1)dg31(Math.round(dm*(k-1)),B35.x,B35.y+3.2,B35.z,1);majB35()}return true};
+H9.whb=(q,d)=>{if(CT?.k!=='w'||!LEAD36||!Array.isArray(d))return;hitB35(nb(d[0],1,500),!!d[1],nb(d[2],-100,100)/100,nb(d[3],-100,100)/100,!!d[4])};
+/* le meneur lance le combat quand quelqu'un d'assez avancé entre dans l'arène (même pour aider un ami) */
+let VT36=-1e9;
+DU.bossCoop9=()=>{if(!LEAD36||CI29||mode==='cine'||performance.now()-VT36<30000)return false;if(B35&&B35.st!=='libre')return false;
+ const L=[...((HI29().e|0)===13?[{x:fox.x,z:fox.z}]:[]),...amisW36().filter(q=>(q.he|0)===13).map(q=>q.act).filter(Boolean)];if(!L.some(p=>Math.hypot(p.x-32,p.z-4.5)<6.2))return false;if(B35){B35.o.parent?.remove(B35.o);B35=null}return true};
+DU.introB9=()=>{if(CT?.k==='w'&&COOP36&&LEAD36)tous36('wbi',1)};H9.wbi=()=>{if(CT?.k!=='w'||LEAD36)return;if(B35&&B35.st==='libre'){B35.o.parent?.remove(B35.o);B35=null}entreArene35()};
+DU.victB9=()=>{VT36=performance.now();if(CT?.k==='w'&&COOP36&&LEAD36)tous36('wbv',1)};H9.wbv=()=>{if(CT?.k!=='w'||LEAD36)return;if(B35&&B35.st!=='mort'&&B35.st!=='libre')victoire35()};
+DU.pluieW9=L=>{if(CT?.k==='w'&&COOP36&&LEAD36)tous36('wbp',L.map(q=>[Math.round(q.x*10),Math.round(q.z*10),Math.round(q.t*100)]))};
+H9.wbp=(q,d)=>{if(CT?.k!=='w'||LEAD36||!Array.isArray(d))return;for(const v of d.slice(0,9)){if(!Array.isArray(v))continue;const x=nb(v[0],0,640)/10,z=nb(v[1],-100,640)/10;const R=new T.Mesh(new T.RingGeometry(.7,.95,24),new T.MeshBasicMaterial({color:'#c58cff',transparent:true,opacity:.8,depthWrite:false,side:T.DoubleSide}));R.rotation.x=-HP;R.position.set(x,hW33(x,z)+.06,z);CT.s.add(R);PLU35.push({x,z,t:nb(v[2],-200,0)/100,r:R})}};
+/* une pierre rallumée par l'un compte pour l'autre (s'il en est là) */
+DU.pierreB9=i=>{if(CT?.k==='w'&&COOP36)tous36('wpi',[i])};H9.wpi=(q,d)=>{if(CT?.k!=='w'||!Array.isArray(d))return;const i=nb(d[0],0,2)|0;if((HI29().e|0)===12&&!HW35().p[i])rallume35(i,1)};
+/* la porte : chez les autres, celle du meneur ; en groupe, elle ne se referme jamais pendant le combat */
+{const p0=DU.porteW33;DU.porteW33=()=>{if(CT?.k==='w'&&COOP36){if(!LEAD36)return !!SNAP36.po;return Math.max(HI29().e|0,...amisW36().map(q=>q.he|0))<13}return p0()}}
+/* ---------- à chaque image : qui mène, et accorder ce qu'on voit ---------- */
+{const m0=DU.mondeW9;DU.mondeW9=(dt,t)=>{if(CT?.k==='w'){majChef36();if(COOP36&&!LEAD36)accorde36();if(LEAD36&&!wasL36){for(const m of MON34)if(!m.mort&&m.st==='frappe'){m.st='recup';m.t=0}if(B35&&!['libre','mort','intro'].includes(B35.st)){B35.st='recup';B35.t=0}}if(!COOP36&&!B35&&HW35().b)nB35('libre',1);wasL36=LEAD36}m0?.(dt,t)}}
+{const s0=DU.sortW9;DU.sortW9=()=>{s0?.();SNAP36.M.clear();SNAP36.mort.clear();SNAP36.b=null;COOP36=0;LEAD36=1;lastM36=null}}
+/* l'arrivée d'un ami là-bas : un petit mot */
+let vusW36=new Set();{const p0=DU.pas;DU.pas=(dt,t)=>{p0(dt,t);if(CT?.k!=='w'){if(vusW36.size)vusW36.clear();return}for(const q of amisW36())if(!vusW36.has(q.id)){vusW36.add(q.id);toast(`${nomQ(q)} est avec toi dans les Terres sauvages !`)}}}
+if(window.__manual)Object.assign(DU.T,{coop36:()=>({COOP36,LEAD36,CHEF36,snap:SNAP36.M.size,b:SNAP36.b})});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
