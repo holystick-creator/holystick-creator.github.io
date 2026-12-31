@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='86f8472c5c65';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='27aa7cff20e9';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -2338,7 +2338,7 @@ const die=()=>{if(IN)leave();if(CT)quitCity();mode='dead';night=true;focus=fox;f
 /* ---------- noisettes ---------- */
 let shown=coin,spotT=3;
 const coinUI=()=>{$('#coin').innerHTML=`<img ${im('noix')} alt=""><b>${shown}</b>`};
-const donne=n=>earn(n,undefined,undefined,undefined,1);const earn=(n,x,y,z,q0)=>{if(!n)return;coin+=n;if(!q0)fait('gagne',n);const c=$('#coin');c.classList.remove('up');void c.offsetWidth;c.classList.add('up','vu');clearTimeout(earn.v);earn.v=setTimeout(()=>c.classList.remove('vu'),2800);SFX.piece();emit('nut',x??fox.x,y??fox.y+1.1,z??fox.z,Math.min(9,1+(n/7|0)),.9,2.2,.26,1.1);save()};
+const donne=n=>earn(n,undefined,undefined,undefined,1);const earn=(n,x,y,z,q0)=>{if(!n)return;n=DU.gain50?DU.gain50(n,q0):n;coin+=n;if(!q0)fait('gagne',n);const c=$('#coin');c.classList.remove('up');void c.offsetWidth;c.classList.add('up','vu');clearTimeout(earn.v);earn.v=setTimeout(()=>c.classList.remove('vu'),2800);SFX.piece();emit('nut',x??fox.x,y??fox.y+1.1,z??fox.z,Math.min(9,1+(n/7|0)),.9,2.2,.26,1.1);save()};
 const stepCoin=()=>{if(shown!==coin){const d=coin-shown;shown+=Math.sign(d)*Math.max(1,Math.round(Math.abs(d)*.14));if(Math.abs(coin-shown)<1)shown=coin;const b=$('#coin b');b?b.textContent=shown:coinUI()}};
 const has=k=>k==='gateau'?Object.keys(bag).reduce((n,q)=>n+(q.startsWith('c_')?bag[q]:0),0):k==='poisson'?Object.keys(bag).reduce((n,q)=>n+(q[0]==='p'&&q[1]==='_'?bag[q]:0),0):k==='tresor'?Object.keys(bag).reduce((n,q)=>n+(q.startsWith('t_')?bag[q]:0),0):bag[k]||0;
 const info2=k=>DU.info9?.(k)||(k.startsWith('c_')?{...GAT[k.slice(2)],v:Math.round(GAT[k.slice(2)].pr*.4)}:k.startsWith('p_')?FISH[k.slice(2)]:k.startsWith('t_')?LOOT[k.slice(2)]:k.startsWith('r_')?MINR[k.slice(2)]:k.startsWith('q_')?{...PLATS[k.slice(2)],v:PLATS[k.slice(2)].pr}:CULT[k]?{n:CULT[k].n,v:CULT[k].v}:{n:LAB[k],v:{carotte:3,champi:4,branche:2,miel:14}[k]});
@@ -4108,22 +4108,22 @@ const matin=()=>{if(stat.mt===jr()||tuto<99||mode!=='play'||edit||IN||CT||VOY)re
 const rIc=k=>k==='poisson'?'p_sardine':k,peut=q=>Object.entries(q.r).every(([k,n])=>has(k)>=n),rN=k=>k==='poisson'?'Poisson':k==='miel'?'Miel':NAM[k]||LAB[k];
 const puces=(r,h=has,ic=rIc)=>`<div class="need">${Object.entries(r).map(([k,n])=>`<span class="${h(k)>=n?'ok':''}"><img ${im(ic(k))} alt="${k.startsWith('r_')?MINR[k.slice(2)].n:rN(k)}">${Math.min(h(k),99)}/${n}</span>`).join('')}</div>`;
 let cuQ=null;
-const cuisine=(q,sel)=>{cuQ=q;const n=albN('q_'),tot=Object.keys(PLATS).length,s9=IN.soup!==days,L=Object.keys(PLATS).sort((a,b)=>peut(PLATS[b])-peut(PLATS[a])),p=PLATS[sel],y0=$('#book').firstElementChild.scrollTop,
- D=feuille('En cuisine','renard',n?`${n} recette${n>1?'s':''} sur ${tot}. Si tu sers au bon moment, tu obtiens deux portions !`:'Cueille des légumes, pêche un poisson, et mijote-moi quelque chose !',`<div class="grid"><button data-k="soupe" class="${sel==='soupe'?'sel ':''}"><img ${im('soupe')} alt="">Soupe du jour<small>${s9?'Offerte':'Demain'}</small></button>${L.map(k=>`<button data-k="${k}" class="${k===sel?'sel ':''}"><img ${im('q_'+k)} alt="" class="${cuit(k)||peut(PLATS[k])?'':'mys'}">${PLATS[k].n}<small>${peut(PLATS[k])?'Tu as tout !':cuit(k)?`× ${bag['q_'+k]||0} dans le sac`:'Nouvelle'}</small></button>`).join('')}</div>${sel==='soupe'?`<div id="buy"><p><b>Soupe du jour.</b> Toute simple, toujours offerte, une fois par jour. Ventre +48.</p><button class="big sm ${s9&&need.f<97?'':'alt'}" id="bCu">${!s9?'Dors pour en refaire':need.f<97?'Servir la soupe':'Il n’a plus faim'}</button></div>`:p?`<div id="buy"><p><b>${p.n}.</b> Ventre +${p.f}, câlins +${p.c}. Se vend ${p.pr} noisettes.</p>${puces(p.r)}<button class="big sm ${peut(p)?'':'alt'}" id="bCu">${peut(p)?'Cuisiner':'Il manque des ingrédients'}</button></div>`:''}`);
+const cuisine=(q,sel)=>{cuQ=q;const n=albN('q_'),tot=Object.keys(PLATS).length,s9=(IN||stat).soup!==days,L=Object.keys(PLATS).sort((a,b)=>peut(PLATS[b])-peut(PLATS[a])),p=PLATS[sel],y0=$('#book').firstElementChild.scrollTop,
+ D=feuille('En cuisine','renard',n?`${n} recette${n>1?'s':''} sur ${tot}. Si tu sers au bon moment, tu obtiens deux portions !`:'Cueille des légumes, pêche un poisson, et mijote-moi quelque chose !',`<div class="grid"><button data-k="soupe" class="${sel==='soupe'?'sel ':''}"><img ${im('soupe')} alt="">Soupe du jour<small>${s9?'Offerte':'Demain'}</small></button>${L.map(k=>`<button data-k="${k}" class="${k===sel?'sel ':''}"><img ${im('q_'+k)} alt="" class="${cuit(k)||peut(PLATS[k])?'':'mys'}">${PLATS[k].n}<small>${peut(PLATS[k])?'Tu as tout !':cuit(k)?`× ${bag['q_'+k]||0} dans le sac`:'Nouvelle'}</small></button>`).join('')}</div>${sel==='soupe'?`<div id="buy"><p><b>Soupe du jour.</b> Toute simple, toujours offerte, une fois par jour. Ventre +48.</p><button class="big sm ${s9&&need.f<97?'':'alt'}" id="bCu">${!s9?'Dors pour en refaire':need.f<97?'Servir la soupe':'Il n’a plus faim'}</button></div>`:p?`<div id="buy"><p><b>${p.n}.</b> Ventre +${p.f}, câlins +${p.c}. Se vend ${p.pr} noisettes.</p>${DU.fxH50?.(sel)||''}${puces(p.r)}<button class="big sm ${peut(p)?'':'alt'}" id="bCu">${peut(p)?'Cuisiner':'Il manque des ingrédients'}</button></div>`:''}`);
  D.scrollTop=sel?y0:0;D.querySelector('.grid').onclick=x=>{const b=x.target.closest('button');if(b){tone(700,0,.06,.07);cuisine(q,b.dataset.k)}};
- if($('#bCu'))$('#bCu').onclick=()=>{if(sel==='soupe'){if(!s9||need.f>=97){SFX.no();return}shut();soupe(q);return}if(!peut(p)){SFX.no();return}shut();mijote(sel,q)}};
+ if($('#bCu'))$('#bCu').onclick=()=>{if(sel==='soupe'){if(!s9||need.f>=97){SFX.no();return}shut();soupe(q);return}if(!peut(p)){SFX.no();return}shut();mijote(sel,q)};DU.cuiH50?.(D,sel,q)};
 const coin2=q=>{const [w,d]=foot(q);return{x:q.x+w/2,z:q.z+d/2}};
-const soupe=q=>{const {x,z}=coin2(q);IN.soup=days;fait('mange',2);need.f=Math.min(100,need.f+48);fox.joyT=2;emit('puff',x,1,z,8,.8,.7,.34,1.4);say(fox,'Une bonne soupe !');SFX.grow();toast('Une soupe par jour. Dors pour en refaire une demain.');careUI();save()};
+const soupe=q=>{const {x,z}=coin2(q);(IN||stat).soup=days;fait('mange',2);need.f=Math.min(100,need.f+48);fox.joyT=2;emit('puff',x,1,z,8,.8,.7,.34,1.4);say(fox,'Une bonne soupe !');SFX.grow();toast('Une soupe par jour. Dors pour en refaire une demain.');careUI();save()};
 let CU=null;
 const mijote=(k,q)=>{const {x,z}=coin2(q);CU={k,q,x,z,t:rnd(0,1.6),c:rnd(.28,.72),w:.1,b:0,ph:'go'};mode='fish';$('#hud').classList.add('off');fox.ry=Math.atan2(x-fox.x,z-fox.z);tone(420,0,.12,.12,'triangle',620);
  const e=$('#fishui');e.hidden=false;e.innerHTML=`<h2>Ça mijote… Sers au bon moment !</h2><div class="jauge"><b style="left:${(CU.c-CU.w)*100}%;width:${CU.w*200}%"></b><i></i></div><div class="row"><button class="big sm" id="bSv">Servir !</button></div>`;$('#bSv').onclick=sert};
 const stepCuis=(dt,t)=>{if(!CU)return;if(CU.ph==='fin')fox.ry=turn(fox.ry,cy,1-Math.exp(-7*dt));if(trophy){trophy.position.set(fox.x,fox.y+(wear.renard?.h?1.5:1.25)+Math.sin(t*3)*.05,fox.z);trophy.rotation.y=yaw+Math.sin(t*1.6)*.5;trophy.scale.setScalar(1.05)}if(CU.ph!=='go')return;CU.t+=dt;const u=CU.t*.62%2;CU.v=u>1?2-u:u;const i=$('#fishui .jauge i');if(i)i.style.left=CU.v*100+'%';CU.b-=dt;if(CU.b<0){CU.b=.22;emit('puff',CU.x+rnd(-.2,.2),1.05,CU.z,1,.3,.8,.26,1.1);if(Math.random()<.4)tone(rnd(240,420),0,.07,.07,'sine',rnd(500,700))}fox.land=Math.max(fox.land,Math.sin(CU.t*9)>.96?.12:0)};
 const sert=()=>{if(CU?.ph!=='go')return;CU.ph='fin';const k=CU.k,p=PLATS[k],par=Math.abs(CU.v-CU.c)<CU.w+.015;for(const i in p.r)drain(i,p.r[i]);const f=found('q_'+k);if(par)put('q_'+k);if(DU.cuis9?.())put('q_'+k);fait('cuisine');fox.joyT=9;SFX[par?'yay':'grow']();emit('star',CU.x,1.2,CU.z,par?16:6,1.4,1.8,.26,1.2);try{navigator.vibrate?.(30)}catch(e){}
  dropTrophy();trophy=new T.Mesh(lootG('q_'+k),deco);trophy.castShadow=true;fox.root.parent.add(trophy);
- const e=$('#fishui');e.innerHTML=`<img class="catch" src="${pic['q_'+k]}" alt="">${f?'<span class="new">Nouvelle recette !</span>':par?'<span class="new">Parfait !</span>':''}<h2>${p.n}</h2><p>${par?'Cuisson parfaite : deux portions dans ton sac.':'Un peu trop cuit, mais quel parfum ! Une portion dans ton sac.'}</p><div class="row"><button class="big sm" data-a="m">${need.f<97?'Déguster':'Garder'}</button>${peut(p)?'<button class="big sm alt" data-a="r">Encore</button>':''}<button class="big sm alt" data-a="f">Terminé</button></div>`;
- e.querySelector('.row').onclick=x=>{const b=x.target.closest('button')?.dataset.a;if(!b)return;const q=CU.q;finCuis();if(b==='r')mijote(k,q);else if(b==='m'&&need.f<97)goute('q_'+k)};if(f)setTimeout(()=>earn(15),400);save()};
+ const e=$('#fishui');e.innerHTML=`<img class="catch" src="${pic['q_'+k]}" alt="">${f?'<span class="new">Nouvelle recette !</span>':par?'<span class="new">Parfait !</span>':''}<h2>${p.n}</h2><p>${par?'Cuisson parfaite : deux portions dans ton sac.':'Un peu trop cuit, mais quel parfum ! Une portion dans ton sac.'}</p><div class="row"><button class="big sm" data-a="m">${need.f<97||DU.fx50?.(k)?'Déguster':'Garder'}</button>${peut(p)?'<button class="big sm alt" data-a="r">Encore</button>':''}<button class="big sm alt" data-a="f">Terminé</button></div>`;
+ e.querySelector('.row').onclick=x=>{const b=x.target.closest('button')?.dataset.a;if(!b)return;const q=CU.q;finCuis();if(b==='r')mijote(k,q);else if(b==='m'&&(need.f<97||DU.fx50?.(k)))goute('q_'+k)};if(f)setTimeout(()=>earn(15),400);save()};
 const finCuis=()=>{CU=null;dropTrophy();$('#fishui').hidden=true;mode='play';$('#hud').classList.remove('off');fox.joyT=0;if(tuto>=99)goals()};
-const goute=k=>{const p=PLATS[k.slice(2)];drain(k,1);need.f=Math.min(100,need.f+p.f);need.c=Math.min(100,need.c+p.c);need.h=Math.min(100,need.h+8);fait('mange');fox.joyT=2;emit('heart',fox.x,fox.y+1.1,fox.z,6,.7,1.2,.26,1.3);[0,.13,.26].forEach(t=>tone(260+rnd(60),t,.07,.16,'triangle',160));say(fox,auH(['Miam miam miam !','J’en veux encore !','C’est toi le chef !','Mon ventre te dit merci.']));careUI();save()};
+const goute=k=>{DU.mange50?.(k);const p=PLATS[k.slice(2)];drain(k,1);need.f=Math.min(100,need.f+p.f);need.c=Math.min(100,need.c+p.c);need.h=Math.min(100,need.h+8);fait('mange');fox.joyT=2;emit('heart',fox.x,fox.y+1.1,fox.z,6,.7,1.2,.26,1.3);[0,.13,.26].forEach(t=>tone(260+rnd(60),t,.07,.16,'triangle',160));say(fox,auH(['Miam miam miam !','J’en veux encore !','C’est toi le chef !','Mon ventre te dit merci.']));careUI();save()};
 
 /* ---------- l'atelier de Taupinet ---------- */
 const forN=k=>k[1]==='_'?({a:()=>ACC,m:()=>FURN}[k[0]]?.()?.[k.slice(2)].n||(k[0]==='w'?'Papier peint':'Sol')):DECO[k].n,forD=k=>k.startsWith('a_')?'À porter, toi ou tes amis.':k.startsWith('m_')?(FURN[k.slice(2)].fx?'Il brille dans le noir.':'Un meuble tout en cristal.'):k.startsWith('w_')?'Pour tes murs.':k.startsWith('f_')?'Pour tes sols.':'À poser sur ton île, onglet Déco.';
@@ -4330,7 +4330,7 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='4.9',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='5.0',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,7 +4372,7 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['c45_kiosque','La grande déco','Plus de cent nouveaux meubles et objets à poser : lit à baldaquin, lit superposé, vitrine, horloge comtoise, cuisine et salle de bain complètes, kiosque, pergola, cabane, étal de marché… Tout est dans l’onglet Meubles, famille Nouveautés.','4.9'],['c45_arcade','Jeux, plantes et lumières','Billard, baby-foot, flipper, borne d’arcade, harpe et petit train qui tourne. Toute une serre de plantes, des lampions et un néon qui brillent la nuit, et une plage avec château de sable, barque et cocotier.','4.9'],['r_eclat','Les souterrains d’Aube','Dans les ruines des Terres sauvages, un escalier descend sous l’ancienne cité. Chaque jour, de nouveaux étages : des salles, des torches, des Brumeux, un coffre, parfois une fontaine qui soigne. Bats tous les Brumeux pour ouvrir le passage.','4.8'],['c45_lantA','Les Trésors d’Aube','Tous les trois étages, un Golem des profondeurs garde le passage. Les coffres et les Golems donnent des Trésors d’Aube à poser chez toi (onglet Meubles, famille Trésors). À deux sur le même étage, vous jouez ensemble.','4.8'],['oeuf47','Pompon, ta monture','Un œuf tout doux t’attend sur la plage. Garde-le au chaud : il éclot le lendemain. Donne cinq repas à Pompon pour qu’il grandisse, puis monte sur son dos : il court presque deux fois plus vite et saute deux blocs. Touche-le pour lui faire un câlin ou changer sa couleur.','4.7'],['c45_eol','L’électricité','Un onglet « Inventions » : éoliennes, panneaux solaires, câbles et interrupteurs. Relie une source à tes machines, et le courant passe de proche en proche.','4.6'],['c45_tre','Des machines à inventer','Portes automatiques et plaques de pression, tapis roulants, tremplins, ascenseurs, ventilateurs, arroseurs qui arrosent chaque matin, jets d’eau, lampes de couleur…','4.6'],['c45_cri','Chapitre 3 · Le Cœur de lumière','Après le Gardien : une première machine, une porte magique, puis l’énigme des pylônes dans l’arène d’Aube. Au bout, le Cristal de Lueur.','4.6'],['c45_bl_br','Construis en grand','Un onglet « Bâtir » : 14 matières, 11 formes, des fenêtres et des portes. Touche le côté d’un bloc pour poser à côté, garde le doigt appuyé puis glisse pour toute une rangée.','4.5'],['c45_canape','Meuble ta maison','Plus de 70 meubles et objets de déco à poser partout : lits, canapés, cuisine, jardin, et des lampes qui éclairent vraiment la nuit. Une lampe posée sur une table s’y pose, un tableau se colle au mur touché.','4.5'],['c45_coffre','Les coffres','Range ce que tu veux dans des coffres. Ce que tu y ranges reste à toi, même sur une île à deux.','4.5'],['c45_p3','Bâtir à deux','Vos constructions se voient en direct quand vous jouez ensemble, et elles suivent les îles partagées. En vue FPS, vise avec le point : touche pour poser, garde le doigt appuyé pour enlever.','4.5'],['d_coeur','Les Terres sauvages à deux','Pars avec un ami : vous voyez les mêmes Brumeux, vous les battez ensemble, et chacun gagne sa part. Le Gardien se bat à deux aussi, même pour aider un ami.','4.4.1'],['boat','Les Terres sauvages','Chapitre 2 : prends ton bateau vers le nord. Une lande, un bois mort, des falaises et les ruines d’Aube t’attendent.','4.4'],['r_eclat','Les Brumeux','Quatre créatures de la Brume. Elles préviennent avant de frapper : touche le bouton bleu pour esquiver. Battues, elles libèrent une lueur qui te soigne.','4.4'],['r_boisc','Le Gardien de la Brume','Le premier boss : esquive ses charges, et vise son cœur quand il est sonné.','4.4'],['w_aube','La Lame d’Aube','Une nouvelle arme à forger. Et la vue FPS marche aussi dans les Terres sauvages.','4.4'],['lueur29','L’histoire commence','Une brume grise monte à l’horizon et une Lueur s’échoue sur ta plage… Vis le prologue, puis le chapitre 1 : « La forge des Lueurs ».','4.2'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience : des niveaux, des points et quatorze compétences qui changent vraiment le jeu. Touche le badge à côté de ton renard.','4.2'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Glisse le doigt pour regarder, touche l’écran pour agir.','4.2'],['forge30','La forge','Rallume-la avec Barnabé, puis forge des épées, des lances, des marteaux et des armures avec tes minerais.','4.3'],['w_epeec','Le combat','Près d’une cible, le bouton épée apparaît : trois coups d’affilée, le dernier frappe plus fort. Tes armures se voient sur ton renard et te donnent des stats.','4.3']];
+const NEUF9=[['q_curry','La grande cuisine','Seize nouvelles recettes, et chaque plat donne maintenant un pouvoir pour quelques minutes : vitesse, force, cœurs, bouclier, chance, saut ou lueur. Les pastilles sous tes anneaux montrent ce qui est actif.','5.0'],['q_piquenique','Mes plats et le pique-nique','Garde tes plats dans ton sac et mange-les quand tu veux avec le bouton « Mes plats ». Le panier pique-nique et le festin se partagent : tous les amis présents en profitent.','5.0'],['q_croquettes','Cuisiner partout','Cuisine à la cuisinière ou au feu de camp que tu as construits, et à la marmite du camp des Terres sauvages. Les croquettes font grandir Pompon plus vite. Toques de bronze, d’argent et d’or à gagner dans ton carnet.','5.0'],['c45_kiosque','La grande déco','Plus de cent nouveaux meubles et objets à poser : lit à baldaquin, lit superposé, vitrine, horloge comtoise, cuisine et salle de bain complètes, kiosque, pergola, cabane, étal de marché… Tout est dans l’onglet Meubles, famille Nouveautés.','4.9'],['c45_arcade','Jeux, plantes et lumières','Billard, baby-foot, flipper, borne d’arcade, harpe et petit train qui tourne. Toute une serre de plantes, des lampions et un néon qui brillent la nuit, et une plage avec château de sable, barque et cocotier.','4.9'],['r_eclat','Les souterrains d’Aube','Dans les ruines des Terres sauvages, un escalier descend sous l’ancienne cité. Chaque jour, de nouveaux étages : des salles, des torches, des Brumeux, un coffre, parfois une fontaine qui soigne. Bats tous les Brumeux pour ouvrir le passage.','4.8'],['c45_lantA','Les Trésors d’Aube','Tous les trois étages, un Golem des profondeurs garde le passage. Les coffres et les Golems donnent des Trésors d’Aube à poser chez toi (onglet Meubles, famille Trésors). À deux sur le même étage, vous jouez ensemble.','4.8'],['oeuf47','Pompon, ta monture','Un œuf tout doux t’attend sur la plage. Garde-le au chaud : il éclot le lendemain. Donne cinq repas à Pompon pour qu’il grandisse, puis monte sur son dos : il court presque deux fois plus vite et saute deux blocs. Touche-le pour lui faire un câlin ou changer sa couleur.','4.7'],['c45_eol','L’électricité','Un onglet « Inventions » : éoliennes, panneaux solaires, câbles et interrupteurs. Relie une source à tes machines, et le courant passe de proche en proche.','4.6'],['c45_tre','Des machines à inventer','Portes automatiques et plaques de pression, tapis roulants, tremplins, ascenseurs, ventilateurs, arroseurs qui arrosent chaque matin, jets d’eau, lampes de couleur…','4.6'],['c45_cri','Chapitre 3 · Le Cœur de lumière','Après le Gardien : une première machine, une porte magique, puis l’énigme des pylônes dans l’arène d’Aube. Au bout, le Cristal de Lueur.','4.6'],['c45_bl_br','Construis en grand','Un onglet « Bâtir » : 14 matières, 11 formes, des fenêtres et des portes. Touche le côté d’un bloc pour poser à côté, garde le doigt appuyé puis glisse pour toute une rangée.','4.5'],['c45_canape','Meuble ta maison','Plus de 70 meubles et objets de déco à poser partout : lits, canapés, cuisine, jardin, et des lampes qui éclairent vraiment la nuit. Une lampe posée sur une table s’y pose, un tableau se colle au mur touché.','4.5'],['c45_coffre','Les coffres','Range ce que tu veux dans des coffres. Ce que tu y ranges reste à toi, même sur une île à deux.','4.5'],['c45_p3','Bâtir à deux','Vos constructions se voient en direct quand vous jouez ensemble, et elles suivent les îles partagées. En vue FPS, vise avec le point : touche pour poser, garde le doigt appuyé pour enlever.','4.5'],['d_coeur','Les Terres sauvages à deux','Pars avec un ami : vous voyez les mêmes Brumeux, vous les battez ensemble, et chacun gagne sa part. Le Gardien se bat à deux aussi, même pour aider un ami.','4.4.1'],['boat','Les Terres sauvages','Chapitre 2 : prends ton bateau vers le nord. Une lande, un bois mort, des falaises et les ruines d’Aube t’attendent.','4.4'],['r_eclat','Les Brumeux','Quatre créatures de la Brume. Elles préviennent avant de frapper : touche le bouton bleu pour esquiver. Battues, elles libèrent une lueur qui te soigne.','4.4'],['r_boisc','Le Gardien de la Brume','Le premier boss : esquive ses charges, et vise son cœur quand il est sonné.','4.4'],['w_aube','La Lame d’Aube','Une nouvelle arme à forger. Et la vue FPS marche aussi dans les Terres sauvages.','4.4'],['lueur29','L’histoire commence','Une brume grise monte à l’horizon et une Lueur s’échoue sur ta plage… Vis le prologue, puis le chapitre 1 : « La forge des Lueurs ».','4.2'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience : des niveaux, des points et quatorze compétences qui changent vraiment le jeu. Touche le badge à côté de ton renard.','4.2'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Glisse le doigt pour regarder, touche l’écran pour agir.','4.2'],['forge30','La forge','Rallume-la avec Barnabé, puis forge des épées, des lances, des marteaux et des armures avec tes minerais.','4.3'],['w_epeec','Le combat','Près d’une cible, le bouton épée apparaît : trois coups d’affilée, le dernier frappe plus fort. Tes armures se voient sur ton renard et te donnent des stats.','4.3']];
 const nv9=s=>String(s||0).split('.').reduce((t,x,i)=>t+(+x||0)*([1e4,100,1][i]||0),0);const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.filter(q=>!q[3]||!v||nv9(q[3])>nv9(v)).map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
@@ -7337,7 +7337,7 @@ if(window.__manual)Object.assign(DU.T,{HW35,B:()=>B35,entreArene35,victoire35,ra
 
 /* la vie, la barre du boss et les messages se rangent sous les anneaux, quelle que soit la hauteur de la mission */
 DU.pile9=b=>{const P=$('#pv34');if(!P)return;if(!document.body.classList.contains('w33')){if(P.style.top)P.style.top='';return}
- const c=$('#care'),y1=(c&&c.offsetHeight?c.offsetTop+c.offsetHeight:b+50)+8,hP=P.offsetHeight||30;P.style.top=y1+'px';
+ const c=$('#care'),bf=$('#bf50'),yb=bf&&bf.style.display!=='none'&&bf.offsetHeight?bf.offsetHeight+8:0,y1=(c&&c.offsetHeight?c.offsetTop+c.offsetHeight:b+50)+8+yb,hP=P.offsetHeight||30;P.style.top=y1+'px';
  const B=$('#boss35'),y2=y1+hP+10;if(B)B.style.top=y2+'px';const on=B&&B.classList.contains('on');
  $('#toast').style.setProperty('top',(on?y2+(B.offsetHeight||44)+12:y2+2)+'px','important')};
 /* =====================================================================
@@ -8289,6 +8289,260 @@ const entree41=()=>{if(!CT||CT.k!=='w'||CT.e41)return;const [x,z]=ENTREE41,y=hW3
 {const b0=DU.butW9;DU.butW9=()=>{const D=DJ41;if(!D||fox.x<DJX41)return b0?.();return{ic:'r_eclat',t:`Souterrains d’Aube · étage ${D.L.f}`,d:D.scelle?(D.L.boss?'Bats le Golem des profondeurs pour ouvrir le passage.':`Brumeux restants : ${D.reste??'…'}. Ensuite, le passage s’ouvre.`):'Le passage vers l’étage suivant est ouvert. Ou remonte à la surface.'}}}
 {const c0=DU.cibleW9;DU.cibleW9=()=>{const D=DJ41;if(!D||fox.x<DJX41){const r=c0?.();if(r||(HI29().e|0)<15||mode!=='play')return r;return null}if(!D.scelle&&mode==='play')return{x:D.bx,z:D.bz,y:1.6};return null}}
 if(window.__manual)Object.assign(DU.T,{gen41,batit41,descend41,remonte41,DJ41:()=>DJ41,ouvreCoffre41,ENTREE41,case41});
+/* ---------- 5.x · chapitre 4, l'île des nuages : les créatures de l'Orage ----------
+   Des nuages que la Brume a rendus grincheux. Battus, ils redeviennent de petits nuages blancs et filent. */
+const C50={k:'#26304a',d:'#37446a',m:'#52628f',l:'#8797c4',x:'#b9c6ea',nu:'#f4f6ff',nu2:'#dfe5f7',nu3:'#c3cbe4',co:'#efe2b8',co2:'#d2bf86',gl:'#fffbe6',gl2:'#ffe46a',gl3:'#7fe9ff',cr:'#a9ecff',or:'#f2c14e'};
+const cristM50=new T.MeshLambertMaterial({vertexColors:true,emissive:'#3aa6ff',emissiveIntensity:.65,transparent:true,opacity:.93});
+const nuage50=(n,r,y0,y1,s0,s1,o=.38)=>voile32(n,r,y0,y1,s0,s1,'#f2f5ff',o);
+const eclair50=(pts,r=.02)=>pts.slice(1).map((p,i)=>SEG32(shard32,C50.gl2,pts[i],p,r,r*.7));
+/* une chaîne de segments qui s'affine (cornes, moustaches, queues) */
+const chaine50=(pts,c,r0,r1,g=cone32)=>pts.slice(1).map((p,i)=>{const t=i/(pts.length-1),u=(i+1)/(pts.length-1);return SEG32(g,typeof c==='function'?c(i):c,pts[i],p,r0+(r1-r0)*t,r0+(r1-r0)*u)});
+
+/* un tube lisse qui s'affine : des cylindres et une boule à chaque jointure */
+const tube50=(pts,c,r0,r1)=>{const n=pts.length-1,L=[];for(let i=0;i<n;i++){const r=r0+(r1-r0)*(i+.5)/n,col=typeof c==='function'?c(i):c;L.push(SEG32(Cyl,col,pts[i],pts[i+1],r,r),P(Sml,col,...pts[i+1],r*.98))}L.push(P(Sml,typeof c==='function'?c(0):c,...pts[0],r0));return L};
+/* ---------- 1 · le Nuageon : petit, il vole en bande et lance de petits éclairs ---------- */
+const nuageon50=()=>{
+ const corps=pa32([P(Sph,C50.nu2,0,.55,0,.33,.29,.31),P(Sph,C50.nu,-.2,.62,.04,.2,.18,.2),P(Sph,C50.nu,.21,.6,.02,.2,.18,.19),P(Sph,C50.nu,0,.78,-.04,.22,.17,.2),P(Sph,C50.nu,.1,.71,.16,.15,.13,.13),P(Sph,C50.nu,-.12,.73,.13,.14,.12,.12),P(Sph,C50.nu,0,.62,-.26,.18,.16,.15),
+  P(Sph,C50.nu3,0,.42,0,.31,.15,.29),P(Sph,C50.d,0,.36,0,.24,.09,.23),
+  P(Sph,C50.k,0,.55,.235,.21,.15,.1),
+  [-2,-1,0,1,2].map(i=>PD32(cone32,C50.nu,i*.04,.475,.322,.014,.045,.014,0,-1,.3)),
+  [-1,1].map(k=>[P(Sph,C50.nu2,k*.37,.5,.08,.1,.09,.1),P(Sph,C50.nu,k*.43,.46,.13,.07)])]);
+ const yeux=pa32([yeux32(.085,.58,.315,.07,.04,.35,C50.gl2),[-1,1].map(k=>P(Sml,C50.gl,k*.44,.46,.2,.028))],glowM32,false);
+ const crist=pa32([PD32(shard32,C50.cr,0,.93,-.06,.05,.2,.05,0,1,-.25),PD32(shard32,C50.cr,.12,.87,-.04,.035,.14,.035,.5,1,-.2),PD32(shard32,C50.cr,-.12,.87,-.04,.035,.13,.035,-.5,1,-.2)],cristM50);
+ const foudre=pa32([eclair50([[0,.33,-.12],[.07,.2,-.18],[-.04,.1,-.24],[.05,-.02,-.3]],.03),[-1,1].map(k=>eclair50([[k*.44,.46,.2],[k*.5,.36,.26],[k*.46,.3,.32]],.014))],glowM32,false);
+ const g=grp32(0,.25,0,corps,yeux,crist,foudre,halosY32(.085,.58,.34,.3,C50.gl2),halo32(C50.gl2,.5,.05,-.02,-.3,.6),nuage50(6,.32,.4,.8,.35,.6));
+ g.userData={k:'nuageon',h:1.25,p:{corps,yeux,crist,foudre}};return g};
+
+/* ---------- 2 · la Raie des nuées : elle plane, plonge et fouette avec sa queue de cristal ---------- */
+const aile50=k=>{const S=[[.42,0,-.04,.33,.075,.33],[.76,.06,-.15,.23,.055,.21],[1.02,.15,-.26,.13,.04,.1]];
+ const a=pa32([S.map(([x,y,z,sx,sy,sz],i)=>[P(Sph,i===2?C50.d:C50.m,k*x,y,z,sx,sy,sz,0,0,k*(.1+i*.15)),P(Sph,C50.l,k*x,y+sy*.45,z-.02,sx*.82,sy*.6,sz*.8,0,0,k*(.1+i*.15)),P(Sph,C50.nu2,k*x,y-sy*.5,z+.02,sx*.85,sy*.5,sz*.85,0,0,k*(.1+i*.15))]),
+  P(Sph,C50.k,k*.55,.03,.22,.2,.04,.06,0,-k*.5,k*.12),[0,1,2,3].map(i=>P(Sml,C50.nu,k*(.33+i*.19),.085+i*.035,-.06-i*.06,.045,.014,.045))]);
+ const r=pa32([[0,1,2].map(i=>PD32(Cyl,C50.gl3,k*(.3+i*.24),.085+i*.045,-.05-i*.07,.012,.2,.012,1,.12+i*.06,-.25)),[0,1,2].map(i=>P(Sml,C50.gl,k*(.42+i*.24),.095+i*.05,-.12-i*.07,.018))],glowM32,false);
+ const g=grp32(0,0,0,a,r);nuage50(3,.15,.08,.2,.25,.4,.32).forEach(m=>{m.position.x+=k*1.08;m.position.z-=.28;g.add(m)});return g};
+const raie50=()=>{
+ const corps=pa32([P(Sph,C50.m,0,0,0,.44,.16,.6),P(Sph,C50.l,0,.07,-.04,.36,.11,.5),P(Sph,C50.nu2,0,-.07,.06,.38,.09,.5),
+  [0,1,2,3,4,5].map(i=>P(Sph,i%2?C50.nu:C50.nu2,0,.15+Math.sin(i)*.01,.18-i*.13,.11-i*.012,.07,.1)),
+  [-1,1].map(k=>chaine50([[k*.2,0,.48],[k*.27,.03,.66],[k*.25,.09,.8],[k*.16,.13,.86]],C50.d,.08,.022)),
+  [-1,1].map(k=>[0,1,2].map(i=>P(Sml,C50.x,k*(.12+i*.07),.135-i*.01,-.05-i*.08,.035,.01,.035))),P(Sph,C50.k,0,0,.53,.19,.07,.07)]);
+ const queue=pa32([chaine50([[0,0,-.55],[0,.02,-.95],[.04,.05,-1.35],[0,.08,-1.7]],i=>i<2?C50.d:C50.k,.05,.014,Cyl)]);
+ const pointe=pa32([PD32(shard32,C50.cr,0,.09,-1.82,.055,.22,.055,0,0,-1),PD32(shard32,C50.cr,.06,.08,-1.73,.035,.14,.035,.6,0,-1),PD32(shard32,C50.cr,-.06,.08,-1.73,.035,.14,.035,-.6,0,-1)],cristM50);
+ const yeux=pa32([[-1,1].map(k=>[P(Sml,C50.gl3,k*.32,.04,.44,.065,.045,.035),P(Sml,C50.gl,k*.33,.05,.47,.03,.022,.015)])],glowM32,false);
+ const A1=aile50(1),A2=aile50(-1);
+ const g=grp32(0,1.2,0,corps,queue,pointe,yeux,A1,A2,halo32(C50.gl3,.5,0,.09,-1.84,.75),halosY32(.32,.04,.5,.26,C50.gl3));
+ g.userData={k:'raie',h:1.7,p:{corps,ailes:[A1,A2],queue}};return g};
+
+/* ---------- 3 · le Bélier d'orage : il charge tête baissée, ses cornes de glace crépitent ---------- */
+const corneM50=new T.MeshLambertMaterial({vertexColors:true,emissive:'#2a8cff',emissiveIntensity:.3});
+const corne50=k=>{const L=[];for(let i=0;i<=20;i++){const a=i*.4,r=.24-i*.0085;L.push([k*(.13+i*.0075),.85+Math.cos(a)*r,.45-Math.sin(a)*r])}return tube50(L,i=>i%2?'#a6e0f7':'#cdf3ff',.095,.028)};
+const belier50=()=>{
+ const pattes=[-1,1].flatMap(a=>[-1,1].map(b=>[SEG32(Cyl,C50.k,[a*.2,.5,b*.26],[a*.21,.12,b*.27],.088,.072),P(Sph,C50.nu,a*.21,.4,b*.27,.11,.08,.11),P(Cyl,C50.k,a*.21,.1,b*.27,.08,.04,.08),P(Cyl,C50.or,a*.21,.05,b*.27,.082,.1,.082)]));
+ const laine=[[0,.7,0,.44,.32,.54],[0,.88,-.08,.34,.22,.4],[-.24,.75,.16,.22],[.24,.75,.16,.22],[-.26,.73,-.2,.23],[.26,.73,-.2,.23],[0,.92,.14,.2],[0,.9,-.36,.2],[-.16,.97,-.04,.18],[.16,.97,-.04,.18],[0,.62,-.45,.17],[-.3,.6,0,.18],[.3,.6,0,.18]];
+ const corps=pa32([pattes,laine.map(([x,y,z,sx,sy=sx,sz=sx],i)=>P(Sph,i%4===3?C50.x:i%3?C50.nu:C50.nu2,x,y,z,sx,sy,sz)),P(Sph,C50.nu3,0,.56,0,.38,.16,.46),P(Sph,C50.x,0,.5,0,.3,.08,.38),
+  P(Sph,C50.k,0,.82,.55,.17,.18,.21),PD32(Sph,C50.k,0,.72,.72,.105,.2,.1,0,-.55,1),PD32(Sph,C50.d,0,.66,.82,.085,.11,.075,0,-.55,1),P(Sml,'#1b2238',0,.62,.9,.05,.03,.035),
+  [-1,1].map(k=>[P(Sml,'#11172a',k*.03,.635,.915,.012),PD32(Sph,C50.k,k*.12,.92,.64,.07,.025,.06,k*.6,1,.3),PD32(Sph,C50.d,k*.21,.79,.5,.05,.13,.03,k,.05,.1)]),
+  P(Sph,C50.nu,0,1.0,.52,.14,.09,.12),P(Sph,C50.nu2,0,.6,-.58,.1)]);
+ const yeux=pa32([[-1,1].map(k=>[P(Sml,C50.gl2,k*.13,.86,.65,.025,.04,.045,0,k*.9,k*.4),P(Sml,C50.gl,k*.142,.86,.66,.012,.02,.022,0,k*.9,k*.4)]),eclair50([[-.03,1.0,.62],[.025,.95,.68],[-.015,.9,.7],[.02,.85,.73]],.012)],glowM32,false);
+ const cornes=pa32([corne50(1),corne50(-1)],corneM50);
+ const foudre=pa32([[-1,1].map(k=>eclair50([[k*.38,1.02,.46],[k*.46,1.13,.4],[k*.42,1.21,.5],[k*.5,1.3,.44]],.013)),eclair50([[.12,1.0,-.1],[.2,1.12,-.06],[.15,1.2,-.14]],.01)],glowM32,false);
+ const g=grp32(0,0,0,corps,yeux,cornes,foudre,halosY32(.14,.86,.67,.2,C50.gl2),[-1,1].map(k=>halo32(C50.gl3,.6,k*.32,.86,.46,.5)),nuage50(5,.45,.55,1,.4,.75,.32));
+ g.userData={k:'belier',h:1.6,p:{corps,yeux,cornes,foudre}};return g};
+
+/* ---------- 4 · le Dragon des Nuées : le gardien de la Tempête, couronné de cristal ---------- */
+const dragon50=()=>{
+ const N=18,pts=[];for(let i=0;i<=N;i++){const t=i/N;pts.push([Math.sin(t*Math.PI*1.7)*1.5*Math.min(1,t*2.2),2.05+Math.sin(t*Math.PI*2.1+.35)*.8+t*.8,1.0-t*6.2])}
+ const segs=[],ventre=[],crins=[],dos=[];
+ for(let i=0;i<N;i++){const a=pts[i],b=pts[i+1],r=.42*(1-i/N*.8),d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.hypot(...d),c=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];
+  segs.push(PD32(Sph,C50.m,c[0],c[1],c[2],r,L*1.2,r,d[0],d[1],d[2]),PD32(Sph,C50.d,c[0],c[1]+r*.42,c[2],r*.62,L*1.05,r*.55,d[0],d[1],d[2]));
+  ventre.push(PD32(Sph,i%2?C50.x:'#ccd6f2',c[0],c[1]-r*.48,c[2],r*.72,L*.62,r*.55,d[0],d[1],d[2]));
+  crins.push(P(Sph,C50.nu,c[0],c[1]+r*.86,c[2],r*.55,r*.42,r*.6),P(Sph,C50.nu2,c[0]+r*.36,c[1]+r*.68,c[2]-.05,r*.38),P(Sph,C50.nu2,c[0]-r*.36,c[1]+r*.7,c[2]+.05,r*.36));
+  if(i%2===1)dos.push(PD32(shard32,C50.cr,c[0],c[1]+r*1.2,c[2],r*.2,r*.9,r*.2,0,1,-.55))}
+ const [hx,hy,hz]=pts[0],H=(x,y,z)=>[hx+x,hy+y,hz+z];
+ const tete=[P(Sph,C50.m,...H(0,.1,0),.42,.36,.46),P(Sph,C50.l,...H(0,.27,.2),.25,.12,.3),
+  P(Sph,C50.m,...H(0,.05,.56),.26,.18,.52),P(Sph,C50.l,...H(0,.15,.62),.17,.085,.42),P(Sph,C50.d,...H(0,.07,1.02),.15,.1,.11),
+  [-1,1].map(k=>P(Sph,C50.d,...H(k*.17,-.03,.68),.075,.075,.36)),
+  PD32(Sph,C50.d,...H(0,-.22,.52),.22,.42,.09,0,-.32,1),PD32(Sph,C50.x,...H(0,-.28,.46),.17,.34,.05,0,-.32,1),P(Sph,'#1b2238',...H(0,-.11,.66),.17,.06,.34),
+  [-1,1].map(k=>[PD32(Sph,C50.k,...H(k*.22,.3,.42),.15,.055,.14,k*.5,1,.4),P(Sml,C50.k,...H(k*.06,.1,1.12),.025),
+   [0,1,2,3,4].map(i=>PD32(cone32,'#fbf7f0',...H(k*(.08+i*.04),-.07,1.0-i*.1),.02,.07,.02,0,-1,.1)),PD32(cone32,'#fbf7f0',...H(k*.14,-.12,.9),.03,.13,.03,0,-1,.15),
+   [0,1,2,3].map(i=>PD32(cone32,'#fbf7f0',...H(k*(.07+i*.045),-.3,.86-i*.11),.018,.06,.018,0,1,.4)),
+   chaine50([H(k*.17,.36,.1),H(k*.38,.7,-.25),H(k*.46,.96,-.7),H(k*.4,1.1,-1.1)],i=>i%2?C50.co2:C50.co,.1,.022),
+   chaine50([H(k*.36,.04,.2),H(k*.58,0,-.04),H(k*.7,.08,-.32)],C50.co2,.06,.014),
+   [0,1,2].map(i=>P(Sph,i%2?C50.nu2:C50.nu,...H(k*(.26+i*.1),-.3-i*.04,.22-i*.12),.13,.11,.12))]),
+  [0,1,2,3,4,5,6].map(i=>{const a=i*.9-.2;return P(Sph,i%2?C50.nu:C50.nu2,...H(Math.cos(a)*.44,.14+Math.sin(a)*.33,-.18),.24,.2,.21)})];
+ const patte=(j,k)=>{const [x,y,z]=pts[j];return[chaine50([[x+k*.28,y-.12,z],[x+k*.46,y-.48,z+.2],[x+k*.44,y-.74,z+.36]],C50.m,.12,.08,Cyl),P(Sph,C50.nu,x+k*.32,y-.16,z,.17,.14,.16),P(Sph,C50.d,x+k*.44,y-.76,z+.38,.09,.06,.1),[-1,0,1].map(q=>PD32(cone32,C50.co,x+k*.44+q*.06,y-.83,z+.45,.032,.14,.032,q*.3,-.7,1))]};
+ const corps=pa32([segs,ventre,crins,tete,[-1,1].map(k=>[patte(2,k),patte(10,k)])]);
+ const yeux=pa32([[-1,1].map(k=>[P(Sml,C50.gl2,...H(k*.235,.2,.48),.085,.055,.045,0,k*.45,k*.32),P(Sml,C50.gl,...H(k*.245,.205,.515),.038,.025,.018,0,k*.45,k*.32)]),[-1,1].map(k=>P(Sml,C50.gl3,...H(k*.06,.1,1.13),.022))],glowM32,false);
+ const moust=pa32([[-1,1].map(k=>chaine50([H(k*.18,.02,.98),H(k*.5,-.04,1.04),H(k*.82,-.2,.84),H(k*1.0,-.42,.48),H(k*1.12,-.56,.06),H(k*1.3,-.58,-.36)],C50.gl3,.028,.008,Cyl))],glowM32,false);
+ const [cx,cy,cz]=pts[1];
+ const coeur=pa32([P(Sph,C50.gl3,cx,cy-.34,cz+.14,.15),P(Sph,C50.gl,cx,cy-.34,cz+.25,.07)],glowM32,false);
+ const couronne=pa32([dos,PD32(shard32,C50.cr,...H(0,.6,.12),.09,.44,.09,0,1,-.2),[-1,1].map(k=>[PD32(shard32,C50.cr,...H(k*.14,.52,.14),.065,.32,.065,k*.45,1,-.15),PD32(shard32,'#d8f7ff',...H(k*.27,.44,.18),.045,.22,.045,k*.9,1,-.05)]),
+  [0,1,2,3,4].map(i=>PD32(shard32,i%2?'#d8f7ff':C50.cr,pts[N][0]+(i-2)*.1,pts[N][1]+.04,pts[N][2]-.05,.07,.42-Math.abs(i-2)*.08,.03,(i-2)*.55,.4,-1))],cristM50);
+ const g=grp32(0,0,0,corps,yeux,moust,coeur,couronne,[-1,1].map(k=>halo32(C50.gl2,.65,...H(k*.24,.2,.56),.8)),halo32(C50.gl3,1.2,cx,cy-.34,cz+.24,.8),halo32(C50.gl3,1.1,...H(0,.76,.1),.55),
+  pts.filter((_,i)=>i%2).flatMap(([x,y,z])=>nuage50(2,.3,y-.2,y+.6,.5,.9,.3).map(m=>{m.position.x+=x;m.position.z+=z;return m})));
+ g.userData={k:'dragon',h:4.6,p:{corps,yeux,moust,coeur,couronne}};return g};
+const MK50={nuageon:nuageon50,raie:raie50,belier:belier50,dragon:dragon50};
+
+/* ---------- la vitrine du ciel : pour regarder les créatures avant de les lâcher ---------- */
+let VS50=null;
+const mkVS50=()=>{const s=new T.Scene();
+ const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#4f8fe0');g.addColorStop(.38,'#8fbdf0');g.addColorStop(.62,'#d9d4f0');g.addColorStop(.8,'#f7d6e4');g.addColorStop(1,'#ffe8c8');x.fillStyle=g;x.fillRect(0,0,4,256);
+ const bg=new T.CanvasTexture(c);bg.colorSpace=T.SRGBColorSpace;s.background=bg;s.fog=new T.Fog('#dfe6f7',22,70);
+ const W=new T.Group();W.position.set(VX32,VY32,VZ32);s.add(W);s.userData.W=W;
+ s.add(new T.HemisphereLight('#eef4ff','#8aa07a',1.45));
+ const k=new T.DirectionalLight('#fff0d8',2.5);k.position.set(VX32-6,VY32+9,VZ32+8);k.target.position.set(VX32,VY32,VZ32);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});k.shadow.bias=-.0006;k.shadow.normalBias=.03;s.add(k,k.target);
+ const f=new T.DirectionalLight('#bcd6ff',1.1);f.position.set(VX32+7,VY32+4,VZ32+8);f.target.position.set(VX32,VY32+1,VZ32);s.add(f,f.target);
+ const r=new T.DirectionalLight('#ffd6f0',1.2);r.position.set(VX32+6,VY32+5,VZ32-9);r.target.position.set(VX32,VY32,VZ32);s.add(r,r.target);
+ /* une île d'herbe posée sur une mer de nuages */
+ const ile=[P(new T.CylinderGeometry(9.5,7.5,2.2,40),'#a98f78',0,-1.15,0),P(new T.CylinderGeometry(9.6,9.5,.22,40),'#8fcf7a',0,-.1,0)];
+ const fl=[];for(let i=0;i<160;i++){const a=Math.random()*6.3,d=1.4+Math.random()*7.6,X=Math.sin(a)*d,Z=Math.cos(a)*d;if(i%4)fl.push(PD32(cone32,['#79b866','#8fcf7a','#6aa95a'][i%3],X,.08,Z,.025,.2+Math.random()*.12,.025,Math.sin(a)*.3,1,Math.cos(a)*.3));else fl.push(P(Sml,['#fbf7f0','#f4a7b9','#f6d877','#c6b2ec'][i%4],X,.05,Z,.045,.03,.045))}
+ const cr=[];[[-4.6,-3.8,1.2],[5,-3.2,.9],[-6,1.6,.7],[3.4,-6,1.4]].forEach(([X,Z,h],i)=>{cr.push(PD32(shard32,C50.cr,X,h*.45,Z,.22*h,h,.22*h,(i%2?.2:-.2),1,.1),PD32(shard32,'#d8f7ff',X+.35,h*.25,Z+.2,.12*h,h*.55,.12*h,.6,1,.2),PD32(shard32,C50.cr,X-.3,h*.2,Z+.15,.1*h,h*.45,.1*h,-.6,1,-.1))});
+ const te=[];[[-5.2,-5.4,2.8],[-3.2,-6.4,1.6],[5.6,-4.8,2.2]].forEach(([X,Z,h],i)=>{te.push(P(new T.CylinderGeometry(.34,.38,h,14),'#f4f1ea',X,h/2,Z),P(rbox(.95,.18,.95,.05),'#e2c27a',X,h+.08,Z,1,1,1,0,i*.5,0),P(rbox(.95,.16,.95,.05),'#e2c27a',X,.08,Z,1,1,1,0,i*.5,0))});te.push(P(rbox(3.2,.3,.8,.06),'#f4f1ea',-4.2,3.05,-5.8,1,1,1,0,.25,.04));
+ const nu=[];for(let i=0;i<120;i++){const a=i/120*Math.PI*2+Math.random()*.1,d=10+Math.random()*12,q=.8+Math.random()*1.6;nu.push(P(Sph,i%3?'#f6f8ff':'#e6ebfa',Math.sin(a)*d,-.6-Math.random()*.8,Math.cos(a)*d,q*1.6,q*.7,q*1.3))}
+ const ro=[];[[-8,4.5,-12,1.6],[9,6,-14,2.2],[13,3.5,-6,1.2],[-14,6.5,-4,1.8]].forEach(([X,Y,Z,q])=>{ro.push(P(new T.ConeGeometry(1,2,8),'#a98f78',X,Y-q*.8,Z,q,q*.9,q,Math.PI,0,0),P(new T.CylinderGeometry(1,1,.3,10),'#8fcf7a',X,Y+.15,Z,q*1.02,1,q*1.02),P(Sph,'#79b866',X+q*.3,Y+.5,Z,q*.35))});
+ W.add(pa32([ile,fl,te,ro]),pa32([nu],new T.MeshLambertMaterial({vertexColors:true}),false),pa32([cr],cristM50));
+ voile32(36,16,-.4,.6,3,7,'#f6f8ff',.4).forEach(m=>{m.position.y-=.3;W.add(m)});
+ const sp=new T.BufferGeometry(),A=new Float32Array(180);for(let i=0;i<60;i++){A[i*3]=(Math.random()-.5)*16;A[i*3+1]=.4+Math.random()*4;A[i*3+2]=(Math.random()-.5)*16-2}sp.setAttribute('position',new T.BufferAttribute(A,3));
+ W.add(new T.Points(sp,new T.PointsMaterial({map:halo29,color:'#fff2b0',size:.12,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false})));
+ return s};
+const vit50=(L,c,fov=38)=>{VS50||=mkVS50();const W=VS50.userData.W;(W.userData.M||[]).forEach(o=>W.remove(o));const M=[];
+ for(const [k,x,z,ry] of L){const o=k==='renard'?fox.root.clone(true):MK50[k]();if(k==='renard'){o.position.set(x,0,z);o.visible=true}else{o.position.x+=x;o.position.z+=z}o.rotation.y=ry||0;W.add(o);M.push(o)}
+ W.userData.M=M;VIT32={s:VS50,cam:c,fov,fd:Math.hypot(c[0]-c[3],c[1]-c[4],c[2]-c[5])};return M.length};
+if(window.__manual)Object.assign(DU.T,{vit50,MK50});
+/* ---------- 5.0 · la grande cuisine : des plats qui donnent des pouvoirs ----------
+   Chaque plat a un effet (vitesse, force, cœurs, bouclier, chance, saut, lueur, énergie, Pompon).
+   On cuisine au fourneau de la maison, à la cuisinière ou au feu de camp qu'on a construits, et au camp des Terres sauvages.
+   Les plats se gardent dans le sac et se mangent quand on veut (bouton « Mes plats »). Certains se partagent avec les amis présents. */
+const EF50={
+ vit:{n:'Vitesse',t:'Tu cours plus vite.',s:{vit:25},d:240,c:'#4fa8e8',ic:'<path d="M4 15c4-1 6-4 8-8 1 4 4 6 8 7"/><path d="M3 19h6M5 11.5h4"/>'},
+ atk:{n:'Force',t:'Tes coups font plus mal.',s:{atk:4},d:240,c:'#f07a4a',ic:'<path d="M14 4l6 6-9 9H5v-6zM12 6l6 6"/>'},
+ vie:{n:'Cœurs',t:'Tous tes cœurs reviennent, et 12 de vie en plus.',s:{vie:12},d:300,c:'#f0708f',ic:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'},
+ def:{n:'Bouclier',t:'Tu reçois moins de coups.',s:{def:8},d:240,c:'#7c8fe0',ic:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>'},
+ chance:{n:'Chance',t:'30 % de noisettes en plus.',s:{chance:12},d:300,c:'#4fae6a',ic:'<path d="M12 12C9 7 4 9 6 12s6 0 6 0zm0 0c5-3 3-8 0-6s0 6 0 6zm0 0c3 5 8 3 6 0s-6 0-6 0zm0 0c-5 3-3 8 0 6s0-6 0-6zm0 0l3 8"/>'},
+ saut:{n:'Saut',t:'Tu sautes deux blocs d’un coup.',d:240,c:'#e0a22a',ic:'<path d="M12 20V6M7 11l5-5 5 5M8 20h8"/>'},
+ lueur:{n:'Lueur',t:'Une douce lumière te suit dans le noir.',d:360,c:'#e0b83a',ic:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'},
+ ener:{n:'Énergie',t:'Ton énergie remonte au maximum.',d:0,c:'#8f86e0',ic:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'},
+ pompon:{n:'Pompon',t:'Pompon grandit plus vite, ou file encore plus vite.',d:300,c:'#e884aa',ic:'<circle cx="12" cy="14" r="5.5"/><circle cx="7.5" cy="7" r="2.2"/><circle cx="16.5" cy="7" r="2.2"/>'}};
+const FX50={velout:['vie'],champf:['lueur'],saladej:['vit'],maisg:['saut'],pain:['def'],brochette:['atk'],sushi:['chance'],ratat:['vie','def'],pizza:['atk','vit'],confit:['ener'],jus:['vit'],tartef:['chance'],gateaum:['ener','chance'],crepes:['saut','ener'],festin:['vit','atk','vie','def','chance'],
+ soupep:['vie'],popcorn:['saut'],galette:['def'],smoothie:['vit'],glace:['vit','ener'],chips:['lueur'],brioche:['chance'],curry:['atk','vie'],gratin:['def','vie'],tartine:['lueur'],bento:['vit','chance'],beignets:['saut','vit'],croquettes:['pompon'],piquenique:['vit','chance','vie'],onigiri:['def'],nuages:['saut','chance']};
+const PART50=new Set(['festin','piquenique']);
+
+/* ---------- seize nouvelles recettes ---------- */
+const champ50=(x,y,z,s,c='#e8b06a')=>[P(Cyl,'#fff1df',x,y,z,.022*s,.05*s,.022*s),P(new T.SphereGeometry(1,14,8,0,6.3,0,1.6),c,x,y+.025*s,z,.055*s,.04*s,.055*s)];
+Object.assign(PLATS,{
+ soupep:{n:'Soupe de poisson',pr:64,f:56,c:12,r:{poisson:1,carotte:1,tomate:1},g:()=>[bol('#8fc7ea','#ffb06a'),P(Sph,'#ff9a5c',.08,.225,.05,.06,.015,.06),P(Cyl,'#ff8a3c',-.1,.226,-.04,.05,.012,.05),P(Cyl,'#ff8a3c',.02,.226,-.12,.045,.012,.045),mv(FISH.sardine.g(),.06,.12,-.02,.42,.5,0,.7),P(tear,'#8fd47a',-.12,.25,.1,.04,.08,.015,-1.2),mv(face(0,0,1.5,.09),0,.12,.27)]},
+ popcorn:{n:'Pop-corn',pr:48,f:30,c:16,r:{mais:3},g:()=>[P(new T.CylinderGeometry(.24,.17,.42,16),'#ff6a6a',0,.21,0),[0,1,2,3,4,5,6,7].map(i=>P(new T.CylinderGeometry(.242,.172,.42,16,1,true,i*.785,.39),'#fffaf1',0,.21,0)),Array.from({length:18},(_,i)=>P(Sml,i%3?'#fff6d8':'#ffe08a',Math.cos(i*2.4)*.17*Math.sqrt((i%5+1)/5),.45+(i%4)*.04,Math.sin(i*2.4)*.17*Math.sqrt((i%5+1)/5),.065,.055,.065)),mv(face(0,0,1.3,.08),0,.2,.218)]},
+ galette:{n:'Galette aux champignons',pr:52,f:44,c:10,r:{ble:2,champi:1},g:()=>[assiette('#ffd45e'),P(Cyl,'#c8915e',0,.075,0,.3,.03,.3),P(rbox(.3,.035,.3,.02),'#fff1c8',0,.1,0,1,1,1,0,Math.PI/4,0),champ50(-.15,.1,-.08,.8),champ50(.16,.1,-.05,.75),P(Cyl,'#fff1df',0,.15,.02,.05,.1,.05),P(new T.SphereGeometry(1,16,9,0,6.3,0,1.6),'#e8b06a',0,.2,.02,.13,.09,.13),[0,1,2].map(i=>P(Sml,'#fff1df',Math.cos(i*2.1+.4)*.07,.28,.02+Math.sin(i*2.1+.4)*.07,.02,.008,.02)),P(tear,'#8fd47a',.12,.13,.12,.03,.06,.012,-1.2),mv(face(0,0,.9,.06),0,.23,.14)]},
+ smoothie:{n:'Smoothie fraise-miel',pr:58,f:28,c:20,r:{fraise:2,miel:1},g:()=>[P(new T.CylinderGeometry(.16,.12,.42,20),'#ff9db4',0,.21,0),P(tore(.16,.018),'#fffaf1',0,.42,0,1,1,1,HP),P(Cyl,'#fff1df',0,.43,0,.15,.02,.15),P(Cyl,'#7fd0ff',.06,.55,0,.016,.3,.016,0,0,-.3),P(tear,'#ff6f7d',-.14,.45,.04,.05,.06,.05,0,0,.5),P(tear,'#8fd47a',-.15,.51,.04,.02,.04,.01),mv(face(0,0,1.2,.07),0,.2,.155)]},
+ glace:{n:'Coupe glacée',pr:62,f:26,c:26,r:{fraise:2,pasteque:1},g:()=>[P(new T.CylinderGeometry(.2,.07,.18,18),'#bfe8f7',0,.2,0),P(Cyl,'#bfe8f7',0,.07,0,.025,.12,.025),P(Cyl,'#bfe8f7',0,.006,0,.1,.012,.1),P(Sph,'#ff9a9a',-.07,.31,0,.11),P(Sph,'#ffd0dd',.08,.32,.02,.1),P(Sph,'#a5e88a',0,.39,-.03,.09),P(tear,'#ff6f7d',0,.48,-.02,.03,.05,.03),P(Cyl,'#e8b878',.13,.41,-.05,.012,.16,.012,0,0,-.5),mv(face(0,0,1.1,.07),0,.22,.175)]},
+ chips:{n:'Chips de carotte',pr:40,f:26,c:10,r:{carotte:3},g:()=>[bol('#ffd9a8','#ff9a4d'),Array.from({length:9},(_,i)=>P(Cyl,i%2?'#ff9a4d':'#ffb06a',Math.cos(i*.7)*.14*(i%3?1:.5),.23+(i%3)*.02,Math.sin(i*.7)*.14*(i%3?1:.5),.06,.01,.06,.4*(i%2),i,0)),P(tear,'#8fd47a',0,.31,0,.04,.08,.015),mv(face(0,0,1.5,.09),0,.12,.27)]},
+ brioche:{n:'Brioche aux fraises',pr:88,f:58,c:26,r:{ble:2,fraise:1,miel:1},g:()=>[assiette('#ff9db4'),P(Sph,'#e8a85a',0,.16,0,.22,.14,.22),P(Sph,'#f0b86a',0,.27,0,.13,.1,.13),P(Sph,'#e8a85a',0,.34,0,.07,.06,.07),[0,1,2,3,4].map(i=>P(Sml,'#fffaf1',Math.cos(i*1.26)*.16,.24,Math.sin(i*1.26)*.16,.02)),P(tear,'#ff6f7d',0,.42,0,.04,.05,.04),mv(face(0,0,1.3,.08),0,.15,.21)]},
+ curry:{n:'Curry du héros',pr:124,f:80,c:16,r:{tomate:2,poisson:1,carotte:1,mais:1},g:()=>[P(new T.CylinderGeometry(.36,.26,.14,28),'#fffaf1',0,.08,0),P(tore(.35,.025),'#ffb43a',0,.15,0,1,1,1,HP),P(Cyl,'#f29a2e',.08,.152,0,.24,.014,.27),P(Sph,'#fffaf1',-.13,.17,0,.15,.1,.18),P(Cyl,'#ff8a3c',.14,.165,.06,.04,.02,.04),P(rbox(.07,.04,.06,.012),'#ffd9b0',.06,.168,-.06),P(Sml,'#ffcf47',.2,.168,-.06,.03),P(Sml,'#ffcf47',.12,.168,-.12,.025),P(tear,'#8fd47a',-.13,.28,0,.03,.06,.012),mv(face(0,0,1.4,.09),0,.08,.36)]},
+ gratin:{n:'Gratin forestier',pr:90,f:62,c:14,r:{champi:2,ble:1,carotte:1},g:()=>[P(rbox(.62,.14,.42,.05),'#ff9c7a',0,.08,0),P(rbox(.56,.03,.36,.03),'#f2c15e',0,.155,0),[[-.16,.05],[.04,-.08],[.18,.06]].map(([x,z])=>[P(new T.SphereGeometry(1,14,8,0,6.3,0,1.6),'#e8b06a',x,.17,z,.055,.035,.055),P(Sml,'#d9a24a',x+.04,.175,z-.06,.025)]),P(Sml,'#ff8a3c',-.02,.172,.1,.035,.02,.035),mv(face(0,0,1.3,.09),0,.08,.215)]},
+ tartine:{n:'Tartine des bois',pr:44,f:32,c:8,r:{champi:1,ble:1},g:()=>[P(rbox(.46,.05,.3,.04),'#e8b06a',0,.05,0),P(rbox(.42,.02,.26,.03),'#fff1c8',0,.085,0),champ50(-.12,.1,.02,1,'#9fdff0'),champ50(.02,.1,-.05,1.1,'#9fdff0'),champ50(.14,.1,.04,.9,'#9fdff0'),mv(face(0,0,1.1,.08),0,.05,.155)]},
+ bento:{n:'Bento',pr:110,f:70,c:18,r:{poisson:1,ble:1,carotte:1,salade:1},g:()=>[P(rbox(.62,.12,.42,.03),'#ff7f7f',0,.06,0),P(rbox(.58,.02,.38,.02),'#2f2a38',0,.121,0),[[-.15,-.09,'#fffaf1'],[.15,-.09,'#ffd9b0'],[-.15,.09,'#a5dc88'],[.15,.09,'#ffb06a']].map(([x,z,c])=>P(rbox(.26,.04,.16,.02),c,x,.135,z)),P(Sml,'#ff6f7d',-.15,.16,-.09,.025),P(Sml,'#2f3a30',-.1,.158,-.06,.02,.01,.02),mv(face(0,0,1.2,.09),0,.06,.215)]},
+ beignets:{n:'Beignets de maïs',pr:72,f:40,c:20,r:{mais:2,miel:1},g:()=>[assiette('#ffd45e'),[[0,0],[.13,.06],[-.13,.06],[.07,-.11],[-.07,-.11]].map(([x,z])=>P(Sph,'#e8a03a',x,.11,z,.075,.065,.075)),P(Sph,'#f0b04a',0,.2,0,.075),[0,1,2].map(i=>P(tear,'#ffc14a',Math.cos(i*2.1)*.06,.22,Math.sin(i*2.1)*.06,.02,.05,.02,Math.PI)),mv(face(0,0,.9,.055),0,.2,.075)]},
+ croquettes:{n:'Croquettes de Pompon',pr:40,f:20,c:20,r:{carotte:2,mais:1},g:()=>[P(new T.CylinderGeometry(.3,.24,.14,24),'#ff9db4',0,.07,0),P(Cyl,'#c8915e',0,.145,0,.27,.02,.27),Array.from({length:12},(_,i)=>P(Sml,i%2?'#d9a066':'#c98d55',Math.cos(i*2.4)*.18*Math.sqrt((i+1)/12),.165,Math.sin(i*2.4)*.18*Math.sqrt((i+1)/12),.045,.03,.04)),P(Sml,'#fffaf1',0,.065,.285,.055,.045,.01),[-1,0,1].map(k=>P(Sml,'#fffaf1',k*.048,.122,.272,.02,.02,.008))]},
+ piquenique:{n:'Panier pique-nique',pr:150,f:80,c:40,r:{ble:2,fraise:2,salade:1,poisson:1},g:()=>[P(rbox(.6,.28,.4,.06),'#c8915e',0,.14,0),[0,1,2,3,4,5].map(i=>P(rbox(.6,.012,.01,.004),'#a87444',0,.05+i*.04,.201)),P(tore(.22,.025,Math.PI),'#a87444',0,.29,0),P(rbox(.5,.035,.36,.02),'#ff8f9f',0,.3,0),[[-.15,-.1],[.05,-.1],[-.05,0],[.15,0],[-.15,.1],[.05,.1]].map(([x,z])=>P(rbox(.1,.004,.1,.002),'#fffaf1',x,.319,z)),P(Cyl,'#e3b06e',.08,.36,-.04,.035,.44,.035,0,.5,HP),[[-.16,.07],[-.1,.12]].map(([x,z])=>P(tear,'#ff6f7d',x,.35,z,.04,.05,.04,Math.PI)),mv(face(0,0,1.3,.1),0,.14,.205)]},
+ onigiri:{n:'Onigiri',pr:46,f:34,c:12,r:{ble:1,poisson:1},g:()=>[assiette('#a5dc88'),P(Sph,'#fffaf1',0,.16,0,.17,.14,.09),P(Sph,'#fffaf1',0,.25,0,.11,.1,.085),P(Sph,'#fffaf1',0,.31,0,.055,.045,.075),P(rbox(.15,.11,.2,.03),'#2f3a30',0,.11,0),mv(face(0,0,1.1,.06),0,.21,.088)]},
+ nuages:{n:'Gâteau des nuages',pr:140,f:60,c:40,r:{ble:2,miel:2,fraise:2},g:()=>[assiette('#bfe8f7'),P(Cyl,'#fffaf1',0,.14,0,.24,.18,.24),[0,1,2,3,4,5,6,7].map(i=>P(Sph,'#ffffff',Math.cos(i*.785)*.2,.25,Math.sin(i*.785)*.2,.09,.07,.09)),P(Sph,'#ffffff',0,.3,0,.14,.1,.14),P(Sph,'#ffffff',0,.38,0,.08),[0,1,2].map(i=>P(tear,'#ff9db4',Math.cos(i*2.1)*.1,.35,Math.sin(i*2.1)*.1,.03,.04,.03,Math.PI)),P(Cyl,'#ffe48a',0,.47,0,.004,.08,.004),P(STAR49,'#ffe48a',0,.53,0,.045,.045,.015),mv(face(0,0,1.4,.09),0,.14,.245)]}
+});
+Object.assign(ART,{soupep:'une',popcorn:'du',galette:'une',smoothie:'un',glace:'une',chips:'des',brioche:'une',curry:'un',gratin:'un',tartine:'une',bento:'un',beignets:'des',croquettes:'des',piquenique:'un',onigiri:'un',nuages:'un'});
+for(const k of Object.keys(FX50))if(PLATS[k]&&!LAB['q_'+k]){WANT['q_'+k]=()=>ART[k]+' '+bas(PLATS[k].n);LAB['q_'+k]=PLATS[k].n;SH['q_'+k]=()=>SHOT(new T.Mesh(lootG('q_'+k),deco),-.3,.45)}
+
+/* ---------- les effets en cours ---------- */
+const BF50=()=>stat.bf50||(stat.bf50={});
+const actif50=k=>(BF50()[k]||0)>Date.now();
+const reste50=k=>Math.max(0,((BF50()[k]||0)-Date.now())/1000);
+const svg50=(k,c='#fff')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${EF50[k].ic}</svg>`;
+const puceFx50=k=>`<span class="fx50" style="--c:${EF50[k].c}">${svg50(k)}${EF50[k].n}</span>`;
+DU.fx50=k=>FX50[k.startsWith?.('q_')?k.slice(2):k];
+DU.fxH50=k=>{const L=FX50[k];if(!L)return'';return`<div class="fxl50">${L.map(puceFx50).join('')}</div><p class="fxt50">${L.map(q=>EF50[q].t).join(' ')}${PART50.has(k)?' <b>À partager :</b> tous les amis présents en profitent aussi.':''}</p>`};
+const donne50=(L,ext)=>{const B=BF50(),now=Date.now(),eu=[];
+ for(const k of L){const E=EF50[k];if(!E)continue;
+  if(k==='pompon'){const M=typeof MT47==='function'?MT47():null;if(M&&M.e===2&&!ext){M.n=Math.min(4,(M.n|0)+2);try{majB47?.()}catch(e){}eu.push('Pompon a adoré');continue}if(!M||M.e<3){continue}}
+  if(E.d)B[k]=Math.max(B[k]||0,now+E.d*1000);
+  if(k==='vie'&&typeof PV34==='number'){PV34=pvMax34();try{majPV34()}catch(e){}}
+  if(k==='ener')need.e=100;
+  eu.push(E.n)}
+ majFx50();save();return eu};
+DU.mange50=k=>{const q=k.slice(2),L=FX50[q];if(!L)return;const eu=donne50(L);if(eu.length)setTimeout(()=>toast(eu.join(' · ')+' !'),900);
+ if(PART50.has(q)){const A=amis50();for(const p of A)dis(p,'rp50',q);if(A.length)setTimeout(()=>toast(`Tu as partagé ${ART[q]||'un'} ${bas(PLATS[q].n)} avec tes amis !`),2600)}};
+const amis50=()=>[...(DU.P?.values?.()||[])].filter(q=>q.e===lieu9()&&!q.muet&&!q.vieux&&q.id);
+H9.rp50=(q,k)=>{if(typeof k!=='string'||!PART50.has(k)||!PLATS[k])return;const eu=donne50(FX50[k],1);emit('heart',fox.x,fox.y+1.1,fox.z,6,.7,1.2,.26,1.3);SFX.yay();toast(`${nomQ(q)} partage ${ART[k]||'un'} ${bas(PLATS[k].n)} avec toi : ${eu.join(', ')} !`)};
+/* les effets dans les statistiques du héros */
+{const e0=DU.eqS9;DU.eqS9=()=>{const S={def:0,vie:0,vit:0,chance:0,atk:0,cr:0,...(e0?.()||{})};for(const k in EF50){const s=EF50[k].s;if(s&&actif50(k))for(const q in s)S[q]=(S[q]||0)+s[q]}return S}}
+{const s0=DU.saut9;DU.saut9=()=>Math.max(s0?.()||1,actif50('saut')?2:1)}
+{const v0=DU.vit9;DU.vit9=()=>(v0?.()||1)*(RIDE47&&actif50('pompon')?1.2:1)}
+{const l0=DU.lum45;DU.lum45=()=>{const L=l0?.();if(!actif50('lueur')||mode==='dead')return L;const q={x:fox.x,y:fox.y-.15,z:fox.z-.28,t:'b45'};return L?[q,...L]:[q]}}
+DU.gain50=(n,q0)=>n>0&&!q0&&actif50('chance')?Math.round(n*1.3):n;
+
+/* ---------- les pastilles des effets, sous les anneaux ---------- */
+const BFE50=document.createElement('div');BFE50.id='bf50';BFE50.setAttribute('role','status');BFE50.setAttribute('aria-label','Effets des plats');$('#hud').append(BFE50);
+const PLB50=document.createElement('button');PLB50.id='pl50';PLB50.setAttribute('aria-label','Mes plats');PLB50.innerHTML='<img alt=""><b></b>';$('#hud').append(PLB50);
+document.head.insertAdjacentHTML('beforeend',`<style>
+#bf50{position:absolute;left:calc(12px + var(--sl,0px));display:none;gap:6px;pointer-events:auto}
+#bf50 button{width:36px;height:36px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#ffffffaa 0);box-shadow:0 3px 0 #5a393026}
+#bf50 button i{width:28px;height:28px;border-radius:50%;background:var(--c);display:grid;place-items:center}#bf50 svg{width:18px;height:18px}
+#bf50 button.fin i{animation:fin50 .9s infinite}@keyframes fin50{50%{filter:brightness(1.4)}}
+#pl50{position:absolute;left:26px;width:58px;height:58px;border-radius:50%;background:#fffaf1;border:0;box-shadow:0 4px 0 #e6d6c4,0 6px 16px #5a393022;display:none;place-items:center;pointer-events:auto;z-index:5;padding:0}
+#pl50 img{width:44px;height:44px}#pl50 b{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;border-radius:11px;background:#ff8a5c;color:#fff;font:700 13px/22px Fredoka,sans-serif;padding:0 5px;box-shadow:0 2px 0 #d96a40}
+.fxl50{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.fx50{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 4px;border-radius:14px;background:color-mix(in srgb,var(--c) 18%,#fff);color:#5a3930;font:600 13.5px Fredoka,sans-serif}
+.fx50 svg{width:20px;height:20px;padding:2px;border-radius:50%;background:var(--c)}.fxt50{margin:4px 0 8px;color:#7a5a4e;font:500 14px/1.35 Fredoka,sans-serif}
+#mp50 .pl{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:16px;background:#fff7ec;margin-bottom:8px;box-shadow:0 2px 0 #ead9c6}
+#mp50 .pl img{width:60px;height:60px}#mp50 .pl h4{margin:0;font:700 15px DynaPuff,Fredoka,sans-serif;color:#7a4a3e}#mp50 .pl small{color:#a0705e;font:600 13px Fredoka,sans-serif}
+#mp50 .pl .fxl50{margin:4px 0 0}#mp50 .pl button{min-width:92px}#mp50 .act{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+</style>`);
+let FXK50='';
+const majFx50=()=>{const L=Object.keys(EF50).filter(k=>EF50[k].d&&actif50(k)),cle=L.join(',');
+ if(cle!==FXK50){FXK50=cle;BFE50.innerHTML=L.map(k=>`<button data-k="${k}" style="--c:${EF50[k].c}" aria-label="${EF50[k].n}"><i>${svg50(k)}</i></button>`).join('')}
+ for(const b of BFE50.children){const k=b.dataset.k,r=reste50(k);b.style.setProperty('--p',Math.round(r/EF50[k].d*100));b.classList.toggle('fin',r<20)}
+ BFE50.style.display=L.length&&!document.body.classList.contains('cine9')?'flex':'none'};
+BFE50.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,r=Math.ceil(reste50(k)),m=Math.floor(r/60),s=r%60;toast(`${EF50[k].n} : ${EF50[k].t} Encore ${m?m+' min ':''}${s?s+' s':''}.`)};
+const nbPlats50=()=>Object.keys(bag).reduce((n,k)=>n+(k.startsWith('q_')&&PLATS[k.slice(2)]?bag[k]|0:0),0);
+const place50=()=>{const c=$('#care');if(c&&c.offsetHeight&&BFE50.style.display!=='none')BFE50.style.top=c.offsetTop+c.offsetHeight+8+'px';
+ const n=nbPlats50(),vu=n>0&&mode==='play'&&!DU.vis&&!DU.jeu&&!DU.mv&&tuto>=99;PLB50.style.display=vu?'grid':'none';
+ if(vu){const m=$('#mt47'),haut=m&&getComputedStyle(m).display!=='none';PLB50.style.bottom=`calc(${haut?366:296}px + var(--p45,0px))`;PLB50.querySelector('b').textContent=n>99?'99+':n;const im0=PLB50.querySelector('img');if(!im0.src)im0.src=pic['q_velout']||''}};
+setInterval(()=>{try{majFx50();place50()}catch(e){}},250);
+
+/* ---------- « Mes plats » : manger quand on veut ---------- */
+const mesPlats50=()=>{const L=Object.keys(PLATS).filter(k=>(bag['q_'+k]|0)>0),y0=$('#book').firstElementChild.scrollTop,A=Object.keys(EF50).filter(k=>EF50[k].d&&actif50(k));
+ const D=feuille('Mes plats',
+  `<div id="mp50"><p class="fxt50">${L.length?'Chaque plat donne un pouvoir pour quelques minutes. Mange avant une grande aventure !':'Ton sac est vide. Cuisine au fourneau, à la cuisinière ou au feu de camp.'}</p>${A.length?`<p class="pt2" style="margin:0 0 6px">En ce moment :</p><div class="act">${A.map(k=>puceFx50(k)).join('')}</div>`:''}${L.map(k=>{const p=PLATS[k],ff=FX50[k]||[],pom=k==='croquettes';return`<div class="pl"><img ${im('q_'+k)} alt=""><div><h4>${p.n}</h4><small>× ${bag['q_'+k]} · Ventre +${p.f}</small>${ff.length?`<div class="fxl50">${ff.map(puceFx50).join('')}</div>`:''}${PART50.has(k)?'<small>À partager avec tes amis présents</small>':''}</div><button class="big sm" data-k="${k}">${pom?'À Pompon':'Manger'}</button></div>`}).join('')}</div>`);
+ D.scrollTop=y0;D.querySelector('#mp50').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if((bag['q_'+k]|0)<1)return;
+  if(k==='croquettes'){const M=typeof MT47==='function'?MT47():null;if(!M||M.e<2){SFX.no();toast('Garde-les pour Pompon : il n’est pas encore né.');return}}
+  shut();goute('q_'+k);setTimeout(()=>{if(nbPlats50()&&mode==='play')mesPlats50()},40)}};
+PLB50.onclick=()=>{if(mode!=='play')return;tone(700,0,.06,.07);mesPlats50()};
+
+/* ---------- le panneau de cuisine : l'effet de chaque plat, et le manger tout de suite ---------- */
+DU.cuiH50=(D,sel,q)=>{if(!sel||sel==='soupe'||!PLATS[sel])return;const n=bag['q_'+sel]|0,B=D.querySelector('#buy');if(!B||!n)return;
+ B.insertAdjacentHTML('beforeend',`<button class="big sm alt" id="bMg50">${sel==='croquettes'?'Donner à Pompon':'Manger'} (× ${n})</button>`);
+ B.querySelector('#bMg50').onclick=()=>{if(sel==='croquettes'){const M=typeof MT47==='function'?MT47():null;if(!M||M.e<2){SFX.no();toast('Garde-les pour Pompon : il n’est pas encore né.');return}}shut();goute('q_'+sel)}};
+
+/* ---------- cuisiner à ce qu'on a construit, et au camp des Terres sauvages ---------- */
+const FOUR50=new Set(['four','feu']);
+const fourProche50=()=>{if(IN||CT||!W.b)return null;let best=null,bd=1.25;for(const [k,v] of Object.entries(W.b)){const t=v.slice(0,v.indexOf('.'));if(!FOUR50.has(t))continue;const [x,l,z]=k.split(',').map(Number);if(Math.abs(l*BH-fox.y)>1.2)continue;const d=Math.hypot(x+.5-fox.x,z+.5-fox.z);if(d<bd){bd=d;best={x,z,t}}}return best};
+USE.cuis50=['Cuisiner',()=>pic.q_velout];
+DO.cuis50=a=>{const f=a?.q;if(!f)return;fox.ry=Math.atan2(f.x+.5-fox.x,f.z+.5-fox.z);fox.joyT=0;cuisine({t:'four',x:f.x,z:f.z})};
+{const p0=DU.pres9;DU.pres9=()=>{const o0=p0?.();if(o0&&o0.k!=='nourrit47')return o0;const f=tuto>=99&&!VOY?fourProche50():null;return f?{k:'cuis50',q:f,pr:1}:o0}}
+/* au camp des Terres sauvages : une marmite à côté du feu (le feu garde « Se reposer ») */
+const POT50=[34.7,51.9];
+const marmite50=()=>{const [x,z]=POT50,y=hW33(x,z),g=new T.Group();g.position.set(x,y,z);
+ g.add(pa32([P(new T.SphereGeometry(1,18,10,0,Math.PI*2,Math.PI/2,Math.PI/2),'#4a4458',0,.42,0,.34,.3,.34),P(tore(.33,.04),'#5c5470',0,.42,0,1,1,1,HP),P(Cyl,'#ffb06a',0,.4,0,.3,.02,.3),
+  [0,1,2].map(i=>SEG32(Cyl,'#3a3446',[Math.cos(i*2.1)*.22,.2,Math.sin(i*2.1)*.22],[Math.cos(i*2.1)*.32,0,Math.sin(i*2.1)*.32],.025,.025)),
+  [0,1,2,3,4].map(i=>P(Cyl,i%2?'#6b4636':'#5a3a2e',Math.cos(i*1.26)*.12,.04,Math.sin(i*1.26)*.12,.03,.32,.03,HP,i*1.26,0)),SEG32(Cyl,'#c8a070',[.1,.43,.05],[.32,.78,.18],.018,.018),P(Sml,'#c8a070',.07,.42,.04,.05,.02,.05),
+  [0,1,2].map(i=>P(Sml,['#ff8a3c','#8fd47a','#ffcf47'][i],Math.cos(i*2.1)*.15,.42,Math.sin(i*2.1)*.15,.05,.025,.05))]));
+ const fe=pa32([P(tear,FEU,0,.12,0,.09,.16,.09),P(tear,LUM,.02,.1,.03,.05,.1,.05)],glowM32,false);g.add(fe);
+ const vap=voile32(4,.12,.55,.95,.18,.3,'#ffffff',.45);vap.forEach(m=>g.add(m));g.userData.fe=fe;return g};
+{const e0=DU.entreW9;DU.entreW9=()=>{e0?.();if(CT?.k==='w'&&CT.s&&!CT.pot50){CT.pot50=marmite50();CT.s.add(CT.pot50)}}}
+{const s0=DU.stepW;DU.stepW=(dt,t)=>{s0?.(dt,t);const P5=CT?.pot50;if(P5){const k=1+Math.sin(t*9)*.08+Math.sin(t*13.7)*.05;P5.userData.fe.scale.set(1/k,k,1/k)}}}
+const a0_50=DU.actW9;DU.actW9=()=>{const L=a0_50?.()||[];if(CT?.k==='w'&&!DU.duo&&fox.x<100&&Math.hypot(POT50[0]-fox.x,POT50[1]-fox.z)<1.3)L.unshift({k:'cuisW50',q:{}});return L};
+USE.cuisW50=['Cuisiner',()=>pic.q_velout];
+DO.cuisW50=()=>{fox.ry=Math.atan2(POT50[0]-fox.x,POT50[1]-fox.z);fox.joyT=0;cuisine({t:'four',x:POT50[0]-.5,z:POT50[1]-.5})};
+
+/* ---------- le carnet : des récompenses au fil des recettes ---------- */
+const PAL50=[[10,'chef10','Toque de bronze','Dix recettes ! Tes plats donnent de vrais pouvoirs.'],[20,'chef20','Toque d’argent','Vingt recettes : tout le village parle de ta cuisine.'],[31,'chef31','Toque d’or','Toutes les recettes de l’île ! Tu es la meilleure toque de l’archipel.']];
+{const t0=DU.trouve;DU.trouve=k=>{t0?.(k);if(typeof k!=='string'||!k.startsWith('q_'))return;const n=albN('q_');for(const [m,id,ti,tx] of PAL50)if(n>=m&&!(stat.chef50||[]).includes(id)){(stat.chef50||=[]).push(id);titre18(id);earn(m*10);setTimeout(()=>win('q_festin',ti,tx+` Cadeau : ${m*10} noisettes.`),1600);save()}}}
+for(const [,id,ti] of PAL50)TIT18[id]=ti;
+if(window.__manual)Object.assign(DU.T,{EF50,FX50,donne50,actif50,mesPlats50,fourProche50,BF50});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
