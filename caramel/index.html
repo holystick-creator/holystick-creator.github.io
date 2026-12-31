@@ -1816,7 +1816,7 @@ const tinted=(g,c)=>{const m=new T.InstancedMesh(g,deco,1);m.setMatrixAt(0,new T
 const house3=()=>{const g=new T.Group();g.add(new T.Mesh(geo.maison,deco),new T.Mesh(mg([P(ROOF,'#ff9c7a')]),deco),new T.Mesh(mg([P(rbox(1.86,1.2,1.8,.3),'#fff0dc',0,.6,0)]),deco));return g};
 /* ---------- vignettes 3D ---------- */
 let SHOT,SHOTB,PRET9=0;const ASY9={f:null},PC={},SH={},pic=new Proxy(PC,{get:(o,k)=>{if(typeof k==='symbol')return undefined;if(o[k]!==undefined||!SH[k])return o[k];const a=ASY9.f;ASY9.f=null;o[k]=SH[k]();garde(k,o[k]);ASY9.f=a;return o[k]}});
-const VER='27aa7cff20e9';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
+const VER='bcc4a2b21aac';let IDB=null;const garde=(k,u)=>{if(IDB&&k!=='renard'&&k!=='boat')try{IDB.transaction('v','readwrite').objectStore('v').put(u,k)}catch(e){}};
 try{const q=indexedDB.open('ile-vignettes',1);q.onupgradeneeded=()=>q.result.createObjectStore('v');q.onerror=()=>{PRET9=1};q.onsuccess=()=>{try{IDB=q.result;const s=IDB.transaction('v','readwrite').objectStore('v');s.get('ver').onsuccess=e=>{if(e.target.result!==VER){s.clear();s.put(VER,'ver');PRET9=1;return}s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){PRET9=1;return}if(c.key!=='ver'&&!PC[c.key])PC[c.key]=c.value;c.continue()}}}catch(e){IDB=null;PRET9=1}}}catch(e){PRET9=1}
 {const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.1,20),Z=144;s.add(new T.HemisphereLight('#fff','#ffe0d0',2.3));const l=new T.DirectionalLight('#fff3e0',1.9);l.position.set(-2,4,4);s.add(l);
  const rt=new T.WebGLRenderTarget(Z,Z,{samples:4,colorSpace:T.SRGBColorSpace}),buf=new Uint8Array(Z*Z*4),cv=document.createElement('canvas');cv.width=cv.height=Z;const x2=cv.getContext('2d');R.setClearColor(0,0);
@@ -4330,7 +4330,7 @@ const step=(dt,t)=>{dt=ralenti(dt);DU.pas?.(dt,t);
 /* =====================================================================
    CONFORT DE JEU : vibrations, menu, transitions, retour, réglages
    ===================================================================== */
-const VER9='5.0',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
+const VER9='5.1',reglage=(k,d)=>{const v=recall(k);return v==null?d:v==='1'};
 let vibOn=reglage('-vib',true),gros9=reglage('-gros9',false),fpsM=recall('-fps')||'auto';document.documentElement.classList.toggle('gros',gros9);
 const buzz=p=>{if(vibOn&&navigator.vibrate&&!document.hidden)try{navigator.vibrate(p)}catch(e){}};
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('button:not(:disabled)'))buzz(6);if(mode==='home')audio()},true);
@@ -4372,7 +4372,7 @@ const settings=()=>{const e=$('#book'),SW=(id,t,d,v)=>`<button class="li9" id="$
   $('#sharp').oninput=x=>{sharp=+x.target.value;x.target.style.setProperty('--v',sharp+'%');store('-net',sharp)}};
 $('#bSet').onclick=settings;$('#hset').onclick=()=>{audio();settings();const f=shut;$('#bx').onclick=()=>{$('#book').hidden=true;mode='home'}};
 /* ---------- quoi de neuf ---------- */
-const NEUF9=[['q_curry','La grande cuisine','Seize nouvelles recettes, et chaque plat donne maintenant un pouvoir pour quelques minutes : vitesse, force, cœurs, bouclier, chance, saut ou lueur. Les pastilles sous tes anneaux montrent ce qui est actif.','5.0'],['q_piquenique','Mes plats et le pique-nique','Garde tes plats dans ton sac et mange-les quand tu veux avec le bouton « Mes plats ». Le panier pique-nique et le festin se partagent : tous les amis présents en profitent.','5.0'],['q_croquettes','Cuisiner partout','Cuisine à la cuisinière ou au feu de camp que tu as construits, et à la marmite du camp des Terres sauvages. Les croquettes font grandir Pompon plus vite. Toques de bronze, d’argent et d’or à gagner dans ton carnet.','5.0'],['c45_kiosque','La grande déco','Plus de cent nouveaux meubles et objets à poser : lit à baldaquin, lit superposé, vitrine, horloge comtoise, cuisine et salle de bain complètes, kiosque, pergola, cabane, étal de marché… Tout est dans l’onglet Meubles, famille Nouveautés.','4.9'],['c45_arcade','Jeux, plantes et lumières','Billard, baby-foot, flipper, borne d’arcade, harpe et petit train qui tourne. Toute une serre de plantes, des lampions et un néon qui brillent la nuit, et une plage avec château de sable, barque et cocotier.','4.9'],['r_eclat','Les souterrains d’Aube','Dans les ruines des Terres sauvages, un escalier descend sous l’ancienne cité. Chaque jour, de nouveaux étages : des salles, des torches, des Brumeux, un coffre, parfois une fontaine qui soigne. Bats tous les Brumeux pour ouvrir le passage.','4.8'],['c45_lantA','Les Trésors d’Aube','Tous les trois étages, un Golem des profondeurs garde le passage. Les coffres et les Golems donnent des Trésors d’Aube à poser chez toi (onglet Meubles, famille Trésors). À deux sur le même étage, vous jouez ensemble.','4.8'],['oeuf47','Pompon, ta monture','Un œuf tout doux t’attend sur la plage. Garde-le au chaud : il éclot le lendemain. Donne cinq repas à Pompon pour qu’il grandisse, puis monte sur son dos : il court presque deux fois plus vite et saute deux blocs. Touche-le pour lui faire un câlin ou changer sa couleur.','4.7'],['c45_eol','L’électricité','Un onglet « Inventions » : éoliennes, panneaux solaires, câbles et interrupteurs. Relie une source à tes machines, et le courant passe de proche en proche.','4.6'],['c45_tre','Des machines à inventer','Portes automatiques et plaques de pression, tapis roulants, tremplins, ascenseurs, ventilateurs, arroseurs qui arrosent chaque matin, jets d’eau, lampes de couleur…','4.6'],['c45_cri','Chapitre 3 · Le Cœur de lumière','Après le Gardien : une première machine, une porte magique, puis l’énigme des pylônes dans l’arène d’Aube. Au bout, le Cristal de Lueur.','4.6'],['c45_bl_br','Construis en grand','Un onglet « Bâtir » : 14 matières, 11 formes, des fenêtres et des portes. Touche le côté d’un bloc pour poser à côté, garde le doigt appuyé puis glisse pour toute une rangée.','4.5'],['c45_canape','Meuble ta maison','Plus de 70 meubles et objets de déco à poser partout : lits, canapés, cuisine, jardin, et des lampes qui éclairent vraiment la nuit. Une lampe posée sur une table s’y pose, un tableau se colle au mur touché.','4.5'],['c45_coffre','Les coffres','Range ce que tu veux dans des coffres. Ce que tu y ranges reste à toi, même sur une île à deux.','4.5'],['c45_p3','Bâtir à deux','Vos constructions se voient en direct quand vous jouez ensemble, et elles suivent les îles partagées. En vue FPS, vise avec le point : touche pour poser, garde le doigt appuyé pour enlever.','4.5'],['d_coeur','Les Terres sauvages à deux','Pars avec un ami : vous voyez les mêmes Brumeux, vous les battez ensemble, et chacun gagne sa part. Le Gardien se bat à deux aussi, même pour aider un ami.','4.4.1'],['boat','Les Terres sauvages','Chapitre 2 : prends ton bateau vers le nord. Une lande, un bois mort, des falaises et les ruines d’Aube t’attendent.','4.4'],['r_eclat','Les Brumeux','Quatre créatures de la Brume. Elles préviennent avant de frapper : touche le bouton bleu pour esquiver. Battues, elles libèrent une lueur qui te soigne.','4.4'],['r_boisc','Le Gardien de la Brume','Le premier boss : esquive ses charges, et vise son cœur quand il est sonné.','4.4'],['w_aube','La Lame d’Aube','Une nouvelle arme à forger. Et la vue FPS marche aussi dans les Terres sauvages.','4.4'],['lueur29','L’histoire commence','Une brume grise monte à l’horizon et une Lueur s’échoue sur ta plage… Vis le prologue, puis le chapitre 1 : « La forge des Lueurs ».','4.2'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience : des niveaux, des points et quatorze compétences qui changent vraiment le jeu. Touche le badge à côté de ton renard.','4.2'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Glisse le doigt pour regarder, touche l’écran pour agir.','4.2'],['forge30','La forge','Rallume-la avec Barnabé, puis forge des épées, des lances, des marteaux et des armures avec tes minerais.','4.3'],['w_epeec','Le combat','Près d’une cible, le bouton épée apparaît : trois coups d’affilée, le dernier frappe plus fort. Tes armures se voient sur ton renard et te donnent des stats.','4.3']];
+const NEUF9=[['cp51_chat','Les compagnons','Un chaton rôde près de ta maison, un lapereau grignote près du potager, un oisillon chante près d’un arbre ou d’une mangeoire. Offre trois fois sa friandise préférée et il voudra vivre avec toi.','5.1'],['cp51_oiseau','Toujours avec toi','Ton compagnon te suit partout, même dans les Terres sauvages et chez tes amis, qui le voient aussi. Caresse-le : chaque jour, il t’apporte un petit cadeau. L’oisillon aime se poser sur ta tête.','5.1'],['c45_panierA','Un coin pour eux','Panier douillet, gamelle et arbre à chat dans l’onglet Meubles. Pose le panier chez toi : quand tu restes un peu près de lui, ton compagnon vient s’y coucher.','5.1'],['q_curry','La grande cuisine','Seize nouvelles recettes, et chaque plat donne maintenant un pouvoir pour quelques minutes : vitesse, force, cœurs, bouclier, chance, saut ou lueur. Les pastilles sous tes anneaux montrent ce qui est actif.','5.0'],['q_piquenique','Mes plats et le pique-nique','Garde tes plats dans ton sac et mange-les quand tu veux avec le bouton « Mes plats ». Le panier pique-nique et le festin se partagent : tous les amis présents en profitent.','5.0'],['q_croquettes','Cuisiner partout','Cuisine à la cuisinière ou au feu de camp que tu as construits, et à la marmite du camp des Terres sauvages. Les croquettes font grandir Pompon plus vite. Toques de bronze, d’argent et d’or à gagner dans ton carnet.','5.0'],['c45_kiosque','La grande déco','Plus de cent nouveaux meubles et objets à poser : lit à baldaquin, lit superposé, vitrine, horloge comtoise, cuisine et salle de bain complètes, kiosque, pergola, cabane, étal de marché… Tout est dans l’onglet Meubles, famille Nouveautés.','4.9'],['c45_arcade','Jeux, plantes et lumières','Billard, baby-foot, flipper, borne d’arcade, harpe et petit train qui tourne. Toute une serre de plantes, des lampions et un néon qui brillent la nuit, et une plage avec château de sable, barque et cocotier.','4.9'],['r_eclat','Les souterrains d’Aube','Dans les ruines des Terres sauvages, un escalier descend sous l’ancienne cité. Chaque jour, de nouveaux étages : des salles, des torches, des Brumeux, un coffre, parfois une fontaine qui soigne. Bats tous les Brumeux pour ouvrir le passage.','4.8'],['c45_lantA','Les Trésors d’Aube','Tous les trois étages, un Golem des profondeurs garde le passage. Les coffres et les Golems donnent des Trésors d’Aube à poser chez toi (onglet Meubles, famille Trésors). À deux sur le même étage, vous jouez ensemble.','4.8'],['oeuf47','Pompon, ta monture','Un œuf tout doux t’attend sur la plage. Garde-le au chaud : il éclot le lendemain. Donne cinq repas à Pompon pour qu’il grandisse, puis monte sur son dos : il court presque deux fois plus vite et saute deux blocs. Touche-le pour lui faire un câlin ou changer sa couleur.','4.7'],['c45_eol','L’électricité','Un onglet « Inventions » : éoliennes, panneaux solaires, câbles et interrupteurs. Relie une source à tes machines, et le courant passe de proche en proche.','4.6'],['c45_tre','Des machines à inventer','Portes automatiques et plaques de pression, tapis roulants, tremplins, ascenseurs, ventilateurs, arroseurs qui arrosent chaque matin, jets d’eau, lampes de couleur…','4.6'],['c45_cri','Chapitre 3 · Le Cœur de lumière','Après le Gardien : une première machine, une porte magique, puis l’énigme des pylônes dans l’arène d’Aube. Au bout, le Cristal de Lueur.','4.6'],['c45_bl_br','Construis en grand','Un onglet « Bâtir » : 14 matières, 11 formes, des fenêtres et des portes. Touche le côté d’un bloc pour poser à côté, garde le doigt appuyé puis glisse pour toute une rangée.','4.5'],['c45_canape','Meuble ta maison','Plus de 70 meubles et objets de déco à poser partout : lits, canapés, cuisine, jardin, et des lampes qui éclairent vraiment la nuit. Une lampe posée sur une table s’y pose, un tableau se colle au mur touché.','4.5'],['c45_coffre','Les coffres','Range ce que tu veux dans des coffres. Ce que tu y ranges reste à toi, même sur une île à deux.','4.5'],['c45_p3','Bâtir à deux','Vos constructions se voient en direct quand vous jouez ensemble, et elles suivent les îles partagées. En vue FPS, vise avec le point : touche pour poser, garde le doigt appuyé pour enlever.','4.5'],['d_coeur','Les Terres sauvages à deux','Pars avec un ami : vous voyez les mêmes Brumeux, vous les battez ensemble, et chacun gagne sa part. Le Gardien se bat à deux aussi, même pour aider un ami.','4.4.1'],['boat','Les Terres sauvages','Chapitre 2 : prends ton bateau vers le nord. Une lande, un bois mort, des falaises et les ruines d’Aube t’attendent.','4.4'],['r_eclat','Les Brumeux','Quatre créatures de la Brume. Elles préviennent avant de frapper : touche le bouton bleu pour esquiver. Battues, elles libèrent une lueur qui te soigne.','4.4'],['r_boisc','Le Gardien de la Brume','Le premier boss : esquive ses charges, et vise son cœur quand il est sonné.','4.4'],['w_aube','La Lame d’Aube','Une nouvelle arme à forger. Et la vue FPS marche aussi dans les Terres sauvages.','4.4'],['lueur29','L’histoire commence','Une brume grise monte à l’horizon et une Lueur s’échoue sur ta plage… Vis le prologue, puis le chapitre 1 : « La forge des Lueurs ».','4.2'],['renard','Ton héros','Tout ce que tu fais rapporte de l’expérience : des niveaux, des points et quatorze compétences qui changent vraiment le jeu. Touche le badge à côté de ton renard.','4.2'],['page29','La vue FPS','Touche l’œil en haut à droite pour voir avec les yeux de ton renard. Glisse le doigt pour regarder, touche l’écran pour agir.','4.2'],['forge30','La forge','Rallume-la avec Barnabé, puis forge des épées, des lances, des marteaux et des armures avec tes minerais.','4.3'],['w_epeec','Le combat','Près d’une cible, le bouton épée apparaît : trois coups d’affilée, le dernier frappe plus fort. Tes armures se voient sur ton renard et te donnent des stats.','4.3']];
 const nv9=s=>String(s||0).split('.').reduce((t,x,i)=>t+(+x||0)*([1e4,100,1][i]||0),0);const neuf9=()=>{if(stat.nv===VER9||window.__manual&&!window.__neuf)return false;const v=stat.nv;stat.nv=VER9;save();if(tuto<99&&v===undefined)return false;const e=document.createElement('div');e.id='neuf';e.innerHTML=`<div role="dialog" aria-label="Nouveautés"><h2>Quoi de neuf ?</h2><ul>${NEUF9.filter(q=>!q[3]||!v||nv9(q[3])>nv9(v)).map(q=>`<li><img ${im(q[0])} alt=""><span><b>${q[1]}</b>${q[2]}</span></li>`).join('')}</ul><button class="big sm">C’est parti !</button></div>`;document.body.append(e);e.onclick=x=>{if(x.target===e||x.target.closest('button')){e.remove();SFX.grow()}};return true};
 /* ---------- écran-titre ---------- */
 const lettres=(m,R9)=>[1,2,3].map(c=>`<span class="cou c${c}">${[...m].map((l,i)=>l===' '?' ':`<b style="--i:${i+(R9.o||0)};--r:${R9.r[i%R9.r.length]}deg;--y:${R9.y[i%R9.y.length]}em">${l}</b>`).join('')}</span>`).join('');
@@ -4425,15 +4425,15 @@ const ackS=()=>{let o;for(const q of DU.P.values())if(q.nci)(o||={})[q.peer]=[q.
 /* ma position, en entiers ; renvoyée telle quelle quand rien ne bouge */
 let posD=null,posK='',gesN=0,gesO=null,gesE;
 const posE=()=>{const f=fox,R=v=>Math.round(v*100),w=!IN&&!CT&&(()=>{const i=at(f.x,f.z);return i<0||W.c[i]===''||topT(i)==='e'})(),b=(f.gr?1:0)|(f.roll?2:0)|(f.sleep?4:0)|(w?8:0)|(f.seat?16:0)|(sad()?32:0)|((mode!=='play'&&mode!=='photo'&&mode!=='fish')||edit||DU.ecrit?64:0)|(f.gone?128:0)|(DU.mv?.bul?256:0)|(f.joyT>0?512:0)|(DU.ecrit?1024:0)|(mode==='fish'?2048:0)|(mode==='photo'?4096:0),L=[R(f.x),R(f.y),R(f.z),R(Math.atan2(Math.sin(f.ry),Math.cos(f.ry))),Math.round(f.mv*10),b],k=L.join();if(k!==posK){posK=k;posD=[Math.round(performance.now()),...L]}return posD};
-const CH9=['v','id','n','a','e','tt','lv','he','m','mt','b','cz','t','p','g','d','w','j','s','k'];
+const CH9=['v','id','n','a','e','tt','lv','he','m','mt','cp','b','cz','t','p','g','d','w','j','s','k'];
 const etatE=t=>{const A=AM(),n=DU.P.size;if(fox.ge!==gesO){gesO=fox.ge;gesN++;gesE=[gesO?gesO.k:'',gesN,gesO?Math.round(gesO.d*10):0]}
- return{v:DV9,id:A.id,n:A.n||'',a:tenue9(),e:lieu9(),tt:stat.ti18||undefined,lv:DU.lv9?.()||undefined,he:(stat.hi29?.e|0)||undefined,m:DU.monE?.(),mt:DU.mtE?.(),b:document.hidden?1:undefined,cz:window.DecompressionStream?1:undefined,t:n?Math.floor(t/2500):undefined,p:n&&DU.ens?posE():undefined,g:n&&DU.ens?gesE:undefined,d:DU.dos||DU.deg?[DU.dos||'',DU.deg||'']:undefined,w:DU.inv.size?DU.mondeE?.():undefined,j:DU.jeuE?.(),s:n?filS():undefined,k:n?ackS():undefined}};
+ return{v:DV9,id:A.id,n:A.n||'',a:tenue9(),e:lieu9(),tt:stat.ti18||undefined,lv:DU.lv9?.()||undefined,he:(stat.hi29?.e|0)||undefined,m:DU.monE?.(),mt:DU.mtE?.(),cp:DU.cpE?.(),b:document.hidden?1:undefined,cz:window.DecompressionStream?1:undefined,t:n?Math.floor(t/2500):undefined,p:n&&DU.ens?posE():undefined,g:n&&DU.ens?gesE:undefined,d:DU.dos||DU.deg?[DU.dos||'',DU.deg||'']:undefined,w:DU.inv.size?DU.mondeE?.():undefined,j:DU.jeuE?.(),s:n?filS():undefined,k:n?ackS():undefined}};
 const emet=f=>{const r=DU.r,t=performance.now(),cache=AM().off&&!DU.vis&&!DU.inv.size;DU.D?.envoie(t,f,cache);if(!r||!DU.co)return;if(cache){if(der9.v){const d={};for(const k of CH9)if(der9[k]!==undefined)d[k]=null;der9={};r.presence(d).catch(()=>{})}return}
  const gap=!DU.P.size?900:urg||[...DU.P.values()].some(q=>q.out.length)?38:66;if(!f&&t-te9<gap)return;const o=etatE(t),d={};let m=0;for(const k of CH9){const v=o[k],j=v===undefined?undefined:JSON.stringify(v);if(j!==der9[k]){d[k]=v===undefined?null:v;der9[k]=j;m++}}
  if(!m)return;te9=t;urg=0;r.presence(d).catch(()=>{der9={}})};
 const recoit=p=>{const o=p.presence||{},n=performance.now();let q=DU.P.get(p.peer);if(!q){if(DU.P.size>11)return;q=DU.F.get(p.peer)||neufQ(p.peer);DU.F.delete(p.peer);q.parti=0;q.via=p.via||0;DU.P.set(p.peer,q)}
  if(o.v===undefined){q.muet=1;return}q.muet=0;q.vieux=o.v!==DV9;if(q.vieux)return;if(o.t!==q.t9){q.t9=o.t;q.vu=n}q.zz=!!o.b;q.cz=!!o.cz;
- const id=mot(o.id,16);const K=JSON.stringify([o.a,o.n]);if(K!==q.K){q.K=K;q.n=propre(o.n,14);q.a=tenueOK(o.a);q.neuf=1}q.e=mot(o.e,40)||'a';q.tt=mot(o.tt,12)||'';q.lv=nb(o.lv,0,99,0)|0;q.he=nb(o.he,0,99,0)|0;q.mt=Array.isArray(o.mt)?o.mt.slice(0,6).map((v,i)=>nb(v,0,i>3?999:99,0)):null;if(o.m&&typeof o.m==='object')DU.recM?.(q,o.m);
+ const id=mot(o.id,16);const K=JSON.stringify([o.a,o.n]);if(K!==q.K){q.K=K;q.n=propre(o.n,14);q.a=tenueOK(o.a);q.neuf=1}q.e=mot(o.e,40)||'a';q.tt=mot(o.tt,12)||'';q.lv=nb(o.lv,0,99,0)|0;q.he=nb(o.he,0,99,0)|0;q.mt=Array.isArray(o.mt)?o.mt.slice(0,6).map((v,i)=>nb(v,0,i>3?999:99,0)):null;q.cp=Array.isArray(o.cp)?o.cp.slice(0,5).map((v,i)=>nb(v,i===3?-60:0,i===0?3:i<3?9999:i===3?60:3,0)|0):null;if(o.m&&typeof o.m==='object')DU.recM?.(q,o.m);
  const moi=moiQ(q);if(Array.isArray(o.k?.[moi])){const [c,a]=o.k[moi];if(c===q.nc)while(q.out.length&&q.out[0].n<=a)q.out.shift()}
  if(Array.isArray(o.p)){const L=Array.isArray(o.p[0])?o.p.slice(0,14):[o.p];q.vu=n;if(L.at(-1)?.[0]<q.pt-4e3)q.pt=undefined;for(const x of L)if(Array.isArray(x)&&!(x[0]<=q.pt)){q.pt=x[0];DU.recP?.(q,x)}}if(Array.isArray(o.g)&&o.g[1]!==q.gn){const v=q.gn===undefined;q.gn=o.g[1];q.ga=[GES[o.g[0]]?o.g[0]:'',nb(o.g[2],0,9999)/10,v];q.gq=n+(q.del||150)}
  q.d=Array.isArray(o.d)?[mot(o.d[0],40),mot(o.d[1])]:null;q.j=o.j;if(o.w)DU.recW?.(q,o.w);lit(q,o.s?.[moi]);
@@ -7747,6 +7747,12 @@ Object.assign(MEU45,{
  lapin:{n:'Statue de lapin',court:'Lapin',c:9,top:2,mk:c=>({g:[r45(c,0,.05,0,.3,.1,.3,.02),s45(c,0,.24,-.02,.12,.13,.14),s45(c,0,.4,.06,.08,.08,.08),[-1,1].map(k=>s45(c,k*.035,.56,.04,.025,.09,.018)),s45(c,0,.18,-.16,.04),[-1,1].map(k=>s45(c,k*.07,.12,.08,.035,.025,.06))],f:[[-1,1].map(k=>s45(NOIR,k*.04,.42,.13,.01)),s45('#f4a7b9',0,.39,.14,.012)]})},
  cabane:{n:'Cabane à outils',c:12,haut:2,top:2,mk:c=>({g:[r45(c,0,.55,-.05,.8,1.1,.8,.02),P(TRI49,c,0,1.1,.351,.42,.26,1),P(TRI49,c,0,1.1,-.451,.42,.26,1,0,Math.PI,0)],f:[[-1,1].map(k=>r45('#a0705a',k*.225,1.25,-.05,.56,.04,.98,.01,0,0,-k*.58)),r45('#8a6a50',.12,.42,.352,.3,.72,.03,.01),s45(OR,.22,.42,.37,.018),b45('#cfe8f7',-.22,.72,.352,.2,.18,.01),b45(BLANC,-.22,.72,.358,.2,.015,.006),b45(BLANC,-.22,.72,.359,.015,.18,.006),c45(BOIS,.43,.45,.38,.012,.7,0,0,.2),b45(MET,.5,.1,.38,.08,.12,.01,0,0,.2)]})}
 });
+/* ---------- pour les compagnons (5.1) ---------- */
+Object.assign(MEU45,{
+ panierA:{n:'Panier douillet',c:2,top:.16,mk:c=>({g:[P(new T.CylinderGeometry(.34,.28,.16,22),c,0,.08,0),P(ANN49,dk45(c,.85),0,.16,0,.34,.34,.9,HP,0,0)],f:[c45('#fff5ea',0,.12,0,.29,.06),s45('#fff5ea',0,.15,0,.28,.04,.28),s45('#ffd0dd',-.12,.18,-.1,.08,.04,.06),P(STAR49,'#f6d877',0,.08,.33,.05,.05,.01)]})},
+ gamelle:{n:'Gamelle',c:13,top:2,mk:c=>({g:[P(new T.CylinderGeometry(.13,.16,.07,20),c,0,.035,0)],f:[c45('#e8b06a',0,.072,0,.105,.008),[0,1,2,3,4].map(i=>s45('#c98d55',Math.cos(i*1.26)*.06,.08,Math.sin(i*1.26)*.06,.025,.015,.022)),s45('#fffaf1',0,.035,.155,.03,.025,.006),[-1,0,1].map(k=>s45('#fffaf1',k*.026,.06,.148,.011,.011,.004))]})},
+ arbrechat:{n:'Arbre à chat',c:2,haut:2,top:2,mk:c=>({g:[r45(c,0,.04,0,.6,.08,.6,.03),r45(c,-.12,.62,-.1,.32,.06,.32,.025),r45(c,.12,1.12,.1,.3,.06,.3,.025),s45(dk45(c,.9),.12,1.18,.1,.13,.06,.13)],f:[c45('#e8d4b4',-.12,.33,-.1,.05,.58),c45('#e8d4b4',.12,.6,.1,.05,1.04),[.2,.35,.5,.75,.9].map(y=>c45('#d4bc98',.12,y,.1,.052,.01)),s45('#ff9db4',-.2,.52,.06,.035),c45('#fffaf1',-.2,.58,.06,.003,.12),P(STAR49,'#f6d877',.12,1.25,.1,.04,.04,.01)]})}
+});
 /* ---------- tout le mobilier rejoint le catalogue ---------- */
 const NEUF49=Object.keys(MEU45).filter(k=>!K0_49.has(k));
 for(const k in MEU45){const M=MEU45[k];P45[k]={rot:1,sur:!M.mur&&!M.haut,...M,meuble:1}}
@@ -7908,7 +7914,7 @@ DU.fpsFin45=tp=>{clearTimeout(FH45);if(FHd45){FHd45=0;return true}if(tp&&documen
 /* ---------- les deux onglets ---------- */
 const CATS45=[['tout','Tout'],['neuf','Nouveautés'],['salon','Salon'],['chambre','Chambre'],['cuisine','Cuisine'],['bain','Bain'],['deco','Déco'],['murs','Murs'],['lumiere','Lumières'],['plantes','Plantes'],['jeux','Jeux et musique'],['jardin','Jardin'],['plage','Plage'],['tresor','Trésors']];
 const CATM45L={salon:['table','tabler','tablet','basse','chaise','tabouret','fauteuil','rocking','pouf','canape','meridienne','bureau','etagere','buffet','vitrine','comtoise','globe','gramo','echecs','paravent','portem','piano','radio','tele','tapis','tapisr'],
- chambre:['lit','litd','superpose','baldaquin','berceau','chevet','armoire','commode','coiffeuse','jouets','cheval','tipi','mobile','coussin','peluche','miroir','tapis','lampec'],
+ chambre:['lit','litd','superpose','baldaquin','berceau','chevet','armoire','commode','coiffeuse','jouets','cheval','tipi','mobile','coussin','peluche','miroir','tapis','lampec','panierA','gamelle','arbrechat'],
  cuisine:['four','frigo','evier','plan','vaisselier','cafe','grillepain','casseroles','epices','biscuits','tarte','cupcakes','piece','pain','miel','gateau','theiere','panier','table','chaise'],
  bain:['baignoire','douche','lavabo','machine','serviettes','linge','canard','miroir','plante'],
  deco:['cadre','coucher','portrait','carte','ardoise','couronne','horloge','etagerem','plante','grandep','vase','livres','aquarium','trophee','sablier','globe','telescope','lucioles','noisettes','cheminee','statue','miroir'],
@@ -8500,7 +8506,7 @@ BFE50.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.data
 const nbPlats50=()=>Object.keys(bag).reduce((n,k)=>n+(k.startsWith('q_')&&PLATS[k.slice(2)]?bag[k]|0:0),0);
 const place50=()=>{const c=$('#care');if(c&&c.offsetHeight&&BFE50.style.display!=='none')BFE50.style.top=c.offsetTop+c.offsetHeight+8+'px';
  const n=nbPlats50(),vu=n>0&&mode==='play'&&!DU.vis&&!DU.jeu&&!DU.mv&&tuto>=99;PLB50.style.display=vu?'grid':'none';
- if(vu){const m=$('#mt47'),haut=m&&getComputedStyle(m).display!=='none';PLB50.style.bottom=`calc(${haut?366:296}px + var(--p45,0px))`;PLB50.querySelector('b').textContent=n>99?'99+':n;const im0=PLB50.querySelector('img');if(!im0.src)im0.src=pic['q_velout']||''}};
+ if(vu){PLB50.querySelector('b').textContent=n>99?'99+':n;const im0=PLB50.querySelector('img');if(!im0.src)im0.src=pic['q_velout']||''}};
 setInterval(()=>{try{majFx50();place50()}catch(e){}},250);
 
 /* ---------- « Mes plats » : manger quand on veut ---------- */
@@ -8543,6 +8549,140 @@ const PAL50=[[10,'chef10','Toque de bronze','Dix recettes ! Tes plats donnent de
 {const t0=DU.trouve;DU.trouve=k=>{t0?.(k);if(typeof k!=='string'||!k.startsWith('q_'))return;const n=albN('q_');for(const [m,id,ti,tx] of PAL50)if(n>=m&&!(stat.chef50||[]).includes(id)){(stat.chef50||=[]).push(id);titre18(id);earn(m*10);setTimeout(()=>win('q_festin',ti,tx+` Cadeau : ${m*10} noisettes.`),1600);save()}}}
 for(const [,id,ti] of PAL50)TIT18[id]=ti;
 if(window.__manual)Object.assign(DU.T,{EF50,FX50,donne50,actif50,mesPlats50,fourProche50,BF50});
+/* ---------- 5.1 · les compagnons : un chaton, un lapereau, un oisillon ----------
+   Chacun vit quelque part sur ton île. Trois friandises (sa préférée) et il veut venir avec toi.
+   Le compagnon choisi te suit partout ; les autres t'attendent devant la maison. On le caresse,
+   il dort dans son panier, et chaque jour il t'apporte un petit cadeau. Les amis le voient. */
+const CP51={chat:{n:'Moka',esp:'le chaton',ou:'Un chaton rôde près de ta maison.',aime:'Il adore le poisson.',don:['p_sardine',1,'une sardine']},
+ lapin:{n:'Pépite',esp:'le lapereau',ou:'Un lapereau grignote près du potager.',aime:'Il adore les carottes.',don:['carotte',3,'trois carottes']},
+ oiseau:{n:'Plume',esp:'l’oisillon',ou:'Un oisillon chante près d’un arbre ou d’une mangeoire.',aime:'Il adore le blé.',don:['noix',25,'25 noisettes']}};
+const KCP51=['chat','lapin','oiseau'];
+const FAV51={chat:k=>/^p_/.test(k)||['q_brochette','q_sushi','q_soupep','q_onigiri'].includes(k),lapin:k=>k==='carotte'||k==='q_chips'||k==='q_velout',oiseau:k=>k==='ble'||k==='q_pain'||k==='q_popcorn'};
+const friand51=k=>Object.keys(bag).find(q=>(bag[q]|0)>0&&FAV51[k](q));
+const CPS51=()=>{const S=stat.cp51||(stat.cp51={act:null});for(const k of KCP51)S[k]||={};return S};
+
+/* ---------- les modèles : en peluche, comme Caramel ---------- */
+const sansPoil51=q=>court(q,0);
+const mkChat51=()=>beast({
+ body:[P(Sph,'#f2c79a',0,.26,-.02,.2,.19,.26),P(Sph,'#fff5ea',0,.24,.1,.14,.14,.12),[-1,0,1].map(k=>P(Sph,'#d99a66',k*.07,.42,-.05,.03,.02,.12))],
+ hp:[0,.5,.14],hs:[.27,.23,.24],eye:[.115,0,1.02],
+ head:[P(Sph,'#f2c79a',0,0,0,.27,.23,.24),court(P(Sph,WH,-.045,-.085,.19,.06,.05,.05)),court(P(Sph,WH,.045,-.085,.19,.06,.05,.05)),P(Sml,'#ff8fa3',0,-.05,.232,.024,.017,.014),mouth(-.095,.235,.7),cheeks(.17,-.06,.16),[-1,0,1].map(k=>P(Sph,'#d99a66',k*.065,.17,.11,.018,.05,.02,0,0,-k*.35)),[-1,1].map(k=>[0,1].map(j=>sansPoil51(P(Cyl,'#fffaf1',k*(.14+j*.015),-.065-j*.025,.19,.003,.13,.003,0,0,k*(1.35+j*.22)))))],
+ ears:[-1,1].map(k=>({at:[k*.135,.16,0],rz:-k*.28,p:[P(Cone,'#f2c79a',0,.08,0,.085,.17,.05),P(Cone,'#ffc1cf',0,.07,.022,.05,.11,.03)]})),
+ leg:[P(Sph,'#fff5ea',0,-.05,.02,.06,.06,.08)],legs:four(.1,.11,-.15,.11),
+ tail:[P(Sph,'#f2c79a',0,.1,-.03,.05,.13,.05,-.35,0,0),P(Sph,'#d99a66',0,.24,-.1,.045,.1,.045,-.7,0,0),P(Sph,'#f2c79a',0,.33,-.18,.04,.07,.04,-1.1,0,0)],tp:[0,.3,-.26]});
+const mkLapin51=()=>beast({
+ body:[P(Sph,'#c9a07c',0,.26,-.02,.21,.2,.24),P(Sph,'#fff5ee',0,.24,.1,.14,.14,.12)],
+ hp:[0,.54,.08],hs:[.3,.27,.27],eye:[.14,0,1.02],
+ head:[P(Sph,'#c9a07c',0,0,0,.3,.27,.27),court(P(Sph,'#fff5ee',-.05,-.1,.22,.07,.06,.06)),court(P(Sph,'#fff5ee',.05,-.1,.22,.07,.06,.06)),P(Sml,'#ff8fa3',0,-.06,.27,.028,.02,.016),mouth(-.105,.272,.8),cheeks(.22,-.08,.18),P(Sph,'#fff5ee',0,.2,.12,.06,.05,.05)],
+ ears:[-1,1].map(k=>({at:[k*.11,.22,-.04],rz:-k*.18,p:[P(Sph,'#c9a07c',0,.2,0,.075,.23,.05),P(Sph,'#ffc1cf',0,.2,.028,.04,.17,.035)]})),
+ leg:[P(Sph,'#fff5ee',0,-.05,.03,.07,.06,.1)],legs:four(.11,.11,-.14,.11),
+ tail:[P(Sph,'#fffaf5',0,0,0,.09)],tp:[0,.28,-.26]});
+const mkOiseau51=()=>beast({
+ body:[P(Sph,'#9cc4ee',0,.22,-.02,.2,.19,.22),P(Sph,'#ffb08a',0,.2,.1,.15,.14,.12),P(Sph,'#fff3e4',0,.12,.06,.13,.08,.12)],
+ hp:[0,.42,.06],hs:[.22,.2,.2],eye:[.1,.01,1.0],
+ head:[P(Sph,'#9cc4ee',0,0,0,.22,.2,.2),court(P(Sph,'#ffb08a',0,-.075,.12,.12,.08,.09)),sansPoil51(P(Cone,'#f2b84b',0,-.02,.235,.035,.075,.03,HP,0,0)),cheeks(.15,-.05,.15),P(Sph,'#7fa8d8',0,.17,-.03,.05,.06,.08)],
+ ears:[-1,1].map(k=>({at:[k*.19,-.18,-.03],rz:-k*.45,p:[P(Sph,'#86b0e0',0,-.04,-.02,.05,.13,.11),P(Sph,'#6f98cc',k*.005,-.13,-.06,.035,.07,.08)]})),
+ leg:[sansPoil51(P(Cyl,'#f2b84b',0,-.04,0,.012,.08,.012)),sansPoil51(P(Sml,'#f2b84b',0,-.08,.02,.025,.008,.03))],legs:[[.06,.08,0],[-.06,.08,0]],
+ tail:[P(Sph,'#7fa8d8',0,0,0,.05,.03,.12,.4,0,0),P(Sph,'#6f98cc',0,.02,-.08,.04,.02,.07,.6,0,0)],tp:[0,.24,-.2]});
+const MKC51={chat:[mkChat51,.62],lapin:[mkLapin51,.58],oiseau:[mkOiseau51,.56]};
+for(const k of KCP51)SH['cp51_'+k]=()=>SHOTB(MKC51[k][0],-.3);
+const creeC51=k=>{const [mk,s]=MKC51[k],a=mk();a.root.scale.setScalar(s);Object.assign(a,{k,x:fox.x,y:fox.y,z:fox.z,vy:0,mv:0,p2:0,ph:rnd(6),blink:rnd(1,4),joyT:0,id9:k,vol:0,t0:0});return a};
+
+/* ---------- où vivent-ils avant d'être adoptés ---------- */
+const maison51=()=>homes.find(q=>q.d?.pr)||homes[0];
+const posOK51=(x,z)=>{const y=sol47(x,z,9);return y!==null&&libre47(x,z,y)?y:null};
+let SPOT51={},spotT51=0;
+const spots51=()=>{const h=maison51(),R={};const pres=(x,z)=>{for(const [dx,dz] of [[0,0],[.6,0],[-.6,0],[0,.6],[0,-.6],[1,1],[-1,1],[1,-1],[-1,-1]]){const y=posOK51(x+dx,z+dz);if(y!==null)return{x:x+dx,y,z:z+dz}}return null};
+ const hx=h?h.dx:20,hz=h?h.dz:20;R.chat=pres(hx+1.4,hz+.9)||pres(hx-1.4,hz+.9);
+ let c=-1;for(let i=0;i<W.d.length;i++){const d=W.d[i];if(d&&CULT[d.t]){c=i;break}}R.lapin=(c>=0?pres(c%N+.5+1.1,((c/N)|0)+.5+.4):null)||pres(hx-1.6,hz+1.6);
+ let b=null;for(const [key,v] of Object.entries(W.b||{})){const t=v.slice(0,v.indexOf('.'));if(t==='mangeoire'||t==='nichoir'){const [x,,z]=key.split(',').map(Number);b=pres(x+.5+.9,z+.5+.3);if(b)break}}
+ if(!b){let a=-1;for(let i=0;i<W.d.length;i++){const d=W.d[i];if(d&&(d.t==='arbre'||d.t==='noisetier')){a=i;break}}if(a>=0)b=pres(a%N+.5+1,((a/N)|0)+.5+.6)}R.oiseau=b||pres(hx+1.8,hz+2);return R};
+
+/* ---------- l'état du monde : qui est là ---------- */
+const BET51={};let CALT51=0,DONT51=0,IMMO51=0,DORT51=0;
+const sceneOK51=()=>mode!=='home'&&!VOY&&!DU.mv;
+const actif51=()=>{const S=CPS51();return S.act&&S[S.act]?.a?S.act:null};
+const visible51=k=>{const S=CPS51(),A=actif51();if(IN||CT&&CT.k!=='w')return false;if(k===A)return sceneOK51();if(CT||DU.jeu||DU.vis)return false;return sceneOK51()&&tuto>=99};
+const beteC51=k=>{let a=BET51[k];if(!a){a=BET51[k]=creeC51(k);a.root.visible=false}return a};
+
+/* ---------- chaque image : suivre, attendre, dormir, voler ---------- */
+const anime51=(a,dt,t,m)=>{a.mv=mix(a.mv,m,1-Math.exp(-8*dt));const g=a.k==='oiseau';
+ if(!g)a.p2+=dt*a.mv*(a.k==='lapin'?9:14);const hop=g?0:Math.abs(Math.sin(a.p2))*(a.k==='lapin'?.16:.06)*a.mv,br=Math.sin(t*2.4+a.ph)*.018;
+ a.root.position.set(a.x,a.y+hop+(g?Math.sin(t*2.2+a.ph)*.04*(a.vol?1:0):0),a.z);a.root.rotation.y=a.ry||0;a.b.scale.set(1-br,1+br,1-br);
+ if(a.legs.length>2)a.legs.forEach((l,i)=>{l.position.z=l.userData.b[2]+Math.sin(a.p2+(i===0||i===3?0:Math.PI))*.07*a.mv+(a.sit&&i>1?.14:0)});
+ a.sleep=!!a.dodo;idle(a,dt,t,a.mv*.6,a.dodo?null:fox);
+ if(g){const f=a.vol?Math.sin(t*26)*.9:Math.sin(t*2+a.ph)*.05;a.ears.forEach((e,i)=>{e.rotation.z=e.userData.r+(i?-1:1)*f})}
+ if(a.dodo&&Math.random()<dt*.6)emit('zzz',a.x+.15,a.y+.5,a.z,1,.2,.4,.2,2);
+ const dc=Math.hypot(cam.position.x-a.x,cam.position.z-a.z),n=dc<7?14:dc<11?8:dc<16?5:dc<22?3:0;for(const f of a.furs){f.count=n;f.visible=n>0}};
+const tete51=()=>fox.y+(wear.renard?.h?1.32:1.08)+(RIDE47?SEL47:0);
+const maj51=(dt,t)=>{const S=CPS51(),A=actif51(),Sc=viewS();
+ if((spotT51-=dt)<0){spotT51=5;if(!IN&&!CT)SPOT51=spots51()}
+ for(const k of KCP51){const vu=visible51(k),deja=BET51[k];if(!vu){if(deja)deja.root.visible=false;continue}const a=beteC51(k);if(a.root.parent!==Sc){Sc.add(a.root);if(k===A){a.x=fox.x-Math.sin(fox.ry)*.9;a.z=fox.z-Math.cos(fox.ry)*.9;a.y=fox.y}}a.root.visible=true;
+  if(k===A){suit51(a,dt,t)}else{const P0=SPOT51[k]||(()=>{const h=maison51();return h?{x:h.dx+1+KCP51.indexOf(k)*.7,y:fox.y,z:h.dz+1.2}:{x:fox.x,y:fox.y,z:fox.z}})();
+   if(S[k].a){const h=maison51(),hx=h?h.dx-1.2+KCP51.indexOf(k)*.8:P0.x,hz=h?h.dz+1.3:P0.z,y=posOK51(hx,hz);a.x=hx;a.z=hz;a.y=y??P0.y;a.dodo=1;a.sit=0;a.vol=0;a.ry=0}
+   else{const d=Math.hypot(fox.x-P0.x,fox.z-P0.z),n=S[k].n|0;let x=P0.x,z=P0.z;if(d<2.2&&!n){const u=(2.2-d)/2.2;x+=(P0.x-fox.x)/(d||1)*u*.3;z+=(P0.z-fox.z)/(d||1)*u*.3}
+    a.x=mix(a.x,x,1-Math.exp(-4*dt));a.z=mix(a.z,z,1-Math.exp(-4*dt));const y=posOK51(a.x,a.z);a.y=y??P0.y;a.dodo=0;a.sit=d>3?1:0;a.vol=0;a.ry=turn(a.ry||0,Math.atan2(fox.x-a.x,fox.z-a.z),1-Math.exp(-4*dt))}
+   anime51(a,dt,t,0)}}
+ cadeau51(dt)};
+{const p0=DU.apresA;DU.apresA=(dt,t)=>{p0?.(dt,t);maj51(dt,t)}}
+{const s0=DU.stepW;DU.stepW=(dt,t)=>{s0?.(dt,t);if(CT?.k==='w')maj51(dt,t)}}
+const suit51=(a,dt,t)=>{const g=a.k==='oiseau',po=PO47&&PO47.g.visible&&!RIDE47,cote=po?.85:.55,tx=fox.x-Math.sin(fox.ry)*.95+Math.cos(fox.ry)*cote,tz=fox.z-Math.cos(fox.ry)*.95-Math.sin(fox.ry)*cote;
+ const bouge=fox.mv>.08||Math.hypot(fox.vx||0,fox.vz||0)>.1;IMMO51=bouge?0:IMMO51+dt;
+ if(Math.hypot(fox.x-a.x,fox.z-a.z)>9||Math.abs(fox.y-a.y)>4){a.x=tx;a.z=tz;a.y=fox.y;emit('puff',a.x,a.y+.3,a.z,6,.7,.6,.28,.6)}
+ /* le panier : quand on traîne à la maison, il va s'y coucher */
+ let bx=null;if(!g&&IMMO51>8&&!IN&&!CT){for(const [key,v] of Object.entries(W.b||{})){if(!v.startsWith('panierA.'))continue;const [x,l,z]=key.split(',').map(Number);if(Math.hypot(x+.5-fox.x,z+.5-fox.z)<6){bx={x:x+.5,z:z+.5,y:l*BH+.12};break}}}
+ if(g){/* l'oisillon vole autour, puis se pose sur la tête de Caramel */
+  if(IMMO51>2.5&&!RIDE47&&mode==='play'){const hx=fox.x,hz=fox.z,hy=tete51();a.x=mix(a.x,hx,1-Math.exp(-6*dt));a.z=mix(a.z,hz,1-Math.exp(-6*dt));a.y=mix(a.y,hy,1-Math.exp(-6*dt));a.vol=Math.hypot(a.x-hx,a.z-hz)>.08?1:0;a.ry=turn(a.ry||0,fox.ry,1-Math.exp(-6*dt));a.dodo=IMMO51>30?1:0;anime51(a,dt,t,0);return}
+  const ox=tx+Math.cos(t*1.3)*.25,oz=tz+Math.sin(t*1.3)*.25,gy=(posOK51(a.x,a.z)??fox.y)+1.05,d=Math.hypot(ox-a.x,oz-a.z),v=Math.min(d*3,7);if(d>.02){a.x+=(ox-a.x)/d*v*dt;a.z+=(oz-a.z)/d*v*dt}a.y=mix(a.y,Math.max(gy,fox.y+.9),1-Math.exp(-4*dt));a.vol=1;a.dodo=0;a.ry=turn(a.ry||0,d>.1?Math.atan2(ox-a.x,oz-a.z):fox.ry,1-Math.exp(-6*dt));anime51(a,dt,t,0);return}
+ const cx=bx?bx.x:tx,cz=bx?bx.z:tz,d=Math.hypot(cx-a.x,cz-a.z);let m=0;
+ if(d>.35){const v=Math.min(d*2.4,RIDE47?10:6.2),nx=a.x+(cx-a.x)/d*v*dt,nz=a.z+(cz-a.z)/d*v*dt,y0=IN?fox.y:sol47(nx,nz,a.y);if(IN||y0!==null&&(CT||libre47(nx,nz,a.y))&&(y0??0)<a.y+.9){a.x=nx;a.z=nz}else{a.x=mix(a.x,cx,1-Math.exp(-1.5*dt));a.z=mix(a.z,cz,1-Math.exp(-1.5*dt))}m=clamp(v/4,0,1);a.ry=turn(a.ry||0,Math.atan2(cx-a.x,cz-a.z),1-Math.exp(-9*dt));a.sit=0;a.dodo=0}
+ else{a.ry=turn(a.ry||0,bx?a.ry:Math.atan2(fox.x-a.x,fox.z-a.z),1-Math.exp(-3*dt));a.sit=IMMO51>3?1:0;a.dodo=bx&&d<.5?1:IMMO51>28?1:0}
+ const f=IN?fox.y:sol47(a.x,a.z,a.y);if(bx&&d<.5){a.y=mix(a.y,bx.y,1-Math.exp(-8*dt))}else if(f!==null){if(f>a.y+.05)a.y=f;else{a.vy-=20*dt;a.y=Math.max(f,a.y+a.vy*dt);if(a.y<=f)a.vy=0}}
+ anime51(a,dt,t,m)};
+
+/* ---------- le cadeau du jour ---------- */
+const cadeau51=dt=>{const A=actif51();if(!A||mode!=='play'||DU.jeu)return;const S=CPS51(),C=S[A],a=BET51[A];if(!a||!a.root.visible||C.d===days||(C.c|0)<20)return;
+ if(IMMO51<1.5||Math.hypot(a.x-fox.x,a.z-fox.z)>2.2||(DONT51-=dt)>0)return;DONT51=3;C.d=days;const [it,n,txt]=CP51[A].don;
+ if(it==='noix')earn(n,a.x,a.y+.5,a.z);else bag[it]=(bag[it]|0)+n;a.joyT=2;emit('star',a.x,a.y+.5,a.z,12,1,1.4,.24,1.2);SFX.yay();toast(`${CP51[A].n} t’apporte ${txt} !`);save()};
+
+/* ---------- les actions : donner une friandise, caresser ---------- */
+const proche51=()=>{const S=CPS51();let best=null,bd=9;for(const k of KCP51){const a=BET51[k];if(!a||!a.root.visible)continue;const d=Math.hypot(a.x-fox.x,a.z-fox.z),r=S[k].a?1.35:1.7;if(d<r&&d<bd&&Math.abs(a.y-fox.y)<1.6){bd=d;best=k}}return best};
+{const p0=DU.pres9;DU.pres9=()=>{const o0=p0?.();if(o0&&o0.pr)return o0;const k=tuto>=99?proche51():null;if(!k)return o0;const S=CPS51();if(S[k].a)return o0||(k===actif51()&&!(k==='oiseau'&&IMMO51>2.5)?{k:'cal51',q:{k}}:null);return{k:friand51(k)?'nour51':'app51',q:{k},pr:1}}}
+{const a0=DU.actW9;DU.actW9=()=>{const L=a0?.()||[];const k=actif51();if(k&&BET51[k]?.root.visible&&Math.hypot(BET51[k].x-fox.x,BET51[k].z-fox.z)<1.2&&!(k==='oiseau'&&IMMO51>2.5))L.push({k:'cal51',q:{k}});return L}}
+USE.nour51=['Donner une friandise',a=>pic['cp51_'+(a?.k||'chat')]];USE.app51=['Approcher',a=>pic['cp51_'+(a?.k||'chat')]];USE.cal51=['Caresser',a=>pic['cp51_'+(a?.k||'chat')]];
+DO.app51=a=>{const k=a?.q?.k;if(!k)return;SFX.no();toast(`${CP51[k].ou.replace(/^Un /,'Ce ').replace(/ (rôde|grignote|chante) .*$/,' a l’air d’avoir faim…')} ${CP51[k].aime}`)};
+DO.nour51=a=>{const k=a?.q?.k;if(!k||performance.now()<CALT51)return;const q=friand51(k);if(!q){DO.app51(a);return}CALT51=performance.now()+1800;
+ const S=CPS51(),C=S[k],b=BET51[k];drain(q,1);C.n=(C.n|0)+1;if(b){b.joyT=2;emit('heart',b.x,b.y+.5,b.z,6,.6,1,.24,1.2)}fox.joyT=1.2;[0,.12].forEach(t=>tone(620+rnd(80),t,.08,.12,'triangle',880));
+ if(C.n>=3){C.a=1;C.c=Math.max(C.c|0,20);if(!S.act)S.act=k;save();setTimeout(()=>{SFX.yay();win('cp51_'+k,`${CP51[k].n} veut vivre avec toi !`,`${CP51[k].esp[0].toUpperCase()+CP51[k].esp.slice(1)} te suit partout, dort dans son panier et t’apporte un cadeau chaque jour. Touche le bouton à la patte pour choisir qui t’accompagne.`)},600)}
+ else{save();toast(C.n===1?`${CP51[k].n} goûte… il en veut encore !`:`${CP51[k].n} s’approche. Encore une friandise !`)}};
+DO.cal51=a=>{const k=a?.q?.k||actif51();if(!k||performance.now()<CALT51)return;CALT51=performance.now()+2500;const C=CPS51()[k],b=BET51[k];C.c=Math.min(100,(C.c|0)+5);need.c=Math.min(100,need.c+12);if(b){b.joyT=2.4;b.dodo=0;emit('heart',b.x,b.y+.55,b.z,8,.7,1.2,.26,1.3)}fox.joyT=1.6;[0,.1,.2].forEach(t=>tone(520+t*900,t,.07,.1,'sine',700));careUI();save()};
+
+/* ---------- le bouton à la patte : « Mes compagnons » ---------- */
+const BTC51=document.createElement('button');BTC51.id='cp51';BTC51.setAttribute('aria-label','Mes compagnons');BTC51.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="4.2"/><circle cx="6.4" cy="10.2" r="1.9"/><circle cx="9.6" cy="6.4" r="1.9"/><circle cx="14.4" cy="6.4" r="1.9"/><circle cx="17.6" cy="10.2" r="1.9"/></svg>';$('#hud').append(BTC51);
+document.head.insertAdjacentHTML('beforeend',`<style>
+#cp51{position:absolute;left:26px;width:58px;height:58px;border-radius:50%;background:#fffaf1;border:0;box-shadow:0 4px 0 #e6d6c4,0 6px 16px #5a393022;display:none;place-items:center;pointer-events:auto;z-index:5;padding:0}
+#cp51 svg{width:34px;height:34px;fill:#e8907a}
+#cmp51 .c{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;padding:10px;border-radius:18px;background:#fff7ec;margin-bottom:10px;box-shadow:0 2px 0 #ead9c6}
+#cmp51 .c img{width:72px;height:72px}#cmp51 h4{margin:0;font:700 16px DynaPuff,Fredoka,sans-serif;color:#7a4a3e}#cmp51 p{margin:3px 0 6px;color:#7a5a4e;font:500 14px/1.35 Fredoka,sans-serif}
+#cmp51 .c.mys img{filter:brightness(0) opacity(.18)}#cmp51 .cr{color:#f0708f;font-size:15px;letter-spacing:1px}#cmp51 .a{display:flex;gap:6px;flex-wrap:wrap}#cmp51 .a button{min-width:120px}
+</style>`);
+const panneau51=()=>{const S=CPS51(),A=actif51();
+ const D=feuille('Mes compagnons',`<div id="cmp51"><p class="fxt50">Un compagnon à la fois t’accompagne. Les autres t’attendent devant ta maison.</p>${KCP51.map(k=>{const C=S[k],c=CP51[k],cr=Math.round((C.c|0)/20);
+  return C.a?`<div class="c"><img ${im('cp51_'+k)} alt=""><div><h4>${c.n}, ${c.esp}</h4><span class="cr">${'♥'.repeat(cr)}${'♡'.repeat(5-cr)}</span><p>${C.d===days?'Il t’a déjà apporté son cadeau aujourd’hui.':(C.c|0)<20?'Caresse-le pour gagner sa confiance.':k===A?'Il a un cadeau pour toi aujourd’hui : reste un peu près de lui.':'Emmène-le pour recevoir son cadeau du jour.'}</p><div class="a"><button class="big sm ${k===A?'alt':''}" data-k="${k}">${k===A?'Avec toi':'Emmener'}</button>${k===A?'<button class="big sm alt" data-k="">Laisser à la maison</button>':''}</div></div></div>`
+  :`<div class="c mys"><img ${im('cp51_'+k)} alt=""><div><h4>???</h4><p>${c.ou} ${c.aime}${C.n?` Il a déjà goûté ${C.n} friandise${C.n>1?'s':''} sur 3.`:''}</p></div></div>`}).join('')}</div>`);
+ D.querySelector('#cmp51').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;S.act=k||null;save();tone(700,0,.06,.07);if(k&&BET51[k]){const a=BET51[k];a.x=fox.x-Math.sin(fox.ry)*.9;a.z=fox.z-Math.cos(fox.ry)*.9;a.y=fox.y;a.dodo=0}panneau51()}};
+BTC51.onclick=()=>{if(mode!=='play')return;tone(700,0,.06,.07);panneau51()};
+/* la colonne de gauche : Pompon, Mes plats, Mes compagnons, empilés sans se chevaucher */
+setInterval(()=>{try{const S=CPS51(),vu=KCP51.some(k=>S[k].a||S[k].n)&&mode==='play'&&!DU.vis&&!DU.jeu&&!DU.mv&&tuto>=99;BTC51.style.display=vu?'grid':'none';
+ let y=296;{const d=$('#bD9');if(d&&getComputedStyle(d).display!=='none'){const r=d.getBoundingClientRect();if(r.width>0){const p=parseFloat(getComputedStyle(document.body).getPropertyValue('--p45'))||0;y=Math.max(y,innerHeight-r.top+10-p)}}}for(const id of ['mt47','pl50','cp51']){const e=$('#'+id);if(!e||getComputedStyle(e).display==='none')continue;e.style.bottom=`calc(${y}px + var(--p45,0px))`;y+=70}}catch(e){}},250);
+
+/* ---------- à plusieurs : chacun voit le compagnon des autres ---------- */
+DU.cpE=()=>{const k=actif51(),a=k&&BET51[k];if(!a||!a.root.visible)return undefined;return[KCP51.indexOf(k)+1,Math.round(a.x*10),Math.round(a.z*10),Math.round((a.y-fox.y)*10),a.dodo?1:a.vol?2:a.sit?3:0]};
+{const p0=DU.pas;DU.pas=(dt,t)=>{p0?.(dt,t);for(const a of DU.A){const q=a.duo;if(!q)continue;const c=q.cp,k=c&&KCP51[(c[0]|0)-1];if(!k){if(a.cp51)a.cp51.root.visible=false;continue}
+ if(!a.cp51||a.cp51.k!==k){if(a.cp51)a.cp51.root.parent?.remove(a.cp51.root);a.cp51=creeC51(k);a.cp51.x=a.x;a.cp51.z=a.z;a.cp51.y=a.y}const b=a.cp51;if(b.root.parent!==a.root.parent)a.root.parent?.add(b.root);b.root.visible=a.root.visible;
+ const x=c[1]/10,z=c[2]/10,y=a.y+(c[3]|0)/10,d=Math.hypot(x-b.x,z-b.z),kk=1-Math.exp(-7*dt);if(d>6){b.x=x;b.z=z}else{b.x=mix(b.x,x,kk);b.z=mix(b.z,z,kk)}b.y=mix(b.y,y,kk);if(d>.05)b.ry=turn(b.ry||0,Math.atan2(x-b.x,z-b.z),1-Math.exp(-8*dt));
+ b.dodo=c[4]===1;b.vol=c[4]===2?1:0;b.sit=c[4]===3?1:0;anime51(b,dt,t,clamp(d*3,0,1))}}}
+if(window.__manual)Object.assign(DU.T,{CPS51,BET51,spots51,panneau51,actif51,proche51,IMMO51:()=>IMMO51});
 }
 bar();quest();coinUI();if(!spots.length)fillSpots(3);
 const go=$('#play');initN();poseTitre();go.disabled=false;go.innerHTML=motT()+'<small id="hinfo"></small>';$('#hver').textContent='v'+VER9;$('#hset').innerHTML=`<img ${im('ic_reg')} alt="">`;infoH();$('#bCons').innerHTML=`<img ${im('pelle')} alt="">Construire`;reveil();
